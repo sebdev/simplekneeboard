@@ -583,10 +583,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       red: "#dc2626"
     },
     gray: {
-      bg: "#d1d5db",
+      bg: "#c0c0c0",
       headerBorder: "#1e293b",
       title: "#0f172a",
-      badgeBg: "#bfc5cf",
+      badgeBg: "#a8a8a8",
       badgeText: "#0f172a",
       divider: "rgba(15, 23, 42, 0.25)",
       heading: "#0f172a",

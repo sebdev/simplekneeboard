@@ -545,7 +545,7 @@ body {
 }
 
 .kneeboard-sheet.sheet-gray {
-  background: #d1d5db;
+  background: #c0c0c0;
   color: #111827;
   border-color: rgba(15, 23, 42, 0.25);
 }
@@ -596,7 +596,7 @@ body {
 }
 
 .sheet-gray .sheet-target-badge {
-  background: #bfc5cf;
+  background: #a8a8a8;
   color: #0f172a;
 }
 
