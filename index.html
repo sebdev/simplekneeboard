@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barre supérieure -->
+    <header class="toolbar" aria-label="Barre d'outils principale">
+      <div class="toolbar-group toolbar-left">
+        <div class="brand" title="SimpleKB — Gestionnaire de Kneeboards DCS World">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="16" y2="17"></line>
+            </svg>
+          </span>
+          <span class="brand-name">SimpleKB</span>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <button type="button" id="btnPasteImage" class="btn btn-secondary" title="Coller une image depuis le presse-papier (Ctrl+V)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Coller image <kbd>Ctrl+V</kbd></span>
+        </button>
+
+        <button type="button" id="btnImport" class="btn btn-secondary" title="Importer une ou plusieurs images (PNG, JPG, WebP)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Importer</span>
+        </button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="toolbar-group toolbar-center">
+        <button type="button" id="btnChooseDcsDir" class="btn btn-dcs" title="Lier le dossier Saved Games/DCS/Kneeboard">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Choisir le dossier DCS Kneeboard</span>
+        </button>
+        <div class="dcs-status" id="dcsStatus" title="Statut du dossier DCS lié">
+          <span class="status-dot" id="dcsStatusDot"></span>
+          <span class="status-text" id="dcsFolderName">Aucun dossier lié</span>
+        </div>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <button type="button" id="btnNew" class="btn btn-secondary" title="Créer une nouvelle planchette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Nouveau</span>
+        </button>
+
+        <button type="button" id="btnSave" class="btn btn-primary" title="Enregistrer localement et écrire le PNG dans DCS si KB est coché">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span>Enregistrer</span>
+        </button>
+
+        <button type="button" id="btnDelete" class="btn btn-danger-outline" title="Supprimer la planchette sélectionnée">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>Supprimer</span>
+        </button>
+
+        <button type="button" id="btnExportPng" class="btn btn-accent" title="Télécharger la planchette en image PNG">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Exporter en PNG</span>
+        </button>
+
+        <button type="button" id="btnThemeToggle" class="btn btn-icon" title="Basculer mode sombre / mode clair" aria-label="Basculer mode sombre ou mode clair">
+          <span id="themeIcon"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Zone principale : 2/3 gauche (Éditeur / Aperçu) + 1/3 droite (Liste des Kneeboards) -->
+    <main class="workspace">
+      <!-- Partie gauche (2/3) -->
+      <section class="panel editor-panel" aria-label="Éditeur et aperçu de la planchette">
+        <div class="editor-header">
+          <div class="editor-title-row">
+            <input
+              type="text"
+              id="editorNameInput"
+              class="editor-name-input"
+              placeholder="Nom de la planchette..."
+              aria-label="Nom de la planchette"
+            />
+            <div class="segmented-control" role="group" aria-label="Type de contenu">
+              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText">Texte (2 col.)</button>
+              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage">Image</button>
+            </div>
+          </div>
+
+          <div class="editor-subbar" id="textToolbar">
+            <div class="segmented-control compact" role="group" aria-label="Vue éditeur texte">
+              <button type="button" class="seg-btn active" data-view="split" id="btnViewSplit">Éditeur + Aperçu</button>
+              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit">Éditeur seul</button>
+              <button type="button" class="seg-btn" data-view="preview" id="btnViewPreview">Aperçu seul</button>
+            </div>
+
+            <div class="subbar-options">
+              <label class="inline-option" title="Style de la planchette générée en PNG">
+                <span>Feuille :</span>
+                <select id="sheetThemeSelect" class="mini-select">
+                  <option value="light">Papier clair</option>
+                  <option value="dark">Tactique sombre</option>
+                </select>
+              </label>
+
+              <label class="inline-option keywords-option" title="Mots-clés automatiquement colorés en rouge">
+                <span>Mots rouges :</span>
+                <input
+                  type="text"
+                  id="keywordsInput"
+                  class="keywords-input"
+                  value="REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB"
+                  aria-label="Mots-clés mis en rouge"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corps de l'éditeur / aperçu -->
+        <div class="editor-body" id="editorBody">
+          <!-- Mode Texte 2 colonnes -->
+          <div class="text-workspace view-split" id="textWorkspace">
+            <div class="text-inputs-pane" id="textInputsPane">
+              <div class="syntax-hint">
+                <span><code># Titre</code> en gras</span>
+                <span><code>**texte**</code> en gras</span>
+                <span>Mots-clés (<code>REQ</code>, <code>SELECT</code>, <code>GO</code>, <code>ENGAGE</code>, <code>SHOW</code>…) en <strong class="red-sample">rouge</strong></span>
+              </div>
+              <div class="columns-editor">
+                <div class="col-editor">
+                  <label for="colLeftInput">Colonne gauche</label>
+                  <textarea id="colLeftInput" spellcheck="false" placeholder="# SECTION 1&#10;REQ Status&#10;SELECT Mode..."></textarea>
+                </div>
+                <div class="col-editor">
+                  <label for="colRightInput">Colonne droite</label>
+                  <textarea id="colRightInput" spellcheck="false" placeholder="# SECTION 2&#10;ENGAGE Target&#10;SHOW Map..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-pane" id="textPreviewPane">
+              <div class="kneeboard-sheet sheet-light" id="kneeboardSheet">
+                <div class="sheet-header">
+                  <h2 class="sheet-title" id="sheetPreviewTitle">Kneeboard</h2>
+                  <span class="sheet-target-badge" id="sheetTargetBadge">GLOBAL</span>
+                </div>
+                <div class="sheet-columns">
+                  <div class="sheet-col" id="previewColLeft"></div>
+                  <div class="sheet-divider" aria-hidden="true"></div>
+                  <div class="sheet-col" id="previewColRight"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode Image -->
+          <div class="image-workspace hidden" id="imageWorkspace">
+            <div class="image-dropzone" id="imageDropzone">
+              <div class="image-placeholder" id="imagePlaceholder">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p>Aucune image chargée pour cette planchette</p>
+                <span>Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer</strong>.</span>
+              </div>
+              <div class="image-preview-wrap hidden" id="imagePreviewWrap">
+                <img id="imagePreview" alt="Aperçu de la planchette" />
+                <div class="image-meta" id="imageMeta"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partie droite (1/3) : Liste des Kneeboards -->
+      <aside class="panel list-panel" aria-label="Liste des Kneeboards">
+        <div class="list-header">
+          <div class="list-title-wrap">
+            <h2>Kneeboards</h2>
+            <span class="kb-counter" id="kbCounter">0/0 actives</span>
+          </div>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filtrer par nom ou dossier..."
+            aria-label="Filtrer les kneeboards"
+          />
+        </div>
+
+        <div class="table-container">
+          <table class="kb-table">
+            <thead>
+              <tr>
+                <th>Kneeboard Name</th>
+                <th>Target Folder</th>
+                <th class="col-kb">KB</th>
+              </tr>
+            </thead>
+            <tbody id="kbTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="list-footer">
+          <span>Sauvegarde auto locale active</span>
+          <button type="button" id="btnResetSamples" class="link-btn" title="Réinjecter les fiches d'exemple">Restaurer exemples</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Datalist des dossiers DCS courants (permet aussi la saisie libre ou vide pour global) -->
+  <datalist id="dcsFoldersList">
+    <option value="">Global (racine Kneeboard)</option>
+    <option value="A-10C_2">A-10C II Tank Killer</option>
+    <option value="A-10C">A-10C Warthog</option>
+    <option value="AH-64D_BLK_II">AH-64D Apache</option>
+    <option value="AV8BNA">AV-8B Harrier II</option>
+    <option value="CH-47Fbl1">CH-47F Chinook</option>
+    <option value="F-14B">F-14B Tomcat</option>
+    <option value="F-15ESE">F-15E Strike Eagle</option>
+    <option value="F-16C_50">F-16C Viper</option>
+    <option value="F-4E-45MC">F-4E Phantom II</option>
+    <option value="FA-18C_hornet">F/A-18C Hornet</option>
+    <option value="JF-17">JF-17 Thunder</option>
+    <option value="Ka-50_3">Ka-50 Black Shark III</option>
+    <option value="M-2000C">Mirage 2000C</option>
+    <option value="Mi-24P">Mi-24P Hind</option>
+    <option value="Mirage-F1CE">Mirage F1</option>
+    <option value="OH58D">OH-58D Kiowa Warrior</option>
+    <option value="UH-1H">UH-1H Huey</option>
+  </datalist>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1389 @@
+(() => {
+  "use strict";
+
+  const STORAGE_KEYS = {
+    KNEEBOARDS: "simplekb_kneeboards_v1",
+    SELECTED_ID: "simplekb_selected_id_v1",
+    THEME: "simplekb_theme_v1",
+    KEYWORDS: "simplekb_keywords_v1",
+    INITIALIZED: "simplekb_initialized_v1"
+  };
+
+  const DEFAULT_KEYWORDS = "REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB";
+  const CANVAS_WIDTH = 1024;
+  const CANVAS_HEIGHT = 1365;
+
+  // ==========================================
+  // Fiches d'exemple pour démarrer tout de suite
+  // ==========================================
+  function createSampleKneeboards() {
+    const now = Date.now();
+    return [
+      {
+        id: "sample-viacom",
+        name: "Viacom Commands",
+        targetFolder: "",
+        enabled: true,
+        mode: "text",
+        sheetTheme: "light",
+        colLeft: `# ATC / TOUR & TERRAIN
+REQ Takeoff — Demander décollage
+REQ Landing — Demander atterrissage
+REQ Taxi to Runway — Roulage piste
+REQ Startup — Mise en route
+SELECT Tune ATC — Régler fréquence ATC
+ABORT Takeoff — Annuler décollage
+
+# AWACS / OVERLORD
+REQ Bogey Dope — Cap / distance menace
+REQ Picture — Situation tactique globale
+REQ Declare — Identifier contact verrouillé
+REQ Vector to Homeplate — Cap retour base
+REQ Vector to Tanker — Cap ravitailleur
+
+# TANKER (TEXACO / SHELL / ARCO)
+REQ Rejoin — Annoncer approche ravitailleur
+REQ Refuel — Prêt à ravitailler (Precontact)
+GO — Autorisation / Prêt (Clear)
+ABORT — Interrompre ravitaillement`,
+        colRight: `# FLIGHT / AILIERS
+GO Trail / Spread / Echelon — Formation
+ENGAGE Bandits — Engager chasseurs
+ENGAGE Ground Targets — Attaquer sol
+ENGAGE My Target — Engager ma cible
+HOLD Position — Maintenir orbite
+RTB — Retour base (Rejoin & Land)
+GO Weapons Free / Weapons Hold
+
+# JESTER / RIO (F-14)
+SELECT Radar Mode TWS / RWS
+SELECT Range 50 / 100 / 200
+REQ Target — Verrouiller cible
+SHOW Map / Marker — Afficher repère
+
+# SUPERCARRIER / MARSHALL
+REQ Inbound — Annoncer arrivée (Case I/III)
+REQ Ball / Clara — Visuel miroir appontage
+SELECT Tower / Marshall — Changer canal
+SHOW Kneeboard — Ouvrir/masquer planchette`,
+        imageDataUrl: null,
+        writtenLocation: null,
+        updatedAt: now - 3000
+      },
+      {
+        id: "sample-hornet",
+        name: "Hornet Quick Start",
+        targetFolder: "FA-18C_hornet",
+        enabled: true,
+        mode: "text",
+        sheetTheme: "light",
+        colLeft: `# 1. ALIMENTATION & APU
+**BATT SW** → ON
+**FIRE TEST** → A & B (vérifier voyants)
+**APU SW** → ON (attendre voyant vert READY)
+**ENG CRANK** → R (dès 20% N2 : **THROTTLE R** → IDLE)
+
+# 2. MOTEUR GAUCHE & INS
+**ENG CRANK** → L (dès 20% N2 : **THROTTLE L** → IDLE)
+**BLEED AIR** → NORM (cycle si besoin)
+SELECT **INS KNOB** → GND (ou CV sur porte-avions)
+SELECT **STD HDG** sur AMPCD (alignement rapide ~1m30)
+**APU SW** → OFF après stabilisation
+
+# 3. AVIONIQUE & COMMANDES
+**DDI L / R & AMPCD** → DAY
+**HUD SYM** → ON / **HMD** → ON
+**FCS RESET** + **T/O TRIM** (vérifier 12° stab)
+**FLAPS** → HALF / **OBOGS** → ON`,
+        colRight: `# 4. AVANT ROULAGE
+**RADAR** → OPR
+**INS** → NAV (ou IFA) dès OK
+**EJECTION SEAT** → ARM
+**CANOPY** → CLOSE
+REQ Taxi — Demander roulage
+
+# 5. FENCE IN (ENTRÉE ZONE)
+**MASTER ARM** → ARM
+SELECT **A/A** ou **A/G** Master Mode
+SELECT **RWR / DISPENSER** → ON / BYPASS
+**EXT LIGHTS** → OFF (ou NVG)
+**TGP / FLIR** → ON / STBY → A/G
+SHOW **SA PAGE** sur AMPCD
+SHOW **EW PAGE** ou **STORES** sur DDI G
+
+# 6. URGENCES / RAPPEL
+GO **HOOK** → DN (Case I/III uniquement)
+HOLD **BINGO** → Régler carburant mini
+ABORT **Jettison** → SELECT Stores + PUSH`,
+        imageDataUrl: null,
+        writtenLocation: null,
+        updatedAt: now - 2000
+      },
+      {
+        id: "sample-viper",
+        name: "Viper BVR & Weapons",
+        targetFolder: "F-16C_50",
+        enabled: false,
+        mode: "text",
+        sheetTheme: "dark",
+        colLeft: `# A-A RADAR & BVR (F-16C)
+SELECT **DOGFIGHT / MRM** (HOTAS)
+**FCR** → RWS / TWS (TMS Right court = bascule)
+**TMS Up** → Verrouiller cible (STT / BUG)
+**TMS Down** → Déverrouiller / Reset
+REQ **IFF Scan** → TMS Left (Interrogateur)
+ENGAGE **AIM-120C** → Maintenir Pitbull (T-timer)
+
+# DATALINK / HSD
+**MIDS LVT** → ON (console droite)
+SHOW **HSD** sur MFD Droit
+SELECT **FCR** sur MFD Gauche`,
+        colRight: `# A-G / TGP LITENING
+SELECT **A-G** Master Mode
+**TGP** → A-G / **LASER ARM** → ARM
+**TMS Up** → Point Track / Area Track
+**TMS Right** → Area Track
+**DMS Down** → SOI vers MFD actif
+ENGAGE **GBU-12** → Maintenir Pickle jusqu'au largage
+
+# CONTRE-MESURES & RWR
+**RWR POWER** → ON / **CMDS** → SEMI ou AUTO
+**CMS Up** → Lancer programme chaff/flare
+**CMS Down** → Consentement AUTO
+RTB **TACAN / ILS** → DED T-ILS (1)`,
+        imageDataUrl: null,
+        writtenLocation: null,
+        updatedAt: now - 1000
+      }
+    ];
+  }
+
+  // ==========================================
+  // État applicatif
+  // ==========================================
+  const state = {
+    kneeboards: [],
+    selectedId: null,
+    searchQuery: "",
+    textViewMode: "split",
+    keywordsRaw: DEFAULT_KEYWORDS,
+    dcsDirHandle: null
+  };
+
+  // ==========================================
+  // Références DOM
+  // ==========================================
+  const el = {
+    btnPasteImage: document.getElementById("btnPasteImage"),
+    btnImport: document.getElementById("btnImport"),
+    fileInput: document.getElementById("fileInput"),
+    btnChooseDcsDir: document.getElementById("btnChooseDcsDir"),
+    dcsStatus: document.getElementById("dcsStatus"),
+    dcsFolderName: document.getElementById("dcsFolderName"),
+    btnNew: document.getElementById("btnNew"),
+    btnSave: document.getElementById("btnSave"),
+    btnDelete: document.getElementById("btnDelete"),
+    btnExportPng: document.getElementById("btnExportPng"),
+    btnThemeToggle: document.getElementById("btnThemeToggle"),
+    themeIcon: document.getElementById("themeIcon"),
+
+    editorNameInput: document.getElementById("editorNameInput"),
+    btnModeText: document.getElementById("btnModeText"),
+    btnModeImage: document.getElementById("btnModeImage"),
+    textToolbar: document.getElementById("textToolbar"),
+    btnViewSplit: document.getElementById("btnViewSplit"),
+    btnViewEdit: document.getElementById("btnViewEdit"),
+    btnViewPreview: document.getElementById("btnViewPreview"),
+    sheetThemeSelect: document.getElementById("sheetThemeSelect"),
+    keywordsInput: document.getElementById("keywordsInput"),
+
+    textWorkspace: document.getElementById("textWorkspace"),
+    colLeftInput: document.getElementById("colLeftInput"),
+    colRightInput: document.getElementById("colRightInput"),
+    kneeboardSheet: document.getElementById("kneeboardSheet"),
+    sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
+    sheetTargetBadge: document.getElementById("sheetTargetBadge"),
+    previewColLeft: document.getElementById("previewColLeft"),
+    previewColRight: document.getElementById("previewColRight"),
+
+    imageWorkspace: document.getElementById("imageWorkspace"),
+    imageDropzone: document.getElementById("imageDropzone"),
+    imagePlaceholder: document.getElementById("imagePlaceholder"),
+    imagePreviewWrap: document.getElementById("imagePreviewWrap"),
+    imagePreview: document.getElementById("imagePreview"),
+    imageMeta: document.getElementById("imageMeta"),
+
+    kbCounter: document.getElementById("kbCounter"),
+    searchInput: document.getElementById("searchInput"),
+    kbTableBody: document.getElementById("kbTableBody"),
+    btnResetSamples: document.getElementById("btnResetSamples"),
+    toastContainer: document.getElementById("toastContainer")
+  };
+
+  // ==========================================
+  // Utilitaires
+  // ==========================================
+  function createId() {
+    return "kb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function showToast(message, type = "info") {
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    el.toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(6px)";
+      toast.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+      setTimeout(() => toast.remove(), 220);
+    }, 3200);
+  }
+
+  function sanitizeFileName(name) {
+    const cleaned = (name || "kneeboard")
+      .trim()
+      .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
+      .replace(/\s+/g, " ")
+      .replace(/\.+$/, "");
+    return (cleaned || "kneeboard") + ".png";
+  }
+
+  function sanitizeFolderPath(folder) {
+    return (folder || "")
+      .trim()
+      .replace(/^[\\/]+|[\\/]+$/g, "")
+      .replace(/[<>:"|?*\x00-\x1f]/g, "_");
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function getKeywordRegex() {
+    const words = state.keywordsRaw
+      .split(",")
+      .map((w) => w.trim())
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
+    if (words.length === 0) return null;
+    const pattern = words.map(escapeRegExp).join("|");
+    return new RegExp(`\\b(${pattern})\\b`, "g");
+  }
+
+  function getSelectedKneeboard() {
+    return state.kneeboards.find((kb) => kb.id === state.selectedId) || null;
+  }
+
+  // ==========================================
+  // Persistance localStorage
+  // ==========================================
+  function loadState() {
+    try {
+      const initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED);
+      const savedKbs = localStorage.getItem(STORAGE_KEYS.KNEEBOARDS);
+      const savedSelected = localStorage.getItem(STORAGE_KEYS.SELECTED_ID);
+      const savedKeywords = localStorage.getItem(STORAGE_KEYS.KEYWORDS);
+
+      if (savedKeywords !== null) {
+        state.keywordsRaw = savedKeywords;
+      }
+      el.keywordsInput.value = state.keywordsRaw;
+
+      if (!initialized) {
+        state.kneeboards = createSampleKneeboards();
+        state.selectedId = state.kneeboards[0].id;
+        localStorage.setItem(STORAGE_KEYS.INITIALIZED, "1");
+        saveState();
+      } else {
+        state.kneeboards = savedKbs ? JSON.parse(savedKbs) : [];
+        if (savedSelected && state.kneeboards.some((k) => k.id === savedSelected)) {
+          state.selectedId = savedSelected;
+        } else {
+          state.selectedId = state.kneeboards[0]?.id || null;
+        }
+      }
+    } catch {
+      state.kneeboards = createSampleKneeboards();
+      state.selectedId = state.kneeboards[0].id;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.KNEEBOARDS, JSON.stringify(state.kneeboards));
+      if (state.selectedId) {
+        localStorage.setItem(STORAGE_KEYS.SELECTED_ID, state.selectedId);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.SELECTED_ID);
+      }
+      localStorage.setItem(STORAGE_KEYS.KEYWORDS, state.keywordsRaw);
+    } catch {
+      showToast("Espace localStorage saturé : impossible de sauvegarder toutes les images.", "warning");
+    }
+  }
+
+  // ==========================================
+  // Thème de l'application (Mode sombre / clair)
+  // ==========================================
+  function initTheme() {
+    const saved = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
+    applyAppTheme(saved);
+  }
+
+  function applyAppTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    if (theme === "dark") {
+      el.themeIcon.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>`;
+    } else {
+      el.themeIcon.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>`;
+    }
+  }
+
+  // ==========================================
+  // Parseur texte 2 colonnes (Titres gras + Mots-clés rouges)
+  // ==========================================
+  function tokenizeInline(text, kwRegex) {
+    const segments = [];
+    // Découpe d'abord **gras** puis mots-clés rouges à l'intérieur
+    const boldParts = text.split(/(\*\*[^*]+\*\*)/g);
+    for (const part of boldParts) {
+      if (!part) continue;
+      let isBold = false;
+      let content = part;
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        isBold = true;
+        content = part.slice(2, -2);
+      }
+
+      if (!kwRegex) {
+        segments.push({ text: content, bold: isBold, red: false });
+        continue;
+      }
+
+      kwRegex.lastIndex = 0;
+      let lastIdx = 0;
+      let match;
+      while ((match = kwRegex.exec(content)) !== null) {
+        if (match.index > lastIdx) {
+          segments.push({ text: content.slice(lastIdx, match.index), bold: isBold, red: false });
+        }
+        segments.push({ text: match[0], bold: true, red: true });
+        lastIdx = match.index + match[0].length;
+      }
+      if (lastIdx < content.length) {
+        segments.push({ text: content.slice(lastIdx), bold: isBold, red: false });
+      }
+    }
+    return segments;
+  }
+
+  function parseColumnLines(rawText) {
+    const kwRegex = getKeywordRegex();
+    const lines = (rawText || "").split(/\r?\n/);
+    return lines.map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) {
+        return { type: "spacer" };
+      }
+      const headingMatch = trimmed.match(/^#{1,3}\s+(.+)$/);
+      if (headingMatch) {
+        return {
+          type: "heading",
+          text: headingMatch[1].replace(/\*\*/g, "")
+        };
+      }
+      return {
+        type: "line",
+        segments: tokenizeInline(line, kwRegex)
+      };
+    });
+  }
+
+  function renderColumnToDom(container, rawText) {
+    container.innerHTML = "";
+    const parsed = parseColumnLines(rawText);
+    for (const item of parsed) {
+      if (item.type === "spacer") {
+        const spacer = document.createElement("div");
+        spacer.className = "kb-spacer";
+        container.appendChild(spacer);
+      } else if (item.type === "heading") {
+        const h = document.createElement("div");
+        h.className = "kb-section-title";
+        h.textContent = item.text;
+        container.appendChild(h);
+      } else {
+        const p = document.createElement("div");
+        p.className = "kb-line";
+        for (const seg of item.segments) {
+          if (seg.red) {
+            const span = document.createElement("span");
+            span.className = "kw-red";
+            span.textContent = seg.text;
+            p.appendChild(span);
+          } else if (seg.bold) {
+            const strong = document.createElement("strong");
+            strong.textContent = seg.text;
+            p.appendChild(strong);
+          } else {
+            p.appendChild(document.createTextNode(seg.text));
+          }
+        }
+        container.appendChild(p);
+      }
+    }
+  }
+
+  // ==========================================
+  // Rendu PNG haute qualité (Canvas)
+  // ==========================================
+  function loadImageElement(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("Impossible de charger l'image."));
+      img.src = src;
+    });
+  }
+
+  function wrapStyledSegments(ctx, segments, maxWidth, fontRegular, fontBold) {
+    // Découpe chaque segment en mots tout en préservant les espaces
+    const tokens = [];
+    for (const seg of segments) {
+      const pieces = seg.text.split(/(\s+)/);
+      for (const piece of pieces) {
+        if (piece.length > 0) {
+          tokens.push({ text: piece, bold: seg.bold, red: seg.red });
+        }
+      }
+    }
+
+    const lines = [];
+    let currentLine = [];
+    let currentWidth = 0;
+
+    for (const token of tokens) {
+      ctx.font = token.bold ? fontBold : fontRegular;
+      const w = ctx.measureText(token.text).width;
+
+      if (currentLine.length > 0 && currentWidth + w > maxWidth && !/^\s+$/.test(token.text)) {
+        lines.push(currentLine);
+        currentLine = [];
+        currentWidth = 0;
+        if (/^\s+$/.test(token.text)) continue;
+      }
+
+      currentLine.push({ ...token, width: w });
+      currentWidth += w;
+    }
+
+    if (currentLine.length > 0) {
+      lines.push(currentLine);
+    }
+    return lines;
+  }
+
+  function drawCanvasColumn(ctx, rawText, x, y, width, maxY, palette) {
+    const parsed = parseColumnLines(rawText);
+    const fontRegular = '500 18px "Segoe UI", Inter, Arial, sans-serif';
+    const fontBold = '700 18px "Segoe UI", Inter, Arial, sans-serif';
+    const fontHeading = '800 19px "Segoe UI", Inter, Arial, sans-serif';
+    const lineHeight = 25;
+
+    let cursorY = y;
+    let isFirst = true;
+
+    for (const item of parsed) {
+      if (cursorY > maxY) break;
+
+      if (item.type === "spacer") {
+        cursorY += 12;
+        continue;
+      }
+
+      if (item.type === "heading") {
+        if (!isFirst) cursorY += 12;
+        isFirst = false;
+
+        const headingLines = wrapStyledSegments(
+          ctx,
+          [{ text: item.text.toUpperCase(), bold: true, red: false }],
+          width,
+          fontHeading,
+          fontHeading
+        );
+
+        ctx.font = fontHeading;
+        ctx.fillStyle = palette.heading;
+        for (const hLine of headingLines) {
+          if (cursorY > maxY) break;
+          let hx = x;
+          for (const tok of hLine) {
+            ctx.fillText(tok.text, hx, cursorY);
+            hx += tok.width;
+          }
+          cursorY += 23;
+        }
+
+        cursorY -= 16;
+        ctx.strokeStyle = palette.headingLine;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x, cursorY);
+        ctx.lineTo(x + width, cursorY);
+        ctx.stroke();
+
+        cursorY += 22;
+        continue;
+      }
+
+      isFirst = false;
+      const wrappedLines = wrapStyledSegments(ctx, item.segments, width, fontRegular, fontBold);
+      for (const lineTokens of wrappedLines) {
+        if (cursorY > maxY) break;
+        let cursorX = x;
+        for (const tok of lineTokens) {
+          ctx.font = tok.bold ? fontBold : fontRegular;
+          ctx.fillStyle = tok.red ? palette.red : palette.text;
+          ctx.fillText(tok.text, cursorX, cursorY);
+          cursorX += tok.width;
+        }
+        cursorY += lineHeight;
+      }
+    }
+  }
+
+  async function renderKneeboardToBlob(kb) {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (kb.mode === "image") {
+      if (!kb.imageDataUrl) {
+        throw new Error("Cette planchette ne contient aucune image.");
+      }
+      const img = await loadImageElement(kb.imageDataUrl);
+      canvas.width = img.naturalWidth || CANVAS_WIDTH;
+      canvas.height = img.naturalHeight || CANVAS_HEIGHT;
+      ctx.drawImage(img, 0, 0);
+    } else {
+      canvas.width = CANVAS_WIDTH;
+      canvas.height = CANVAS_HEIGHT;
+
+      const isDark = kb.sheetTheme === "dark";
+      const palette = isDark
+        ? {
+            bg: "#0f172a",
+            headerBorder: "#38bdf8",
+            title: "#f8fafc",
+            badgeBg: "#1e293b",
+            badgeText: "#7dd3fc",
+            divider: "rgba(148, 163, 184, 0.3)",
+            heading: "#38bdf8",
+            headingLine: "rgba(56, 189, 248, 0.35)",
+            text: "#e2e8f0",
+            red: "#f87171"
+          }
+        : {
+            bg: "#ffffff",
+            headerBorder: "#1e293b",
+            title: "#0f172a",
+            badgeBg: "#e2e8f0",
+            badgeText: "#334155",
+            divider: "rgba(100, 116, 139, 0.32)",
+            heading: "#0f172a",
+            headingLine: "rgba(100, 116, 139, 0.4)",
+            text: "#111827",
+            red: "#dc2626"
+          };
+
+      // Fond
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+      const padX = 44;
+      const padTop = 48;
+
+      // Badge dossier cible
+      const badgeLabel = (kb.targetFolder || "GLOBAL").toUpperCase();
+      ctx.font = '700 16px "Segoe UI", Inter, Arial, sans-serif';
+      const badgeTextWidth = ctx.measureText(badgeLabel).width;
+      const badgeW = badgeTextWidth + 24;
+      const badgeH = 30;
+      const badgeX = CANVAS_WIDTH - padX - badgeW;
+      const badgeY = padTop - 22;
+
+      ctx.fillStyle = palette.badgeBg;
+      ctx.beginPath();
+      ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 6);
+      ctx.fill();
+
+      ctx.fillStyle = palette.badgeText;
+      ctx.fillText(badgeLabel, badgeX + 12, badgeY + 21);
+
+      // Titre principal
+      ctx.font = '800 30px "Segoe UI", Inter, Arial, sans-serif';
+      ctx.fillStyle = palette.title;
+      const maxTitleWidth = badgeX - padX - 16;
+      let title = (kb.name || "KNEEBOARD").toUpperCase();
+      while (ctx.measureText(title).width > maxTitleWidth && title.length > 3) {
+        title = title.slice(0, -2) + "…";
+      }
+      ctx.fillText(title, padX, padTop + 4);
+
+      // Ligne sous en-tête
+      const headerLineY = padTop + 22;
+      ctx.strokeStyle = palette.headerBorder;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(padX, headerLineY);
+      ctx.lineTo(CANVAS_WIDTH - padX, headerLineY);
+      ctx.stroke();
+
+      // Colonnes
+      const colTop = headerLineY + 34;
+      const colGap = 40;
+      const colWidth = (CANVAS_WIDTH - padX * 2 - colGap) / 2;
+      const centerX = padX + colWidth + colGap / 2;
+      const maxY = CANVAS_HEIGHT - 34;
+
+      ctx.strokeStyle = palette.divider;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(centerX, colTop - 14);
+      ctx.lineTo(centerX, maxY);
+      ctx.stroke();
+
+      drawCanvasColumn(ctx, kb.colLeft, padX, colTop, colWidth, maxY, palette);
+      drawCanvasColumn(ctx, kb.colRight, padX + colWidth + colGap, colTop, colWidth, maxY, palette);
+    }
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("Erreur lors de la génération du PNG."));
+      }, "image/png");
+    });
+  }
+
+  // ==========================================
+  // File System Access API (Dossier DCS local)
+  // ==========================================
+  function updateDcsStatusUi() {
+    if (state.dcsDirHandle) {
+      el.dcsStatus.classList.add("connected");
+      el.dcsFolderName.textContent = state.dcsDirHandle.name;
+    } else {
+      el.dcsStatus.classList.remove("connected");
+      el.dcsFolderName.textContent = "Aucun dossier lié";
+    }
+  }
+
+  async function ensureDcsPermission() {
+    if (!state.dcsDirHandle) return false;
+    const opts = { mode: "readwrite" };
+    if ((await state.dcsDirHandle.queryPermission(opts)) === "granted") {
+      return true;
+    }
+    return (await state.dcsDirHandle.requestPermission(opts)) === "granted";
+  }
+
+  async function resolveSubDirectory(rootHandle, folderPath, create) {
+    const clean = sanitizeFolderPath(folderPath);
+    if (!clean) return rootHandle;
+    const parts = clean.split(/[\\/]+/).filter(Boolean);
+    let current = rootHandle;
+    for (const part of parts) {
+      current = await current.getDirectoryHandle(part, { create });
+    }
+    return current;
+  }
+
+  async function removeWrittenFileIfExists(location) {
+    if (!state.dcsDirHandle || !location || !location.fileName) return;
+    try {
+      const dir = await resolveSubDirectory(state.dcsDirHandle, location.folder, false);
+      await dir.removeEntry(location.fileName);
+    } catch {
+      // Le fichier ou sous-dossier n'existe peut-être déjà plus
+    }
+  }
+
+  async function syncKneeboardToDcs(kb, silent = false) {
+    if (!state.dcsDirHandle) return false;
+
+    const granted = await ensureDcsPermission();
+    if (!granted) {
+      showToast("Permission d'écriture refusée sur le dossier DCS.", "error");
+      return false;
+    }
+
+    const targetFolder = sanitizeFolderPath(kb.targetFolder);
+    const fileName = sanitizeFileName(kb.name);
+
+    // Nettoie l'ancien fichier si renommé, déplacé ou désactivé
+    if (
+      kb.writtenLocation &&
+      (!kb.enabled ||
+        kb.writtenLocation.folder !== targetFolder ||
+        kb.writtenLocation.fileName !== fileName)
+    ) {
+      await removeWrittenFileIfExists(kb.writtenLocation);
+      kb.writtenLocation = null;
+    }
+
+    if (!kb.enabled) {
+      saveState();
+      if (!silent) {
+        const pathLabel = targetFolder ? `${targetFolder}/${fileName}` : fileName;
+        showToast(`Planchette retirée de DCS : ${pathLabel}`, "info");
+      }
+      return true;
+    }
+
+    try {
+      const blob = await renderKneeboardToBlob(kb);
+      const targetDir = await resolveSubDirectory(state.dcsDirHandle, targetFolder, true);
+      const fileHandle = await targetDir.getFileHandle(fileName, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+
+      kb.writtenLocation = { folder: targetFolder, fileName };
+      saveState();
+
+      if (!silent) {
+        const dest = targetFolder ? `${targetFolder}/${fileName}` : fileName;
+        showToast(`PNG écrit dans DCS : ${dest}`, "success");
+      }
+      return true;
+    } catch (err) {
+      showToast(`Erreur écriture DCS (${kb.name}) : ${err.message}`, "error");
+      return false;
+    }
+  }
+
+  async function chooseDcsDirectory() {
+    if (typeof window.showDirectoryPicker !== "function") {
+      showToast(
+        "Votre navigateur ne supporte pas showDirectoryPicker. Utilisez Chrome ou Edge (HTTPS / localhost).",
+        "error"
+      );
+      return;
+    }
+
+    try {
+      const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+      state.dcsDirHandle = handle;
+      updateDcsStatusUi();
+
+      const activeKbs = state.kneeboards.filter((k) => k.enabled);
+      let syncedCount = 0;
+      for (const kb of activeKbs) {
+        const ok = await syncKneeboardToDcs(kb, true);
+        if (ok) syncedCount++;
+      }
+
+      if (syncedCount > 0) {
+        showToast(
+          `Dossier « ${handle.name} » lié — ${syncedCount} planchette(s) active(s) synchronisée(s).`,
+          "success"
+        );
+      } else {
+        showToast(`Dossier « ${handle.name} » lié avec succès.`, "success");
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        showToast(`Impossible d'ouvrir le dossier : ${err.message}`, "error");
+      }
+    }
+  }
+
+  // ==========================================
+  // Rendu de l'interface
+  // ==========================================
+  function renderEditor() {
+    const kb = getSelectedKneeboard();
+    const disabled = !kb;
+
+    el.editorNameInput.disabled = disabled;
+    el.btnModeText.disabled = disabled;
+    el.btnModeImage.disabled = disabled;
+    el.btnDelete.disabled = disabled;
+    el.btnExportPng.disabled = disabled;
+    el.btnSave.disabled = disabled;
+
+    if (!kb) {
+      el.editorNameInput.value = "";
+      el.colLeftInput.value = "";
+      el.colRightInput.value = "";
+      el.previewColLeft.innerHTML = "";
+      el.previewColRight.innerHTML = "";
+      el.sheetPreviewTitle.textContent = "Aucune planchette";
+      el.sheetTargetBadge.textContent = "-";
+      el.textWorkspace.classList.remove("hidden");
+      el.imageWorkspace.classList.add("hidden");
+      return;
+    }
+
+    el.editorNameInput.value = kb.name;
+    const isImageMode = kb.mode === "image";
+
+    el.btnModeText.classList.toggle("active", !isImageMode);
+    el.btnModeImage.classList.toggle("active", isImageMode);
+    el.textToolbar.classList.toggle("hidden", isImageMode);
+    el.textWorkspace.classList.toggle("hidden", isImageMode);
+    el.imageWorkspace.classList.toggle("hidden", !isImageMode);
+
+    if (!isImageMode) {
+      el.colLeftInput.value = kb.colLeft || "";
+      el.colRightInput.value = kb.colRight || "";
+      el.sheetThemeSelect.value = kb.sheetTheme || "light";
+
+      el.kneeboardSheet.classList.toggle("sheet-dark", kb.sheetTheme === "dark");
+      el.kneeboardSheet.classList.toggle("sheet-light", kb.sheetTheme !== "dark");
+
+      renderTextPreview(kb);
+    } else {
+      renderImagePreview(kb);
+    }
+  }
+
+  function renderTextPreview(kb) {
+    el.sheetPreviewTitle.textContent = kb.name || "Sans titre";
+    el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
+    renderColumnToDom(el.previewColLeft, kb.colLeft);
+    renderColumnToDom(el.previewColRight, kb.colRight);
+  }
+
+  function renderImagePreview(kb) {
+    if (kb.imageDataUrl) {
+      el.imagePlaceholder.classList.add("hidden");
+      el.imagePreviewWrap.classList.remove("hidden");
+      el.imagePreview.src = kb.imageDataUrl;
+      el.imagePreview.onload = () => {
+        el.imageMeta.textContent = `${el.imagePreview.naturalWidth} × ${el.imagePreview.naturalHeight} px`;
+      };
+    } else {
+      el.imagePlaceholder.classList.remove("hidden");
+      el.imagePreviewWrap.classList.add("hidden");
+      el.imagePreview.removeAttribute("src");
+      el.imageMeta.textContent = "";
+    }
+  }
+
+  function setTextViewMode(view) {
+    state.textViewMode = view;
+    el.textWorkspace.classList.remove("view-split", "view-edit", "view-preview");
+    el.textWorkspace.classList.add(`view-${view}`);
+    el.btnViewSplit.classList.toggle("active", view === "split");
+    el.btnViewEdit.classList.toggle("active", view === "edit");
+    el.btnViewPreview.classList.toggle("active", view === "preview");
+  }
+
+  function renderTable() {
+    const query = state.searchQuery.trim().toLowerCase();
+    const activeCount = state.kneeboards.filter((k) => k.enabled).length;
+    el.kbCounter.textContent = `${activeCount}/${state.kneeboards.length} actives`;
+
+    const visible = state.kneeboards.filter((kb) => {
+      if (!query) return true;
+      return (
+        kb.name.toLowerCase().includes(query) ||
+        (kb.targetFolder || "global").toLowerCase().includes(query)
+      );
+    });
+
+    el.kbTableBody.innerHTML = "";
+
+    if (visible.length === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 3;
+      td.style.textAlign = "center";
+      td.style.padding = "24px 12px";
+      td.style.color = "var(--text-muted)";
+      td.textContent = "Aucune planchette trouvée.";
+      tr.appendChild(td);
+      el.kbTableBody.appendChild(tr);
+      return;
+    }
+
+    for (const kb of visible) {
+      const tr = document.createElement("tr");
+      if (kb.id === state.selectedId) {
+        tr.classList.add("selected");
+      }
+
+      tr.addEventListener("click", (e) => {
+        if (e.target.closest("input")) return;
+        state.selectedId = kb.id;
+        saveState();
+        renderTable();
+        renderEditor();
+      });
+
+      // Colonne 1 : Kneeboard Name
+      const tdName = document.createElement("td");
+      const nameWrap = document.createElement("div");
+      nameWrap.className = "kb-name-cell";
+
+      const badge = document.createElement("span");
+      badge.className = "kb-type-badge";
+      badge.textContent = kb.mode === "image" ? "IMG" : "TXT";
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "kb-name-text";
+      nameSpan.textContent = kb.name || "Sans titre";
+      nameSpan.title = kb.name || "Sans titre";
+
+      nameWrap.append(badge, nameSpan);
+      tdName.appendChild(nameWrap);
+
+      // Colonne 2 : Target Folder (menu déroulant + texte libre)
+      const tdFolder = document.createElement("td");
+      const folderInput = document.createElement("input");
+      folderInput.type = "text";
+      folderInput.className = "target-folder-input";
+      folderInput.setAttribute("list", "dcsFoldersList");
+      folderInput.value = kb.targetFolder || "";
+      folderInput.placeholder = "Global (vide)";
+      folderInput.title = "Vide pour global, ou sous-dossier DCS (ex: FA-18C_hornet)";
+
+      folderInput.addEventListener("focus", () => {
+        if (state.selectedId !== kb.id) {
+          state.selectedId = kb.id;
+          renderTable();
+          renderEditor();
+        }
+      });
+
+      folderInput.addEventListener("input", (e) => {
+        kb.targetFolder = e.target.value;
+        kb.updatedAt = Date.now();
+        saveState();
+        if (state.selectedId === kb.id && kb.mode === "text") {
+          el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
+        }
+      });
+
+      folderInput.addEventListener("change", async () => {
+        if (kb.enabled && state.dcsDirHandle) {
+          await syncKneeboardToDcs(kb);
+        }
+      });
+
+      tdFolder.appendChild(folderInput);
+
+      // Colonne 3 : KB (case à cocher)
+      const tdKb = document.createElement("td");
+      tdKb.className = "col-kb";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "kb-checkbox";
+      checkbox.checked = Boolean(kb.enabled);
+      checkbox.setAttribute("aria-label", `Activer ${kb.name}`);
+
+      checkbox.addEventListener("change", async () => {
+        kb.enabled = checkbox.checked;
+        kb.updatedAt = Date.now();
+        saveState();
+        renderTable();
+
+        if (state.dcsDirHandle) {
+          await syncKneeboardToDcs(kb);
+        } else if (kb.enabled) {
+          showToast(
+            `« ${kb.name} » activée. Liez un dossier DCS pour générer le PNG automatiquement.`,
+            "info"
+          );
+        }
+      });
+
+      tdKb.appendChild(checkbox);
+      tr.append(tdName, tdFolder, tdKb);
+      el.kbTableBody.appendChild(tr);
+    }
+  }
+
+  // ==========================================
+  // Actions (Nouveau, Enregistrer, Supprimer, Export, Import, Coller)
+  // ==========================================
+  function createNewKneeboard() {
+    const newKb = {
+      id: createId(),
+      name: `Planchette ${state.kneeboards.length + 1}`,
+      targetFolder: "",
+      enabled: false,
+      mode: "text",
+      sheetTheme: "light",
+      colLeft: "# SECTION 1\nREQ Action\nSELECT Option",
+      colRight: "# SECTION 2\nGO Vérification\nSHOW Statut",
+      imageDataUrl: null,
+      writtenLocation: null,
+      updatedAt: Date.now()
+    };
+
+    state.kneeboards.unshift(newKb);
+    state.selectedId = newKb.id;
+    saveState();
+    renderTable();
+    renderEditor();
+    el.editorNameInput.focus();
+    el.editorNameInput.select();
+    showToast("Nouvelle planchette créée.", "success");
+  }
+
+  async function saveCurrentKneeboard() {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+
+    kb.updatedAt = Date.now();
+    saveState();
+    renderTable();
+
+    if (state.dcsDirHandle && kb.enabled) {
+      await syncKneeboardToDcs(kb);
+    } else if (state.dcsDirHandle && !kb.enabled && kb.writtenLocation) {
+      await syncKneeboardToDcs(kb);
+    } else {
+      showToast(`« ${kb.name} » enregistrée en local.`, "success");
+    }
+  }
+
+  async function deleteCurrentKneeboard() {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+
+    if (!window.confirm(`Supprimer la planchette « ${kb.name} » ?`)) {
+      return;
+    }
+
+    if (state.dcsDirHandle && kb.writtenLocation) {
+      const granted = await ensureDcsPermission();
+      if (granted) {
+        await removeWrittenFileIfExists(kb.writtenLocation);
+      }
+    }
+
+    const idx = state.kneeboards.findIndex((k) => k.id === kb.id);
+    state.kneeboards.splice(idx, 1);
+    state.selectedId = state.kneeboards[Math.min(idx, state.kneeboards.length - 1)]?.id || null;
+
+    saveState();
+    renderTable();
+    renderEditor();
+    showToast(`Planchette « ${kb.name} » supprimée.`, "info");
+  }
+
+  async function exportCurrentPng() {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+
+    try {
+      const blob = await renderKneeboardToBlob(kb);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = sanitizeFileName(kb.name);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`PNG exporté : ${sanitizeFileName(kb.name)}`, "success");
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
+  function readBlobAsDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Lecture du fichier impossible."));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function applyImageToKneeboard(dataUrl, suggestedName) {
+    let kb = getSelectedKneeboard();
+
+    // Si aucune planchette ou si la planchette active contient déjà du texte non vide, on crée une nouvelle fiche image pour ne rien écraser
+    const hasTextContent =
+      kb &&
+      kb.mode === "text" &&
+      ((kb.colLeft && kb.colLeft.trim()) || (kb.colRight && kb.colRight.trim()));
+
+    if (!kb || (hasTextContent && !kb.imageDataUrl)) {
+      kb = {
+        id: createId(),
+        name: suggestedName || `Image ${state.kneeboards.length + 1}`,
+        targetFolder: kb?.targetFolder || "",
+        enabled: false,
+        mode: "image",
+        sheetTheme: "light",
+        colLeft: "",
+        colRight: "",
+        imageDataUrl: dataUrl,
+        writtenLocation: null,
+        updatedAt: Date.now()
+      };
+      state.kneeboards.unshift(kb);
+      state.selectedId = kb.id;
+    } else {
+      kb.mode = "image";
+      kb.imageDataUrl = dataUrl;
+      if (suggestedName && /^Planchette \d+$/.test(kb.name)) {
+        kb.name = suggestedName;
+      }
+      kb.updatedAt = Date.now();
+    }
+
+    saveState();
+    renderTable();
+    renderEditor();
+    showToast(`Image chargée dans « ${kb.name} ».`, "success");
+  }
+
+  async function handleImportedFiles(files) {
+    const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    if (imageFiles.length === 0) {
+      showToast("Veuillez sélectionner un fichier image valide (PNG, JPG, WebP...).", "warning");
+      return;
+    }
+
+    if (imageFiles.length === 1) {
+      const file = imageFiles[0];
+      const baseName = file.name.replace(/\.[^.]+$/, "");
+      const dataUrl = await readBlobAsDataUrl(file);
+      await applyImageToKneeboard(dataUrl, baseName);
+      return;
+    }
+
+    // Import multiple : une planchette par image
+    for (const file of imageFiles) {
+      const baseName = file.name.replace(/\.[^.]+$/, "");
+      const dataUrl = await readBlobAsDataUrl(file);
+      const kb = {
+        id: createId(),
+        name: baseName,
+        targetFolder: "",
+        enabled: false,
+        mode: "image",
+        sheetTheme: "light",
+        colLeft: "",
+        colRight: "",
+        imageDataUrl: dataUrl,
+        writtenLocation: null,
+        updatedAt: Date.now()
+      };
+      state.kneeboards.unshift(kb);
+      state.selectedId = kb.id;
+    }
+    saveState();
+    renderTable();
+    renderEditor();
+    showToast(`${imageFiles.length} images importées.`, "success");
+  }
+
+  async function pasteImageFromClipboardButton() {
+    if (!navigator.clipboard || typeof navigator.clipboard.read !== "function") {
+      showToast("Utilisez directement Ctrl+V pour coller votre image.", "info");
+      return;
+    }
+    try {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const imgType = item.types.find((t) => t.startsWith("image/"));
+        if (imgType) {
+          const blob = await item.getType(imgType);
+          const dataUrl = await readBlobAsDataUrl(blob);
+          await applyImageToKneeboard(dataUrl, "Capture collée");
+          return;
+        }
+      }
+      showToast("Aucune image trouvée dans le presse-papier.", "warning");
+    } catch {
+      showToast("Accès presse-papier bloqué : appuyez directement sur Ctrl+V.", "info");
+    }
+  }
+
+  // ==========================================
+  // Écouteurs d'événements
+  // ==========================================
+  el.btnChooseDcsDir.addEventListener("click", chooseDcsDirectory);
+  el.btnNew.addEventListener("click", createNewKneeboard);
+  el.btnSave.addEventListener("click", saveCurrentKneeboard);
+  el.btnDelete.addEventListener("click", deleteCurrentKneeboard);
+  el.btnExportPng.addEventListener("click", exportCurrentPng);
+  el.btnPasteImage.addEventListener("click", pasteImageFromClipboardButton);
+
+  el.btnImport.addEventListener("click", () => {
+    el.fileInput.value = "";
+    el.fileInput.click();
+  });
+
+  el.fileInput.addEventListener("change", (e) => {
+    if (e.target.files?.length) {
+      handleImportedFiles(e.target.files);
+    }
+  });
+
+  el.btnThemeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyAppTheme(next);
+  });
+
+  el.editorNameInput.addEventListener("input", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.name = e.target.value;
+    kb.updatedAt = Date.now();
+    saveState();
+    renderTable();
+    if (kb.mode === "text") {
+      el.sheetPreviewTitle.textContent = kb.name || "Sans titre";
+    }
+  });
+
+  el.btnModeText.addEventListener("click", () => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.mode = "text";
+    saveState();
+    renderTable();
+    renderEditor();
+  });
+
+  el.btnModeImage.addEventListener("click", () => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.mode = "image";
+    saveState();
+    renderTable();
+    renderEditor();
+  });
+
+  el.btnViewSplit.addEventListener("click", () => setTextViewMode("split"));
+  el.btnViewEdit.addEventListener("click", () => setTextViewMode("edit"));
+  el.btnViewPreview.addEventListener("click", () => setTextViewMode("preview"));
+
+  el.sheetThemeSelect.addEventListener("change", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.sheetTheme = e.target.value;
+    saveState();
+    renderEditor();
+  });
+
+  el.keywordsInput.addEventListener("input", (e) => {
+    state.keywordsRaw = e.target.value;
+    saveState();
+    const kb = getSelectedKneeboard();
+    if (kb && kb.mode === "text") {
+      renderTextPreview(kb);
+    }
+  });
+
+  el.colLeftInput.addEventListener("input", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.colLeft = e.target.value;
+    kb.updatedAt = Date.now();
+    saveState();
+    renderColumnToDom(el.previewColLeft, kb.colLeft);
+  });
+
+  el.colRightInput.addEventListener("input", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.colRight = e.target.value;
+    kb.updatedAt = Date.now();
+    saveState();
+    renderColumnToDom(el.previewColRight, kb.colRight);
+  });
+
+  el.searchInput.addEventListener("input", (e) => {
+    state.searchQuery = e.target.value;
+    renderTable();
+  });
+
+  el.btnResetSamples.addEventListener("click", () => {
+    if (!window.confirm("Réajouter les fiches d'exemple (Viacom Commands, Hornet Quick Start, Viper BVR) ?")) {
+      return;
+    }
+    const samples = createSampleKneeboards().map((s) => ({ ...s, id: createId() }));
+    state.kneeboards = [...samples, ...state.kneeboards];
+    state.selectedId = samples[0].id;
+    saveState();
+    renderTable();
+    renderEditor();
+    showToast("Fiches d'exemple ajoutées.", "success");
+  });
+
+  // Raccourci global Ctrl+V pour coller une image
+  document.addEventListener("paste", async (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        e.preventDefault();
+        const blob = item.getAsFile();
+        if (blob) {
+          const dataUrl = await readBlobAsDataUrl(blob);
+          await applyImageToKneeboard(dataUrl, "Capture collée");
+        }
+        return;
+      }
+    }
+  });
+
+  // Raccourci Ctrl+S pour enregistrer
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      saveCurrentKneeboard();
+    }
+  });
+
+  // Glisser-déposer sur la zone image
+  ["dragenter", "dragover"].forEach((evtName) => {
+    el.imageDropzone.addEventListener(evtName, (e) => {
+      e.preventDefault();
+      el.imageDropzone.classList.add("dragover");
+    });
+  });
+
+  ["dragleave", "drop"].forEach((evtName) => {
+    el.imageDropzone.addEventListener(evtName, (e) => {
+      e.preventDefault();
+      el.imageDropzone.classList.remove("dragover");
+    });
+  });
+
+  el.imageDropzone.addEventListener("drop", (e) => {
+    if (e.dataTransfer?.files?.length) {
+      handleImportedFiles(e.dataTransfer.files);
+    }
+  });
+
+  // ==========================================
+  // Initialisation
+  // ==========================================
+  initTheme();
+  loadState();
+  updateDcsStatusUi();
+  renderTable();
+  renderEditor();
+})();
