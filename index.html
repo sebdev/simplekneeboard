@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -236,8 +236,13 @@
         </div>
 
         <div class="list-footer">
-          <span>Sauvegarde auto locale active</span>
-          <button type="button" id="btnResetSamples" class="link-btn" title="Réinjecter les fiches d'exemple">Restaurer exemples</button>
+          <div class="footer-actions">
+            <button type="button" id="btnExportJson" class="link-btn" title="Télécharger une sauvegarde complète de toutes vos fiches (.json)">Sauvegarder .json</button>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <button type="button" id="btnImportJson" class="link-btn" title="Restaurer vos fiches depuis un fichier .json">Charger .json</button>
+            <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+          </div>
+          <button type="button" id="btnResetSamples" class="link-btn muted-link" title="Réinjecter les fiches d'exemple">Exemples</button>
         </div>
       </aside>
     </main>
@@ -267,6 +272,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

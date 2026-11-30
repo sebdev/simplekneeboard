@@ -902,9 +902,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 0.75rem;
   color: var(--text-muted);
   background: var(--bg-surface);
+}
+
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-sep {
+  color: var(--border-strong);
 }
 
 .link-btn {
@@ -914,6 +925,10 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.link-btn.muted-link {
+  color: var(--text-secondary);
 }
 
 .link-btn:hover {

@@ -12,6 +12,7 @@
   const DEFAULT_KEYWORDS = "REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB";
   const CANVAS_WIDTH = 1024;
   const CANVAS_HEIGHT = 1365;
+  const DCS_BACKUP_FILENAME = "simplekb-data.json";
 
   // ==========================================
   // Fiches d'exemple pour démarrer tout de suite
@@ -216,6 +217,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     kbCounter: document.getElementById("kbCounter"),
     searchInput: document.getElementById("searchInput"),
     kbTableBody: document.getElementById("kbTableBody"),
+    btnExportJson: document.getElementById("btnExportJson"),
+    btnImportJson: document.getElementById("btnImportJson"),
+    jsonFileInput: document.getElementById("jsonFileInput"),
     btnResetSamples: document.getElementById("btnResetSamples"),
     toastContainer: document.getElementById("toastContainer")
   };
@@ -759,6 +763,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     if (!kb.enabled) {
       saveState();
+      await writeDcsBackupJson();
       if (!silent) {
         const pathLabel = targetFolder ? `${targetFolder}/${fileName}` : fileName;
         showToast(`Planchette retirée de DCS : ${pathLabel}`, "info");
@@ -776,6 +781,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       kb.writtenLocation = { folder: targetFolder, fileName };
       saveState();
+      await writeDcsBackupJson();
 
       if (!silent) {
         const dest = targetFolder ? `${targetFolder}/${fileName}` : fileName;
@@ -785,6 +791,140 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     } catch (err) {
       showToast(`Erreur écriture DCS (${kb.name}) : ${err.message}`, "error");
       return false;
+    }
+  }
+
+  // ==========================================
+  // Sauvegarde / Restauration JSON (fichier & dossier DCS)
+  // ==========================================
+  function buildBackupPayload() {
+    return {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      keywordsRaw: state.keywordsRaw,
+      kneeboards: state.kneeboards.map((kb) => ({
+        ...kb,
+        writtenLocation: null
+      }))
+    };
+  }
+
+  function validateAndNormalizeBackup(rawData) {
+    const items = Array.isArray(rawData) ? rawData : rawData?.kneeboards;
+    if (!Array.isArray(items)) {
+      throw new Error("Format de sauvegarde JSON invalide.");
+    }
+
+    const normalized = items.map((item, idx) => {
+      if (!item || typeof item !== "object") {
+        throw new Error(`Entrée #${idx + 1} invalide dans le fichier JSON.`);
+      }
+      return {
+        id: typeof item.id === "string" && item.id ? item.id : createId(),
+        name: typeof item.name === "string" && item.name.trim() ? item.name : `Planchette ${idx + 1}`,
+        targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
+        enabled: Boolean(item.enabled),
+        mode: item.mode === "image" ? "image" : "text",
+        sheetTheme: SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "light",
+        colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
+        colRight: typeof item.colRight === "string" ? item.colRight : "",
+        imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
+        writtenLocation: null,
+        updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
+      };
+    });
+
+    const keywordsRaw =
+      !Array.isArray(rawData) && typeof rawData?.keywordsRaw === "string"
+        ? rawData.keywordsRaw
+        : null;
+
+    return { kneeboards: normalized, keywordsRaw };
+  }
+
+  function applyBackupPayload(payload) {
+    state.kneeboards = payload.kneeboards;
+    state.selectedId = payload.kneeboards[0]?.id || null;
+    if (payload.keywordsRaw !== null) {
+      state.keywordsRaw = payload.keywordsRaw;
+      el.keywordsInput.value = state.keywordsRaw;
+    }
+    saveState();
+    renderTable();
+    renderEditor();
+  }
+
+  async function writeDcsBackupJson() {
+    if (!state.dcsDirHandle) return false;
+    try {
+      const granted = await ensureDcsPermission();
+      if (!granted) return false;
+      const fileHandle = await state.dcsDirHandle.getFileHandle(DCS_BACKUP_FILENAME, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(JSON.stringify(buildBackupPayload(), null, 2));
+      await writable.close();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function tryLoadDcsBackupJson(dirHandle) {
+    try {
+      const fileHandle = await dirHandle.getFileHandle(DCS_BACKUP_FILENAME, { create: false });
+      const file = await fileHandle.getFile();
+      const text = await file.text();
+      const parsed = validateAndNormalizeBackup(JSON.parse(text));
+      if (parsed.kneeboards.length === 0) return false;
+
+      const shouldRestore = window.confirm(
+        `Une sauvegarde « ${DCS_BACKUP_FILENAME} » (${parsed.kneeboards.length} planchette(s)) a été trouvée dans ce dossier DCS.\n\nVoulez-vous restaurer ces planchettes dans l'éditeur ?`
+      );
+      if (!shouldRestore) return false;
+
+      applyBackupPayload(parsed);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function exportBackupJson() {
+    const payload = buildBackupPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `simplekb-backup-${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Sauvegarde exportée (${payload.kneeboards.length} planchette(s)).`, "success");
+  }
+
+  async function importBackupJsonFile(file) {
+    try {
+      const text = await file.text();
+      const parsed = validateAndNormalizeBackup(JSON.parse(text));
+
+      if (
+        state.kneeboards.length > 0 &&
+        !window.confirm(
+          `Charger ${parsed.kneeboards.length} planchette(s) depuis « ${file.name} » ?\n\nCela remplacera la liste actuelle dans l'éditeur.`
+        )
+      ) {
+        return;
+      }
+
+      applyBackupPayload(parsed);
+      if (state.dcsDirHandle) {
+        await writeDcsBackupJson();
+      }
+      showToast(`${parsed.kneeboards.length} planchette(s) restaurée(s) depuis le JSON.`, "success");
+    } catch (err) {
+      showToast(`Impossible de charger le fichier JSON : ${err.message}`, "error");
     }
   }
 
@@ -802,6 +942,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       state.dcsDirHandle = handle;
       updateDcsStatusUi();
 
+      const restoredFromDcs = await tryLoadDcsBackupJson(handle);
+
       const activeKbs = state.kneeboards.filter((k) => k.enabled);
       let syncedCount = 0;
       for (const kb of activeKbs) {
@@ -809,13 +951,20 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         if (ok) syncedCount++;
       }
 
-      if (syncedCount > 0) {
+      await writeDcsBackupJson();
+
+      if (restoredFromDcs) {
         showToast(
-          `Dossier « ${handle.name} » lié — ${syncedCount} planchette(s) active(s) synchronisée(s).`,
+          `Dossier « ${handle.name} » lié — sauvegarde restaurée et ${syncedCount} PNG synchronisé(s).`,
+          "success"
+        );
+      } else if (syncedCount > 0) {
+        showToast(
+          `Dossier « ${handle.name} » lié — ${syncedCount} planchette(s) active(s) et ${DCS_BACKUP_FILENAME} synchronisés.`,
           "success"
         );
       } else {
-        showToast(`Dossier « ${handle.name} » lié avec succès.`, "success");
+        showToast(`Dossier « ${handle.name} » lié (${DCS_BACKUP_FILENAME} sauvegardé).`, "success");
       }
     } catch (err) {
       if (err.name !== "AbortError") {
@@ -1072,6 +1221,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       await syncKneeboardToDcs(kb);
     } else if (state.dcsDirHandle && !kb.enabled && kb.writtenLocation) {
       await syncKneeboardToDcs(kb);
+    } else if (state.dcsDirHandle) {
+      await writeDcsBackupJson();
+      showToast(`« ${kb.name} » enregistrée (local + ${DCS_BACKUP_FILENAME}).`, "success");
     } else {
       showToast(`« ${kb.name} » enregistrée en local.`, "success");
     }
@@ -1097,6 +1249,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     state.selectedId = state.kneeboards[Math.min(idx, state.kneeboards.length - 1)]?.id || null;
 
     saveState();
+    if (state.dcsDirHandle) {
+      await writeDcsBackupJson();
+    }
     renderTable();
     renderEditor();
     showToast(`Planchette « ${kb.name} » supprimée.`, "info");
@@ -1332,6 +1487,20 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderTable();
+  });
+
+  el.btnExportJson.addEventListener("click", exportBackupJson);
+
+  el.btnImportJson.addEventListener("click", () => {
+    el.jsonFileInput.value = "";
+    el.jsonFileInput.click();
+  });
+
+  el.jsonFileInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      importBackupJsonFile(file);
+    }
   });
 
   el.btnResetSamples.addEventListener("click", () => {
