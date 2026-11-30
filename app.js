@@ -565,6 +565,45 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
   }
 
+  const SHEET_PALETTES = {
+    light: {
+      bg: "#ffffff",
+      headerBorder: "#1e293b",
+      title: "#0f172a",
+      badgeBg: "#e2e8f0",
+      badgeText: "#334155",
+      divider: "rgba(100, 116, 139, 0.32)",
+      heading: "#0f172a",
+      headingLine: "rgba(100, 116, 139, 0.4)",
+      text: "#111827",
+      red: "#dc2626"
+    },
+    gray: {
+      bg: "#aeb6c2",
+      headerBorder: "#1e293b",
+      title: "#0f172a",
+      badgeBg: "#94a0b0",
+      badgeText: "#0f172a",
+      divider: "rgba(15, 23, 42, 0.25)",
+      heading: "#0f172a",
+      headingLine: "rgba(15, 23, 42, 0.32)",
+      text: "#111827",
+      red: "#b91c1c"
+    },
+    dark: {
+      bg: "#0f172a",
+      headerBorder: "#38bdf8",
+      title: "#f8fafc",
+      badgeBg: "#1e293b",
+      badgeText: "#7dd3fc",
+      divider: "rgba(148, 163, 184, 0.3)",
+      heading: "#38bdf8",
+      headingLine: "rgba(56, 189, 248, 0.35)",
+      text: "#e2e8f0",
+      red: "#f87171"
+    }
+  };
+
   async function renderKneeboardToBlob(kb) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -581,32 +620,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       canvas.width = CANVAS_WIDTH;
       canvas.height = CANVAS_HEIGHT;
 
-      const isDark = kb.sheetTheme === "dark";
-      const palette = isDark
-        ? {
-            bg: "#0f172a",
-            headerBorder: "#38bdf8",
-            title: "#f8fafc",
-            badgeBg: "#1e293b",
-            badgeText: "#7dd3fc",
-            divider: "rgba(148, 163, 184, 0.3)",
-            heading: "#38bdf8",
-            headingLine: "rgba(56, 189, 248, 0.35)",
-            text: "#e2e8f0",
-            red: "#f87171"
-          }
-        : {
-            bg: "#ffffff",
-            headerBorder: "#1e293b",
-            title: "#0f172a",
-            badgeBg: "#e2e8f0",
-            badgeText: "#334155",
-            divider: "rgba(100, 116, 139, 0.32)",
-            heading: "#0f172a",
-            headingLine: "rgba(100, 116, 139, 0.4)",
-            text: "#111827",
-            red: "#dc2626"
-          };
+      const palette = SHEET_PALETTES[kb.sheetTheme] || SHEET_PALETTES.light;
 
       // Fond
       ctx.fillStyle = palette.bg;
@@ -849,10 +863,11 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     if (!isImageMode) {
       el.colLeftInput.value = kb.colLeft || "";
       el.colRightInput.value = kb.colRight || "";
-      el.sheetThemeSelect.value = kb.sheetTheme || "light";
+      const sheetTheme = SHEET_PALETTES[kb.sheetTheme] ? kb.sheetTheme : "light";
+      el.sheetThemeSelect.value = sheetTheme;
 
-      el.kneeboardSheet.classList.toggle("sheet-dark", kb.sheetTheme === "dark");
-      el.kneeboardSheet.classList.toggle("sheet-light", kb.sheetTheme !== "dark");
+      el.kneeboardSheet.classList.remove("sheet-light", "sheet-gray", "sheet-dark");
+      el.kneeboardSheet.classList.add(`sheet-${sheetTheme}`);
 
       renderTextPreview(kb);
     } else {

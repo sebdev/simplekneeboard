@@ -544,6 +544,12 @@ body {
   color: #111827;
 }
 
+.kneeboard-sheet.sheet-gray {
+  background: #aeb6c2;
+  color: #111827;
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
 .kneeboard-sheet.sheet-dark {
   background: #0f172a;
   color: #e2e8f0;
@@ -587,6 +593,15 @@ body {
 .sheet-dark .sheet-target-badge {
   background: #1e293b;
   color: #7dd3fc;
+}
+
+.sheet-gray .sheet-target-badge {
+  background: #94a0b0;
+  color: #0f172a;
+}
+
+.sheet-gray .sheet-divider {
+  background: rgba(15, 23, 42, 0.25);
 }
 
 .sheet-columns {
@@ -645,6 +660,14 @@ body {
 
 .sheet-dark .kw-red {
   color: #f87171;
+}
+
+.sheet-gray .kw-red {
+  color: #b91c1c;
+}
+
+.sheet-gray .kb-section-title {
+  border-bottom-color: rgba(15, 23, 42, 0.32);
 }
 
 /* Workspace Image */
