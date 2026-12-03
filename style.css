@@ -393,8 +393,24 @@ body {
 }
 
 .keywords-input {
-  width: 240px;
+  width: 210px;
 }
+
+.keywords-input-sm {
+  width: 145px;
+}
+
+.kw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kw-dot-red { background: #ef4444; }
+.kw-dot-blue { background: #3b82f6; }
+.kw-dot-green { background: #22c55e; }
 
 .mini-select:focus,
 .keywords-input:focus {
@@ -445,14 +461,54 @@ body {
 
 .syntax-hint {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: 0.75rem;
+  gap: 8px;
+  font-size: 0.74rem;
   color: var(--text-secondary);
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
+}
+
+.format-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fmt-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.fmt-btn:hover {
+  background: var(--bg-surface-hover);
+}
+
+.fmt-btn.fmt-red { color: #ef4444; border-color: rgba(239, 68, 68, 0.4); }
+.fmt-btn.fmt-blue { color: #60a5fa; border-color: rgba(59, 130, 246, 0.45); }
+.fmt-btn.fmt-green { color: #4ade80; border-color: rgba(34, 197, 94, 0.45); }
+
+[data-theme="light"] .fmt-btn.fmt-red { color: #dc2626; }
+[data-theme="light"] .fmt-btn.fmt-blue { color: #1d4ed8; }
+[data-theme="light"] .fmt-btn.fmt-green { color: #15803d; }
+
+.syntax-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .syntax-hint code {
@@ -658,12 +714,38 @@ body {
   font-weight: 800;
 }
 
+.kw-blue {
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.kw-green {
+  color: #15803d;
+  font-weight: 800;
+}
+
 .sheet-dark .kw-red {
   color: #f87171;
 }
 
+.sheet-dark .kw-blue {
+  color: #60a5fa;
+}
+
+.sheet-dark .kw-green {
+  color: #4ade80;
+}
+
 .sheet-gray .kw-red {
   color: #dc2626;
+}
+
+.sheet-gray .kw-blue {
+  color: #1d4ed8;
+}
+
+.sheet-gray .kw-green {
+  color: #15803d;
 }
 
 .sheet-gray .kb-section-title {

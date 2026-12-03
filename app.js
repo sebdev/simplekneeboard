@@ -6,6 +6,8 @@
     SELECTED_ID: "simplekb_selected_id_v1",
     THEME: "simplekb_theme_v1",
     KEYWORDS: "simplekb_keywords_v1",
+    KEYWORDS_BLUE: "simplekb_keywords_blue_v1",
+    KEYWORDS_GREEN: "simplekb_keywords_green_v1",
     INITIALIZED: "simplekb_initialized_v1"
   };
 
@@ -168,6 +170,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     searchQuery: "",
     textViewMode: "split",
     keywordsRaw: DEFAULT_KEYWORDS,
+    keywordsBlueRaw: "",
+    keywordsGreenRaw: "",
+    activeColInput: null,
     dcsDirHandle: null
   };
 
@@ -197,6 +202,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnViewPreview: document.getElementById("btnViewPreview"),
     sheetThemeSelect: document.getElementById("sheetThemeSelect"),
     keywordsInput: document.getElementById("keywordsInput"),
+    keywordsBlueInput: document.getElementById("keywordsBlueInput"),
+    keywordsGreenInput: document.getElementById("keywordsGreenInput"),
 
     textWorkspace: document.getElementById("textWorkspace"),
     colLeftInput: document.getElementById("colLeftInput"),
@@ -264,15 +271,30 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  function getKeywordRegex() {
-    const words = state.keywordsRaw
-      .split(",")
-      .map((w) => w.trim())
-      .filter(Boolean)
-      .sort((a, b) => b.length - a.length);
-    if (words.length === 0) return null;
-    const pattern = words.map(escapeRegExp).join("|");
-    return new RegExp(`\\b(${pattern})\\b`, "g");
+  function buildKeywordMatcher() {
+    const colorMap = new Map();
+    const sources = [
+      { raw: state.keywordsRaw, color: "red" },
+      { raw: state.keywordsBlueRaw, color: "blue" },
+      { raw: state.keywordsGreenRaw, color: "green" }
+    ];
+
+    for (const src of sources) {
+      const words = (src.raw || "").split(",").map((w) => w.trim()).filter(Boolean);
+      for (const word of words) {
+        if (!colorMap.has(word)) {
+          colorMap.set(word, src.color);
+        }
+      }
+    }
+
+    if (colorMap.size === 0) return null;
+    const sorted = Array.from(colorMap.keys()).sort((a, b) => b.length - a.length);
+    const pattern = sorted.map(escapeRegExp).join("|");
+    return {
+      regex: new RegExp(`\\b(${pattern})\\b`, "g"),
+      colorMap
+    };
   }
 
   function getSelectedKneeboard() {
@@ -288,11 +310,16 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const savedKbs = localStorage.getItem(STORAGE_KEYS.KNEEBOARDS);
       const savedSelected = localStorage.getItem(STORAGE_KEYS.SELECTED_ID);
       const savedKeywords = localStorage.getItem(STORAGE_KEYS.KEYWORDS);
+      const savedKeywordsBlue = localStorage.getItem(STORAGE_KEYS.KEYWORDS_BLUE);
+      const savedKeywordsGreen = localStorage.getItem(STORAGE_KEYS.KEYWORDS_GREEN);
 
-      if (savedKeywords !== null) {
-        state.keywordsRaw = savedKeywords;
-      }
+      if (savedKeywords !== null) state.keywordsRaw = savedKeywords;
+      if (savedKeywordsBlue !== null) state.keywordsBlueRaw = savedKeywordsBlue;
+      if (savedKeywordsGreen !== null) state.keywordsGreenRaw = savedKeywordsGreen;
+
       el.keywordsInput.value = state.keywordsRaw;
+      el.keywordsBlueInput.value = state.keywordsBlueRaw;
+      el.keywordsGreenInput.value = state.keywordsGreenRaw;
 
       if (!initialized) {
         state.kneeboards = createSampleKneeboards();
@@ -322,6 +349,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         localStorage.removeItem(STORAGE_KEYS.SELECTED_ID);
       }
       localStorage.setItem(STORAGE_KEYS.KEYWORDS, state.keywordsRaw);
+      localStorage.setItem(STORAGE_KEYS.KEYWORDS_BLUE, state.keywordsBlueRaw);
+      localStorage.setItem(STORAGE_KEYS.KEYWORDS_GREEN, state.keywordsGreenRaw);
     } catch {
       showToast("Espace localStorage saturé : impossible de sauvegarder toutes les images.", "warning");
     }
@@ -356,45 +385,69 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   // ==========================================
-  // Parseur texte 2 colonnes (Titres gras + Mots-clés rouges)
+  // Parseur texte 2 colonnes (Titres gras + Mots-clés & balises couleur)
   // ==========================================
-  function tokenizeInline(text, kwRegex) {
-    const segments = [];
-    // Découpe d'abord **gras** puis mots-clés rouges à l'intérieur
-    const boldParts = text.split(/(\*\*[^*]+\*\*)/g);
-    for (const part of boldParts) {
-      if (!part) continue;
-      let isBold = false;
-      let content = part;
-      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-        isBold = true;
-        content = part.slice(2, -2);
-      }
+  const INLINE_COLOR_MAP = {
+    r: "red",
+    rouge: "red",
+    red: "red",
+    b: "blue",
+    bleu: "blue",
+    blue: "blue",
+    v: "green",
+    vert: "green",
+    g: "green",
+    green: "green"
+  };
 
-      if (!kwRegex) {
-        segments.push({ text: content, bold: isBold, red: false });
+  function tokenizeInline(text, kwMatcher) {
+    const segments = [];
+    const inlineParts = text.split(/(\*\*[^*]+\*\*|\[(?:r|rouge|red|b|bleu|blue|v|vert|g|green):[^\]]+\])/gi);
+
+    for (const part of inlineParts) {
+      if (!part) continue;
+
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        pushKeywordSegments(part.slice(2, -2), true, null, kwMatcher, segments);
         continue;
       }
 
-      kwRegex.lastIndex = 0;
-      let lastIdx = 0;
-      let match;
-      while ((match = kwRegex.exec(content)) !== null) {
-        if (match.index > lastIdx) {
-          segments.push({ text: content.slice(lastIdx, match.index), bold: isBold, red: false });
-        }
-        segments.push({ text: match[0], bold: true, red: true });
-        lastIdx = match.index + match[0].length;
+      const tagMatch = part.match(/^\[(r|rouge|red|b|bleu|blue|v|vert|g|green):([^\]]+)\]$/i);
+      if (tagMatch) {
+        const tagColor = INLINE_COLOR_MAP[tagMatch[1].toLowerCase()] || null;
+        segments.push({ text: tagMatch[2], bold: true, color: tagColor });
+        continue;
       }
-      if (lastIdx < content.length) {
-        segments.push({ text: content.slice(lastIdx), bold: isBold, red: false });
-      }
+
+      pushKeywordSegments(part, false, null, kwMatcher, segments);
     }
     return segments;
   }
 
+  function pushKeywordSegments(content, baseBold, baseColor, kwMatcher, out) {
+    if (!kwMatcher) {
+      out.push({ text: content, bold: baseBold, color: baseColor });
+      return;
+    }
+
+    kwMatcher.regex.lastIndex = 0;
+    let lastIdx = 0;
+    let match;
+    while ((match = kwMatcher.regex.exec(content)) !== null) {
+      if (match.index > lastIdx) {
+        out.push({ text: content.slice(lastIdx, match.index), bold: baseBold, color: baseColor });
+      }
+      const matchedColor = kwMatcher.colorMap.get(match[0]) || "red";
+      out.push({ text: match[0], bold: true, color: matchedColor });
+      lastIdx = match.index + match[0].length;
+    }
+    if (lastIdx < content.length) {
+      out.push({ text: content.slice(lastIdx), bold: baseBold, color: baseColor });
+    }
+  }
+
   function parseColumnLines(rawText) {
-    const kwRegex = getKeywordRegex();
+    const kwMatcher = buildKeywordMatcher();
     const lines = (rawText || "").split(/\r?\n/);
     return lines.map((line) => {
       const trimmed = line.trim();
@@ -410,7 +463,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       }
       return {
         type: "line",
-        segments: tokenizeInline(line, kwRegex)
+        segments: tokenizeInline(line, kwMatcher)
       };
     });
   }
@@ -432,9 +485,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         const p = document.createElement("div");
         p.className = "kb-line";
         for (const seg of item.segments) {
-          if (seg.red) {
+          if (seg.color) {
             const span = document.createElement("span");
-            span.className = "kw-red";
+            span.className = `kw-${seg.color}`;
             span.textContent = seg.text;
             p.appendChild(span);
           } else if (seg.bold) {
@@ -469,7 +522,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const pieces = seg.text.split(/(\s+)/);
       for (const piece of pieces) {
         if (piece.length > 0) {
-          tokens.push({ text: piece, bold: seg.bold, red: seg.red });
+          tokens.push({ text: piece, bold: seg.bold, color: seg.color || null });
         }
       }
     }
@@ -523,7 +576,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
         const headingLines = wrapStyledSegments(
           ctx,
-          [{ text: item.text.toUpperCase(), bold: true, red: false }],
+          [{ text: item.text.toUpperCase(), bold: true, color: null }],
           width,
           fontHeading,
           fontHeading
@@ -560,7 +613,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         let cursorX = x;
         for (const tok of lineTokens) {
           ctx.font = tok.bold ? fontBold : fontRegular;
-          ctx.fillStyle = tok.red ? palette.red : palette.text;
+          ctx.fillStyle = tok.color ? (palette[tok.color] || palette.text) : palette.text;
           ctx.fillText(tok.text, cursorX, cursorY);
           cursorX += tok.width;
         }
@@ -580,7 +633,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       heading: "#0f172a",
       headingLine: "rgba(100, 116, 139, 0.4)",
       text: "#111827",
-      red: "#dc2626"
+      red: "#dc2626",
+      blue: "#1d4ed8",
+      green: "#15803d"
     },
     gray: {
       bg: "#c0c0c0",
@@ -592,7 +647,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       heading: "#0f172a",
       headingLine: "rgba(15, 23, 42, 0.32)",
       text: "#111827",
-      red: "#dc2626"
+      red: "#dc2626",
+      blue: "#1d4ed8",
+      green: "#15803d"
     },
     dark: {
       bg: "#0f172a",
@@ -604,7 +661,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       heading: "#38bdf8",
       headingLine: "rgba(56, 189, 248, 0.35)",
       text: "#e2e8f0",
-      red: "#f87171"
+      red: "#f87171",
+      blue: "#60a5fa",
+      green: "#4ade80"
     }
   };
 
@@ -802,6 +861,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       version: 1,
       exportedAt: new Date().toISOString(),
       keywordsRaw: state.keywordsRaw,
+      keywordsBlueRaw: state.keywordsBlueRaw,
+      keywordsGreenRaw: state.keywordsGreenRaw,
       kneeboards: state.kneeboards.map((kb) => ({
         ...kb,
         writtenLocation: null
@@ -838,8 +899,16 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       !Array.isArray(rawData) && typeof rawData?.keywordsRaw === "string"
         ? rawData.keywordsRaw
         : null;
+    const keywordsBlueRaw =
+      !Array.isArray(rawData) && typeof rawData?.keywordsBlueRaw === "string"
+        ? rawData.keywordsBlueRaw
+        : null;
+    const keywordsGreenRaw =
+      !Array.isArray(rawData) && typeof rawData?.keywordsGreenRaw === "string"
+        ? rawData.keywordsGreenRaw
+        : null;
 
-    return { kneeboards: normalized, keywordsRaw };
+    return { kneeboards: normalized, keywordsRaw, keywordsBlueRaw, keywordsGreenRaw };
   }
 
   function applyBackupPayload(payload) {
@@ -848,6 +917,14 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     if (payload.keywordsRaw !== null) {
       state.keywordsRaw = payload.keywordsRaw;
       el.keywordsInput.value = state.keywordsRaw;
+    }
+    if (payload.keywordsBlueRaw !== null) {
+      state.keywordsBlueRaw = payload.keywordsBlueRaw;
+      el.keywordsBlueInput.value = state.keywordsBlueRaw;
+    }
+    if (payload.keywordsGreenRaw !== null) {
+      state.keywordsGreenRaw = payload.keywordsGreenRaw;
+      el.keywordsGreenInput.value = state.keywordsGreenRaw;
     }
     saveState();
     renderTable();
@@ -1457,13 +1534,59 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     renderEditor();
   });
 
-  el.keywordsInput.addEventListener("input", (e) => {
-    state.keywordsRaw = e.target.value;
-    saveState();
+  function bindKeywordInput(inputEl, stateKey) {
+    inputEl.addEventListener("input", (e) => {
+      state[stateKey] = e.target.value;
+      saveState();
+      const kb = getSelectedKneeboard();
+      if (kb && kb.mode === "text") {
+        renderTextPreview(kb);
+      }
+    });
+  }
+
+  bindKeywordInput(el.keywordsInput, "keywordsRaw");
+  bindKeywordInput(el.keywordsBlueInput, "keywordsBlueRaw");
+  bindKeywordInput(el.keywordsGreenInput, "keywordsGreenRaw");
+
+  function wrapSelectionInEditor(wrapStart, wrapEnd) {
     const kb = getSelectedKneeboard();
-    if (kb && kb.mode === "text") {
-      renderTextPreview(kb);
+    if (!kb || kb.mode !== "text") return;
+    const textarea = state.activeColInput || el.colLeftInput;
+    const start = textarea.selectionStart ?? 0;
+    const end = textarea.selectionEnd ?? 0;
+    const selected = textarea.value.slice(start, end) || "texte";
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    textarea.value = before + wrapStart + selected + wrapEnd + after;
+
+    if (textarea === el.colRightInput) {
+      kb.colRight = textarea.value;
+      renderColumnToDom(el.previewColRight, kb.colRight);
+    } else {
+      kb.colLeft = textarea.value;
+      renderColumnToDom(el.previewColLeft, kb.colLeft);
     }
+    kb.updatedAt = Date.now();
+    saveState();
+
+    textarea.focus();
+    const selStart = start + wrapStart.length;
+    textarea.setSelectionRange(selStart, selStart + selected.length);
+  }
+
+  document.querySelectorAll(".fmt-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      wrapSelectionInEditor(btn.dataset.wrapStart, btn.dataset.wrapEnd);
+    });
+  });
+
+  el.colLeftInput.addEventListener("focus", () => {
+    state.activeColInput = el.colLeftInput;
+  });
+
+  el.colRightInput.addEventListener("focus", () => {
+    state.activeColInput = el.colRightInput;
   });
 
   el.colLeftInput.addEventListener("input", (e) => {
