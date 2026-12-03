@@ -214,6 +214,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     colLeftLabel: document.getElementById("colLeftLabel"),
     colLeftInput: document.getElementById("colLeftInput"),
     colRightInput: document.getElementById("colRightInput"),
+    btnInsertInlineImage: document.getElementById("btnInsertInlineImage"),
+    inlineImageInput: document.getElementById("inlineImageInput"),
     kneeboardSheet: document.getElementById("kneeboardSheet"),
     sheetColumns: document.getElementById("sheetColumns"),
     sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
@@ -463,6 +465,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (!trimmed) {
         return { type: "spacer" };
       }
+      const imgMatch = trimmed.match(/^\[img:([a-zA-Z0-9_-]+)\]$/);
+      if (imgMatch) {
+        return {
+          type: "image",
+          id: imgMatch[1]
+        };
+      }
       const headingMatch = trimmed.match(/^#{1,3}\s+(.+)$/);
       if (headingMatch) {
         return {
@@ -477,7 +486,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     });
   }
 
-  function renderColumnToDom(container, rawText) {
+  function renderColumnToDom(container, rawText, inlineImages = {}) {
     container.innerHTML = "";
     const parsed = parseColumnLines(rawText);
     for (const item of parsed) {
@@ -485,6 +494,23 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         const spacer = document.createElement("div");
         spacer.className = "kb-spacer";
         container.appendChild(spacer);
+      } else if (item.type === "image") {
+        const src = inlineImages && inlineImages[item.id];
+        if (src) {
+          const wrap = document.createElement("div");
+          wrap.className = "kb-inline-img-wrap";
+          const img = document.createElement("img");
+          img.className = "kb-inline-img";
+          img.src = src;
+          img.alt = `Image ${item.id}`;
+          wrap.appendChild(img);
+          container.appendChild(wrap);
+        } else {
+          const missing = document.createElement("div");
+          missing.className = "kb-inline-img-missing";
+          missing.textContent = `[Image introuvable : ${item.id}]`;
+          container.appendChild(missing);
+        }
       } else if (item.type === "heading") {
         const h = document.createElement("div");
         h.className = "kb-section-title";
@@ -561,7 +587,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return lines;
   }
 
-  function drawCanvasColumn(ctx, rawText, x, y, width, maxY, palette) {
+  function drawCanvasColumn(ctx, rawText, x, y, width, maxY, palette, loadedInlineImages) {
     const parsed = parseColumnLines(rawText);
     const fontRegular = '500 18px "Segoe UI", Inter, Arial, sans-serif';
     const fontBold = '700 18px "Segoe UI", Inter, Arial, sans-serif';
@@ -576,6 +602,40 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       if (item.type === "spacer") {
         cursorY += 12;
+        continue;
+      }
+
+      if (item.type === "image") {
+        const img = loadedInlineImages?.get(item.id);
+        if (!img) continue;
+
+        const marginX = 6;
+        const availW = Math.max(20, width - marginX * 2);
+        const availH = maxY - cursorY;
+        if (availH < 24) break;
+
+        const srcW = img.naturalWidth || availW;
+        const srcH = img.naturalHeight || availW;
+        let drawW = availW;
+        let drawH = Math.round((srcH * availW) / srcW);
+
+        if (drawH > availH) {
+          const scaleH = availH / drawH;
+          drawH = Math.floor(availH);
+          drawW = Math.max(1, Math.round(drawW * scaleH));
+        }
+
+        const offsetX = Math.round((availW - drawW) / 2);
+        if (!isFirst) cursorY += 4;
+        isFirst = false;
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, x + marginX + offsetX, cursorY, drawW, drawH);
+        ctx.restore();
+
+        cursorY += drawH + 10;
         continue;
       }
 
@@ -769,8 +829,26 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const maxY = CANVAS_HEIGHT - 34;
       const colCount = kb.columns === 1 ? 1 : 2;
 
+      // Préchargement des éventuelles images intégrées dans les colonnes texte
+      const loadedInlineImages = new Map();
+      const inlineMap = kb.inlineImages && typeof kb.inlineImages === "object" ? kb.inlineImages : {};
+      const referencedIds = new Set();
+      for (const line of [...parseColumnLines(kb.colLeft), ...(colCount === 2 ? parseColumnLines(kb.colRight) : [])]) {
+        if (line.type === "image" && inlineMap[line.id]) {
+          referencedIds.add(line.id);
+        }
+      }
+      for (const imgId of referencedIds) {
+        try {
+          const loadedImg = await loadImageElement(inlineMap[imgId]);
+          loadedInlineImages.set(imgId, loadedImg);
+        } catch {
+          // Ignore les images invalides
+        }
+      }
+
       if (colCount === 1) {
-        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, CANVAS_WIDTH - padX * 2, maxY, palette);
+        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, CANVAS_WIDTH - padX * 2, maxY, palette, loadedInlineImages);
       } else {
         const colGap = 40;
         const colWidth = (CANVAS_WIDTH - padX * 2 - colGap) / 2;
@@ -783,8 +861,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         ctx.lineTo(centerX, maxY);
         ctx.stroke();
 
-        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, colWidth, maxY, palette);
-        drawCanvasColumn(ctx, kb.colRight, padX + colWidth + colGap, colTop, colWidth, maxY, palette);
+        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, colWidth, maxY, palette, loadedInlineImages);
+        drawCanvasColumn(ctx, kb.colRight, padX + colWidth + colGap, colTop, colWidth, maxY, palette, loadedInlineImages);
       }
     }
 
@@ -935,6 +1013,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
         colRight: typeof item.colRight === "string" ? item.colRight : "",
         imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
+        inlineImages:
+          item.inlineImages && typeof item.inlineImages === "object" && !Array.isArray(item.inlineImages)
+            ? Object.fromEntries(
+                Object.entries(item.inlineImages).filter(([, v]) => typeof v === "string")
+              )
+            : {},
         writtenLocation: null,
         updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
       };
@@ -1156,8 +1240,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function renderTextPreview(kb) {
     el.sheetPreviewTitle.textContent = kb.name || "Sans titre";
     el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
-    renderColumnToDom(el.previewColLeft, kb.colLeft);
-    renderColumnToDom(el.previewColRight, kb.colRight);
+    renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
   }
 
   function renderImagePreview(kb) {
@@ -1466,14 +1550,14 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     showToast(`Image chargée dans « ${kb.name} ».`, "success");
   }
 
-  async function handleImportedFiles(files) {
+  async function handleImportedFiles(files, alwaysCreateNew = false) {
     const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (imageFiles.length === 0) {
       showToast("Veuillez sélectionner un fichier image valide (PNG, JPG, WebP...).", "warning");
       return;
     }
 
-    if (imageFiles.length === 1) {
+    if (!alwaysCreateNew && imageFiles.length === 1) {
       const file = imageFiles[0];
       const baseName = file.name.replace(/\.[^.]+$/, "");
       const dataUrl = await readBlobAsDataUrl(file);
@@ -1481,7 +1565,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       return;
     }
 
-    // Import multiple : une planchette par image
+    // Crée une planchette dédiée par image sélectionnée
     for (const file of imageFiles) {
       const baseName = file.name.replace(/\.[^.]+$/, "");
       const dataUrl = await readBlobAsDataUrl(file);
@@ -1496,6 +1580,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         colLeft: "",
         colRight: "",
         imageDataUrl: dataUrl,
+        inlineImages: {},
         writtenLocation: null,
         updatedAt: Date.now()
       };
@@ -1505,7 +1590,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     saveState();
     renderTable();
     renderEditor();
-    showToast(`${imageFiles.length} images importées.`, "success");
+    const label = imageFiles.length === 1 ? "1 planchette image créée." : `${imageFiles.length} planchettes image créées.`;
+    showToast(label, "success");
   }
 
   async function pasteImageFromClipboardButton() {
@@ -1547,7 +1633,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
   el.fileInput.addEventListener("change", (e) => {
     if (e.target.files?.length) {
-      handleImportedFiles(e.target.files);
+      handleImportedFiles(e.target.files, true);
     }
   });
 
@@ -1649,10 +1735,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     if (textarea === el.colRightInput) {
       kb.colRight = textarea.value;
-      renderColumnToDom(el.previewColRight, kb.colRight);
+      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
     } else {
       kb.colLeft = textarea.value;
-      renderColumnToDom(el.previewColLeft, kb.colLeft);
+      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
     }
     kb.updatedAt = Date.now();
     saveState();
@@ -1662,10 +1748,75 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     textarea.setSelectionRange(selStart, selStart + selected.length);
   }
 
-  document.querySelectorAll(".fmt-btn").forEach((btn) => {
+  function getActiveTextTextarea(kb) {
+    const isSingleCol = kb?.columns === 1;
+    return !isSingleCol && state.activeColInput === el.colRightInput
+      ? el.colRightInput
+      : el.colLeftInput;
+  }
+
+  async function insertInlineImageIntoColumn(blobOrFile, targetTextarea) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+
+    const textarea = targetTextarea || getActiveTextTextarea(kb);
+    const dataUrl = await readBlobAsDataUrl(blobOrFile);
+
+    if (!kb.inlineImages || typeof kb.inlineImages !== "object") {
+      kb.inlineImages = {};
+    }
+
+    let idx = 1;
+    while (kb.inlineImages[`img-${idx}`]) {
+      idx++;
+    }
+    const imgId = `img-${idx}`;
+    kb.inlineImages[imgId] = dataUrl;
+
+    const tag = `[img:${imgId}]`;
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    const prefix = before && !before.endsWith("\n") ? "\n" : "";
+    const suffix = after && !after.startsWith("\n") ? "\n" : "";
+    const inserted = prefix + tag + suffix;
+
+    textarea.value = before + inserted + after;
+    if (textarea === el.colRightInput) {
+      kb.colRight = textarea.value;
+      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+    } else {
+      kb.colLeft = textarea.value;
+      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    }
+
+    kb.updatedAt = Date.now();
+    saveState();
+    textarea.focus();
+    const caret = before.length + inserted.length;
+    textarea.setSelectionRange(caret, caret);
+    showToast(`Image ${tag} insérée dans la colonne.`, "success");
+  }
+
+  document.querySelectorAll(".fmt-btn[data-wrap-start]").forEach((btn) => {
     btn.addEventListener("click", () => {
       wrapSelectionInEditor(btn.dataset.wrapStart, btn.dataset.wrapEnd);
     });
+  });
+
+  el.btnInsertInlineImage.addEventListener("click", () => {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    el.inlineImageInput.value = "";
+    el.inlineImageInput.click();
+  });
+
+  el.inlineImageInput.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (file && file.type.startsWith("image/")) {
+      await insertInlineImageIntoColumn(file, getActiveTextTextarea(getSelectedKneeboard()));
+    }
   });
 
   el.colLeftInput.addEventListener("focus", () => {
@@ -1682,7 +1833,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     kb.colLeft = e.target.value;
     kb.updatedAt = Date.now();
     saveState();
-    renderColumnToDom(el.previewColLeft, kb.colLeft);
+    renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
   });
 
   el.colRightInput.addEventListener("input", (e) => {
@@ -1691,7 +1842,33 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     kb.colRight = e.target.value;
     kb.updatedAt = Date.now();
     saveState();
-    renderColumnToDom(el.previewColRight, kb.colRight);
+    renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+  });
+
+  [el.colLeftInput, el.colRightInput].forEach((textarea) => {
+    ["dragenter", "dragover"].forEach((evtName) => {
+      textarea.addEventListener(evtName, (e) => {
+        if (e.dataTransfer?.types?.includes("Files")) {
+          e.preventDefault();
+          textarea.classList.add("dragover");
+        }
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evtName) => {
+      textarea.addEventListener(evtName, () => {
+        textarea.classList.remove("dragover");
+      });
+    });
+
+    textarea.addEventListener("drop", async (e) => {
+      const file = Array.from(e.dataTransfer?.files || []).find((f) => f.type.startsWith("image/"));
+      if (file) {
+        e.preventDefault();
+        state.activeColInput = textarea;
+        await insertInlineImageIntoColumn(file, textarea);
+      }
+    });
   });
 
   el.searchInput.addEventListener("input", (e) => {
@@ -1726,7 +1903,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     showToast("Fiches d'exemple ajoutées.", "success");
   });
 
-  // Raccourci global Ctrl+V pour coller une image
+  // Raccourci global Ctrl+V pour coller une image (dans la colonne active si focus texte, sinon fiche Image)
   document.addEventListener("paste", async (e) => {
     const items = e.clipboardData?.items;
     if (!items) return;
@@ -1735,8 +1912,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         e.preventDefault();
         const blob = item.getAsFile();
         if (blob) {
-          const dataUrl = await readBlobAsDataUrl(blob);
-          await applyImageToKneeboard(dataUrl, "Capture collée");
+          const kb = getSelectedKneeboard();
+          const activeEl = document.activeElement;
+          const isEditingColumn =
+            kb &&
+            kb.mode === "text" &&
+            (activeEl === el.colLeftInput || activeEl === el.colRightInput);
+
+          if (isEditingColumn) {
+            await insertInlineImageIntoColumn(blob, activeEl);
+          } else {
+            const dataUrl = await readBlobAsDataUrl(blob);
+            await applyImageToKneeboard(dataUrl, "Capture collée");
+          }
         }
         return;
       }

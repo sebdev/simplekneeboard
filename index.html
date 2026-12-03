@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <div class="app-shell">
@@ -33,13 +33,13 @@
           <span>Coller image <kbd>Ctrl+V</kbd></span>
         </button>
 
-        <button type="button" id="btnImport" class="btn btn-secondary" title="Importer une ou plusieurs images (PNG, JPG, WebP)">
+        <button type="button" id="btnImport" class="btn btn-secondary" title="Importer une ou plusieurs images d'un coup (PNG, JPG, WebP) : crée automatiquement une planchette dédiée par image sélectionnée">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>Importer</span>
+          <span>Importer image(s)</span>
         </button>
         <input type="file" id="fileInput" accept="image/*" multiple hidden />
       </div>
@@ -192,6 +192,8 @@
                   <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
                   <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
                   <button type="button" class="fmt-btn fmt-green" data-wrap-start="[v:" data-wrap-end="]" title="Colorer la sélection en vert ([v:texte])">Vert</button>
+                  <button type="button" class="fmt-btn fmt-img" id="btnInsertInlineImage" title="Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)">+ Image</button>
+                  <input type="file" id="inlineImageInput" accept="image/*" hidden />
                 </div>
                 <span class="syntax-tags">
                   <code># Titre</code>
@@ -199,6 +201,7 @@
                   <code>[r:rouge]</code>
                   <code>[b:bleu]</code>
                   <code>[v:vert]</code>
+                  <code>[img:id]</code>
                 </span>
               </div>
               <div class="columns-editor" id="columnsEditor">
@@ -328,6 +331,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
