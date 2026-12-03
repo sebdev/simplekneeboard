@@ -530,6 +530,14 @@ body {
   gap: 10px;
 }
 
+.columns-editor.single-col {
+  grid-template-columns: 1fr;
+}
+
+.columns-editor.single-col #colRightWrap {
+  display: none;
+}
+
 .col-editor {
   display: flex;
   flex-direction: column;
@@ -667,6 +675,15 @@ body {
   grid-template-columns: 1fr 1px 1fr;
   gap: 14px;
   overflow: hidden;
+}
+
+.sheet-columns.single-col {
+  grid-template-columns: 1fr;
+}
+
+.sheet-columns.single-col .sheet-divider,
+.sheet-columns.single-col #previewColRight {
+  display: none;
 }
 
 .sheet-divider {

@@ -28,7 +28,8 @@
         targetFolder: "",
         enabled: true,
         mode: "text",
-        sheetTheme: "light",
+        sheetTheme: "gray",
+        imageBg: "black",
         colLeft: `# ATC / TOUR & TERRAIN
 REQ Takeoff — Demander décollage
 REQ Landing — Demander atterrissage
@@ -79,7 +80,8 @@ SHOW Kneeboard — Ouvrir/masquer planchette`,
         targetFolder: "FA-18C_hornet",
         enabled: true,
         mode: "text",
-        sheetTheme: "light",
+        sheetTheme: "gray",
+        imageBg: "black",
         colLeft: `# 1. ALIMENTATION & APU
 **BATT SW** → ON
 **FIRE TEST** → A & B (vérifier voyants)
@@ -129,6 +131,7 @@ ABORT **Jettison** → SELECT Stores + PUSH`,
         enabled: false,
         mode: "text",
         sheetTheme: "dark",
+        imageBg: "black",
         colLeft: `# A-A RADAR & BVR (F-16C)
 SELECT **DOGFIGHT / MRM** (HOTAS)
 **FCR** → RWS / TWS (TMS Right court = bascule)
@@ -200,15 +203,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnViewSplit: document.getElementById("btnViewSplit"),
     btnViewEdit: document.getElementById("btnViewEdit"),
     btnViewPreview: document.getElementById("btnViewPreview"),
+    columnsCountSelect: document.getElementById("columnsCountSelect"),
     sheetThemeSelect: document.getElementById("sheetThemeSelect"),
     keywordsInput: document.getElementById("keywordsInput"),
     keywordsBlueInput: document.getElementById("keywordsBlueInput"),
     keywordsGreenInput: document.getElementById("keywordsGreenInput"),
 
     textWorkspace: document.getElementById("textWorkspace"),
+    columnsEditor: document.getElementById("columnsEditor"),
+    colLeftLabel: document.getElementById("colLeftLabel"),
     colLeftInput: document.getElementById("colLeftInput"),
     colRightInput: document.getElementById("colRightInput"),
     kneeboardSheet: document.getElementById("kneeboardSheet"),
+    sheetColumns: document.getElementById("sheetColumns"),
     sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
     sheetTargetBadge: document.getElementById("sheetTargetBadge"),
     previewColLeft: document.getElementById("previewColLeft"),
@@ -680,9 +687,16 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return { x, y, width, height };
   }
 
-  function getImageBackgroundColor(sheetTheme) {
-    if (sheetTheme === "black") return "#000000";
-    return (SHEET_PALETTES[sheetTheme] || SHEET_PALETTES.light).bg;
+  function getImageTheme(kb) {
+    if (kb.imageBg === "black" || SHEET_PALETTES[kb.imageBg]) {
+      return kb.imageBg;
+    }
+    return "black";
+  }
+
+  function getImageBackgroundColor(imgTheme) {
+    if (imgTheme === "black") return "#000000";
+    return (SHEET_PALETTES[imgTheme] || SHEET_PALETTES.gray).bg;
   }
 
   async function renderKneeboardToBlob(kb) {
@@ -697,7 +711,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         throw new Error("Cette planchette ne contient aucune image.");
       }
       const img = await loadImageElement(kb.imageDataUrl);
-      ctx.fillStyle = getImageBackgroundColor(kb.sheetTheme);
+      ctx.fillStyle = getImageBackgroundColor(getImageTheme(kb));
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
       const rect = getImageFitRect(img.naturalWidth, img.naturalHeight);
@@ -705,7 +719,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
     } else {
-      const palette = SHEET_PALETTES[kb.sheetTheme] || SHEET_PALETTES.light;
+      const palette = SHEET_PALETTES[kb.sheetTheme] || SHEET_PALETTES.gray;
 
       // Fond
       ctx.fillStyle = palette.bg;
@@ -752,20 +766,26 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       // Colonnes
       const colTop = headerLineY + 34;
-      const colGap = 40;
-      const colWidth = (CANVAS_WIDTH - padX * 2 - colGap) / 2;
-      const centerX = padX + colWidth + colGap / 2;
       const maxY = CANVAS_HEIGHT - 34;
+      const colCount = kb.columns === 1 ? 1 : 2;
 
-      ctx.strokeStyle = palette.divider;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(centerX, colTop - 14);
-      ctx.lineTo(centerX, maxY);
-      ctx.stroke();
+      if (colCount === 1) {
+        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, CANVAS_WIDTH - padX * 2, maxY, palette);
+      } else {
+        const colGap = 40;
+        const colWidth = (CANVAS_WIDTH - padX * 2 - colGap) / 2;
+        const centerX = padX + colWidth + colGap / 2;
 
-      drawCanvasColumn(ctx, kb.colLeft, padX, colTop, colWidth, maxY, palette);
-      drawCanvasColumn(ctx, kb.colRight, padX + colWidth + colGap, colTop, colWidth, maxY, palette);
+        ctx.strokeStyle = palette.divider;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(centerX, colTop - 14);
+        ctx.lineTo(centerX, maxY);
+        ctx.stroke();
+
+        drawCanvasColumn(ctx, kb.colLeft, padX, colTop, colWidth, maxY, palette);
+        drawCanvasColumn(ctx, kb.colRight, padX + colWidth + colGap, colTop, colWidth, maxY, palette);
+      }
     }
 
     return new Promise((resolve, reject) => {
@@ -908,8 +928,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
         enabled: Boolean(item.enabled),
         mode: item.mode === "image" ? "image" : "text",
-        sheetTheme:
-          item.sheetTheme === "black" || SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "light",
+        columns: item.columns === 1 ? 1 : 2,
+        sheetTheme: SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "gray",
+        imageBg:
+          item.imageBg === "black" || SHEET_PALETTES[item.imageBg] ? item.imageBg : "black",
         colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
         colRight: typeof item.colRight === "string" ? item.colRight : "",
         imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
@@ -1110,9 +1132,16 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     el.imageWorkspace.classList.toggle("hidden", !isImageMode);
 
     if (!isImageMode) {
+      const colCount = kb.columns === 1 ? 1 : 2;
+      const isSingleCol = colCount === 1;
+      el.columnsCountSelect.value = String(colCount);
+      el.columnsEditor.classList.toggle("single-col", isSingleCol);
+      el.sheetColumns.classList.toggle("single-col", isSingleCol);
+      el.colLeftLabel.textContent = isSingleCol ? "Contenu" : "Colonne gauche";
+
       el.colLeftInput.value = kb.colLeft || "";
       el.colRightInput.value = kb.colRight || "";
-      const sheetTheme = SHEET_PALETTES[kb.sheetTheme] ? kb.sheetTheme : "light";
+      const sheetTheme = SHEET_PALETTES[kb.sheetTheme] ? kb.sheetTheme : "gray";
       el.sheetThemeSelect.value = sheetTheme;
 
       el.kneeboardSheet.classList.remove("sheet-light", "sheet-gray", "sheet-dark");
@@ -1132,8 +1161,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   function renderImagePreview(kb) {
-    const imgTheme =
-      kb.sheetTheme === "black" || SHEET_PALETTES[kb.sheetTheme] ? kb.sheetTheme : "light";
+    const imgTheme = getImageTheme(kb);
     el.imageBgSelect.value = imgTheme;
     el.imageSheetFrame.classList.remove("sheet-light", "sheet-gray", "sheet-dark", "sheet-black");
     el.imageSheetFrame.classList.add(`sheet-${imgTheme}`);
@@ -1300,7 +1328,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       targetFolder: "",
       enabled: false,
       mode: "text",
-      sheetTheme: "light",
+      columns: 2,
+      sheetTheme: "gray",
+      imageBg: "black",
       colLeft: "# SECTION 1\nREQ Action\nSELECT Option",
       colRight: "# SECTION 2\nGO Vérification\nSHOW Statut",
       imageDataUrl: null,
@@ -1411,7 +1441,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         targetFolder: kb?.targetFolder || "",
         enabled: false,
         mode: "image",
-        sheetTheme: "light",
+        sheetTheme: "gray",
+        imageBg: "black",
         colLeft: "",
         colRight: "",
         imageDataUrl: dataUrl,
@@ -1460,7 +1491,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         targetFolder: "",
         enabled: false,
         mode: "image",
-        sheetTheme: "light",
+        sheetTheme: "gray",
+        imageBg: "black",
         colLeft: "",
         colRight: "",
         imageDataUrl: dataUrl,
@@ -1558,6 +1590,18 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.btnViewEdit.addEventListener("click", () => setTextViewMode("edit"));
   el.btnViewPreview.addEventListener("click", () => setTextViewMode("preview"));
 
+  el.columnsCountSelect.addEventListener("change", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.columns = e.target.value === "1" ? 1 : 2;
+    if (kb.columns === 1 && state.activeColInput === el.colRightInput) {
+      state.activeColInput = el.colLeftInput;
+    }
+    kb.updatedAt = Date.now();
+    saveState();
+    renderEditor();
+  });
+
   el.sheetThemeSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
@@ -1569,7 +1613,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.imageBgSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
-    kb.sheetTheme = e.target.value;
+    kb.imageBg = e.target.value;
     saveState();
     renderImagePreview(kb);
   });
@@ -1592,7 +1636,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function wrapSelectionInEditor(wrapStart, wrapEnd) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
-    const textarea = state.activeColInput || el.colLeftInput;
+    const isSingleCol = kb.columns === 1;
+    const textarea = !isSingleCol && state.activeColInput === el.colRightInput
+      ? el.colRightInput
+      : el.colLeftInput;
     const start = textarea.selectionStart ?? 0;
     const end = textarea.selectionEnd ?? 0;
     const selected = textarea.value.slice(start, end) || "texte";

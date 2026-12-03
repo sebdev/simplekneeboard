@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div class="app-shell">
@@ -112,7 +112,7 @@
               aria-label="Nom de la planchette"
             />
             <div class="segmented-control" role="group" aria-label="Type de contenu">
-              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText">Texte (2 col.)</button>
+              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText">Texte</button>
               <button type="button" class="seg-btn" data-mode="image" id="btnModeImage">Image</button>
             </div>
           </div>
@@ -125,11 +125,19 @@
             </div>
 
             <div class="subbar-options">
+              <label class="inline-option" title="Disposition du texte sur la planchette">
+                <span>Colonnes :</span>
+                <select id="columnsCountSelect" class="mini-select">
+                  <option value="2">2 colonnes</option>
+                  <option value="1">1 colonne</option>
+                </select>
+              </label>
+
               <label class="inline-option" title="Style de la planchette générée en PNG">
                 <span>Feuille :</span>
                 <select id="sheetThemeSelect" class="mini-select">
-                  <option value="light">Papier clair</option>
                   <option value="gray">Papier gris</option>
+                  <option value="light">Papier clair</option>
                   <option value="dark">Tactique sombre</option>
                 </select>
               </label>
@@ -193,12 +201,12 @@
                   <code>[v:vert]</code>
                 </span>
               </div>
-              <div class="columns-editor">
+              <div class="columns-editor" id="columnsEditor">
                 <div class="col-editor">
-                  <label for="colLeftInput">Colonne gauche</label>
+                  <label for="colLeftInput" id="colLeftLabel">Colonne gauche</label>
                   <textarea id="colLeftInput" spellcheck="false" placeholder="# SECTION 1&#10;REQ Status&#10;SELECT Mode..."></textarea>
                 </div>
-                <div class="col-editor">
+                <div class="col-editor" id="colRightWrap">
                   <label for="colRightInput">Colonne droite</label>
                   <textarea id="colRightInput" spellcheck="false" placeholder="# SECTION 2&#10;ENGAGE Target&#10;SHOW Map..."></textarea>
                 </div>
@@ -206,14 +214,14 @@
             </div>
 
             <div class="preview-pane" id="textPreviewPane">
-              <div class="kneeboard-sheet sheet-light" id="kneeboardSheet">
+              <div class="kneeboard-sheet sheet-gray" id="kneeboardSheet">
                 <div class="sheet-header">
                   <h2 class="sheet-title" id="sheetPreviewTitle">Kneeboard</h2>
                   <span class="sheet-target-badge" id="sheetTargetBadge">GLOBAL</span>
                 </div>
-                <div class="sheet-columns">
+                <div class="sheet-columns" id="sheetColumns">
                   <div class="sheet-col" id="previewColLeft"></div>
-                  <div class="sheet-divider" aria-hidden="true"></div>
+                  <div class="sheet-divider" id="sheetDivider" aria-hidden="true"></div>
                   <div class="sheet-col" id="previewColRight"></div>
                 </div>
               </div>
@@ -237,15 +245,15 @@
                   <label class="inline-option" title="Couleur de fond des marges pour l'export 1024 × 1365">
                     <span>Fond :</span>
                     <select id="imageBgSelect" class="mini-select">
-                      <option value="light">Papier clair</option>
-                      <option value="gray">Papier gris</option>
-                      <option value="dark">Tactique sombre</option>
                       <option value="black">Noir</option>
+                      <option value="gray">Papier gris</option>
+                      <option value="light">Papier clair</option>
+                      <option value="dark">Tactique sombre</option>
                     </select>
                   </label>
                   <div class="image-meta" id="imageMeta"></div>
                 </div>
-                <div class="image-sheet-frame sheet-light" id="imageSheetFrame">
+                <div class="image-sheet-frame sheet-black" id="imageSheetFrame">
                   <img id="imagePreview" alt="Aperçu de la planchette" />
                 </div>
               </div>
@@ -320,6 +328,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
