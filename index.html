@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
   <div class="app-shell">
@@ -45,11 +45,11 @@
       </div>
 
       <div class="toolbar-group toolbar-center">
-        <button type="button" id="btnChooseDcsDir" class="btn btn-dcs" title="Lier le dossier Saved Games/DCS/Kneeboard">
+        <button type="button" id="btnChooseDcsDir" class="btn btn-dcs" title="Lier votre dossier DCS (ex: Saved Games\DCS) — le dossier Kneeboard est créé/utilisé automatiquement">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
           </svg>
-          <span>Choisir le dossier DCS Kneeboard</span>
+          <span>Dossier DCS</span>
         </button>
         <div class="dcs-status" id="dcsStatus" title="Statut du dossier DCS lié">
           <span class="status-dot" id="dcsStatusDot"></span>
@@ -90,6 +90,15 @@
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
           <span>Exporter en PNG</span>
+        </button>
+
+        <button type="button" id="btnHelp" class="btn btn-secondary" title="Guide d'utilisation de SimpleKB (F1)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Aide</span>
         </button>
 
         <button type="button" id="btnThemeToggle" class="btn btn-icon" title="Basculer mode sombre / mode clair" aria-label="Basculer mode sombre ou mode clair">
@@ -332,8 +341,74 @@
     <option value="UH-1H">UH-1H Huey</option>
   </datalist>
 
+  <!-- Modale Guide d'utilisation -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="helpModalTitle">Guide d'utilisation — SimpleKB</h2>
+          <p>Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)</p>
+        </div>
+        <button type="button" id="btnCloseHelp" class="btn btn-icon" aria-label="Fermer l'aide" title="Fermer (Échap)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="help-section">
+          <h3>1. Lier votre dossier DCS</h3>
+          <ul>
+            <li>Cliquez sur <strong>Dossier DCS</strong> dans la barre du haut et sélectionnez votre dossier local (généralement <code>Saved Games\DCS</code> ou <code>Saved Games\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé si besoin.</li>
+            <li>Dans le tableau de droite, renseignez <strong>Target Folder</strong> : laissez <em>vide</em> pour une planchette <strong>Global</strong> (tous appareils), ou choisissez/saisissez un sous-dossier appareil (ex. <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
+            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) : l'image PNG est générée et écrite directement dans le bon sous-dossier de <code>Kneeboard</code>. Décocher <strong>KB</strong> retire le PNG correspondant.</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h3>2. Éditer une planchette Texte (1 ou 2 colonnes)</h3>
+          <ul>
+            <li><strong>Colonnes</strong> : choisissez <strong>2 colonnes</strong> (par défaut) ou <strong>1 colonne</strong> pleine largeur pour les fiches plus larges.</li>
+            <li><strong>Feuille</strong> : <em>Papier gris</em> (par défaut, doux pour les yeux), <em>Papier clair</em> ou <em>Tactique sombre</em>.</li>
+            <li><strong>Mise en forme</strong> :
+              <ul>
+                <li><code># Titre</code> en début de ligne → titre de section en gras souligné.</li>
+                <li><code>**texte**</code> (ou bouton <strong>G</strong>) → texte en gras.</li>
+                <li><code>[r:texte]</code>, <code>[b:texte]</code>, <code>[v:texte]</code> (ou boutons <strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> sur votre sélection) → coloration ponctuelle.</li>
+              </ul>
+            </li>
+            <li><strong>Mots-clés automatiques</strong> : les champs <strong>Rouge</strong>, <strong>Bleu</strong> et <strong>Vert</strong> de la barre d'édition colorent automatiquement les mots entiers correspondants (séparés par des virgules) sur toutes vos fiches.</li>
+            <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne. Une balise courte <code>[img:img-1]</code> est insérée et l'image reste confinée dans la largeur de la colonne avec une légère marge latérale.</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h3>3. Planchettes Image (cartes, briefings, schémas)</h3>
+          <ul>
+            <li><strong>Coller image (<code>Ctrl+V</code>)</strong> : colle une capture d'écran depuis le presse-papier (en dehors d'une colonne texte).</li>
+            <li><strong>Importer image(s)</strong> : sélectionnez une ou plusieurs images (PNG, JPG, WebP…) d'un coup — SimpleKB crée automatiquement une planchette dédiée par image.</li>
+            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1365</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h3>4. Sauvegarde, restauration et raccourcis</h3>
+          <ul>
+            <li><strong>Sauvegarde automatique</strong> : vos fiches, images intégrées et listes de mots-clés couleur sont enregistrées dans le navigateur (<code>localStorage</code>) ainsi que dans <code>simplekb-data.json</code> à l'intérieur du dossier <code>Kneeboard</code>.</li>
+            <li><strong>Sauvegarder .json / Charger .json</strong> (en bas à droite) : exportez ou restaurez toutes vos planchettes (textes, images et mots-clés) dans un fichier portable.</li>
+            <li><strong>Exporter en PNG</strong> : télécharge directement le PNG final de la planchette affichée.</li>
+          </ul>
+          <div class="shortcuts-grid">
+            <div class="shortcut-item"><kbd>Ctrl+S</kbd><span>Enregistrer / écrire dans DCS</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Z</kbd><span>Annuler (ou bouton ↶)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Maj+Z</kbd><span>Rétablir (ou bouton ↷)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+V</kbd><span>Coller une image</span></div>
+            <div class="shortcut-item"><kbd>F1</kbd> / <kbd>Échap</kbd><span>Ouvrir / fermer l'aide</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

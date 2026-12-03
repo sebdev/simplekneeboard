@@ -177,7 +177,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     keywordsGreenRaw: "",
     activeColInput: null,
     historyByKb: new Map(),
-    dcsDirHandle: null
+    dcsDirHandle: null,
+    dcsDisplayLabel: ""
   };
 
   // ==========================================
@@ -194,6 +195,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnSave: document.getElementById("btnSave"),
     btnDelete: document.getElementById("btnDelete"),
     btnExportPng: document.getElementById("btnExportPng"),
+    btnHelp: document.getElementById("btnHelp"),
+    helpModal: document.getElementById("helpModal"),
+    btnCloseHelp: document.getElementById("btnCloseHelp"),
     btnThemeToggle: document.getElementById("btnThemeToggle"),
     themeIcon: document.getElementById("themeIcon"),
 
@@ -1038,7 +1042,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function updateDcsStatusUi() {
     if (state.dcsDirHandle) {
       el.dcsStatus.classList.add("connected");
-      el.dcsFolderName.textContent = state.dcsDirHandle.name;
+      el.dcsFolderName.textContent = state.dcsDisplayLabel || state.dcsDirHandle.name;
     } else {
       el.dcsStatus.classList.remove("connected");
       el.dcsFolderName.textContent = "Aucun dossier lié";
@@ -1302,11 +1306,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
 
     try {
-      const handle = await window.showDirectoryPicker({ mode: "readwrite" });
-      state.dcsDirHandle = handle;
+      const selectedHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+      const isAlreadyKneeboard = selectedHandle.name.toLowerCase() === "kneeboard";
+      const kneeboardHandle = isAlreadyKneeboard
+        ? selectedHandle
+        : await selectedHandle.getDirectoryHandle("Kneeboard", { create: true });
+
+      state.dcsDirHandle = kneeboardHandle;
+      state.dcsDisplayLabel = isAlreadyKneeboard
+        ? kneeboardHandle.name
+        : `${selectedHandle.name}/Kneeboard`;
       updateDcsStatusUi();
 
-      const restoredFromDcs = await tryLoadDcsBackupJson(handle);
+      const restoredFromDcs = await tryLoadDcsBackupJson(kneeboardHandle);
 
       const activeKbs = state.kneeboards.filter((k) => k.enabled);
       let syncedCount = 0;
@@ -1317,18 +1329,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       await writeDcsBackupJson();
 
+      const label = state.dcsDisplayLabel;
       if (restoredFromDcs) {
         showToast(
-          `Dossier « ${handle.name} » lié — sauvegarde restaurée et ${syncedCount} PNG synchronisé(s).`,
+          `Dossier « ${label} » lié — sauvegarde restaurée et ${syncedCount} PNG synchronisé(s).`,
           "success"
         );
       } else if (syncedCount > 0) {
         showToast(
-          `Dossier « ${handle.name} » lié — ${syncedCount} planchette(s) active(s) et ${DCS_BACKUP_FILENAME} synchronisés.`,
+          `Dossier « ${label} » lié — ${syncedCount} planchette(s) active(s) et ${DCS_BACKUP_FILENAME} synchronisés.`,
           "success"
         );
       } else {
-        showToast(`Dossier « ${handle.name} » lié (${DCS_BACKUP_FILENAME} sauvegardé).`, "success");
+        showToast(`Dossier « ${label} » lié (${DCS_BACKUP_FILENAME} sauvegardé).`, "success");
       }
     } catch (err) {
       if (err.name !== "AbortError") {
@@ -2117,8 +2130,41 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
   });
 
-  // Raccourcis clavier (Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
+  function openHelpModal() {
+    el.helpModal.classList.remove("hidden");
+    el.btnCloseHelp.focus();
+  }
+
+  function closeHelpModal() {
+    el.helpModal.classList.add("hidden");
+  }
+
+  el.btnHelp.addEventListener("click", openHelpModal);
+  el.btnCloseHelp.addEventListener("click", closeHelpModal);
+  el.helpModal.addEventListener("click", (e) => {
+    if (e.target === el.helpModal) {
+      closeHelpModal();
+    }
+  });
+
+  // Raccourcis clavier (F1 aide, Échap fermer aide, Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
   document.addEventListener("keydown", (e) => {
+    if (e.key === "F1") {
+      e.preventDefault();
+      if (el.helpModal.classList.contains("hidden")) {
+        openHelpModal();
+      } else {
+        closeHelpModal();
+      }
+      return;
+    }
+
+    if (e.key === "Escape" && !el.helpModal.classList.contains("hidden")) {
+      e.preventDefault();
+      closeHelpModal();
+      return;
+    }
+
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
     const key = e.key.toLowerCase();
 
