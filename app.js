@@ -218,6 +218,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     imageDropzone: document.getElementById("imageDropzone"),
     imagePlaceholder: document.getElementById("imagePlaceholder"),
     imagePreviewWrap: document.getElementById("imagePreviewWrap"),
+    imageBgSelect: document.getElementById("imageBgSelect"),
+    imageSheetFrame: document.getElementById("imageSheetFrame"),
     imagePreview: document.getElementById("imagePreview"),
     imageMeta: document.getElementById("imageMeta"),
 
@@ -667,22 +669,42 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
   };
 
+  function getImageFitRect(srcW, srcH) {
+    const safeW = srcW || CANVAS_WIDTH;
+    const safeH = srcH || CANVAS_HEIGHT;
+    const scale = Math.min(CANVAS_WIDTH / safeW, CANVAS_HEIGHT / safeH);
+    const width = Math.round(safeW * scale);
+    const height = Math.round(safeH * scale);
+    const x = Math.round((CANVAS_WIDTH - width) / 2);
+    const y = Math.round((CANVAS_HEIGHT - height) / 2);
+    return { x, y, width, height };
+  }
+
+  function getImageBackgroundColor(sheetTheme) {
+    if (sheetTheme === "black") return "#000000";
+    return (SHEET_PALETTES[sheetTheme] || SHEET_PALETTES.light).bg;
+  }
+
   async function renderKneeboardToBlob(kb) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
+
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
 
     if (kb.mode === "image") {
       if (!kb.imageDataUrl) {
         throw new Error("Cette planchette ne contient aucune image.");
       }
       const img = await loadImageElement(kb.imageDataUrl);
-      canvas.width = img.naturalWidth || CANVAS_WIDTH;
-      canvas.height = img.naturalHeight || CANVAS_HEIGHT;
-      ctx.drawImage(img, 0, 0);
-    } else {
-      canvas.width = CANVAS_WIDTH;
-      canvas.height = CANVAS_HEIGHT;
+      ctx.fillStyle = getImageBackgroundColor(kb.sheetTheme);
+      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
+      const rect = getImageFitRect(img.naturalWidth, img.naturalHeight);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
+    } else {
       const palette = SHEET_PALETTES[kb.sheetTheme] || SHEET_PALETTES.light;
 
       // Fond
@@ -886,7 +908,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
         enabled: Boolean(item.enabled),
         mode: item.mode === "image" ? "image" : "text",
-        sheetTheme: SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "light",
+        sheetTheme:
+          item.sheetTheme === "black" || SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "light",
         colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
         colRight: typeof item.colRight === "string" ? item.colRight : "",
         imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
@@ -1109,13 +1132,22 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   function renderImagePreview(kb) {
+    const imgTheme =
+      kb.sheetTheme === "black" || SHEET_PALETTES[kb.sheetTheme] ? kb.sheetTheme : "light";
+    el.imageBgSelect.value = imgTheme;
+    el.imageSheetFrame.classList.remove("sheet-light", "sheet-gray", "sheet-dark", "sheet-black");
+    el.imageSheetFrame.classList.add(`sheet-${imgTheme}`);
+
     if (kb.imageDataUrl) {
       el.imagePlaceholder.classList.add("hidden");
       el.imagePreviewWrap.classList.remove("hidden");
-      el.imagePreview.src = kb.imageDataUrl;
       el.imagePreview.onload = () => {
-        el.imageMeta.textContent = `${el.imagePreview.naturalWidth} × ${el.imagePreview.naturalHeight} px`;
+        const srcW = el.imagePreview.naturalWidth;
+        const srcH = el.imagePreview.naturalHeight;
+        const fit = getImageFitRect(srcW, srcH);
+        el.imageMeta.textContent = `Source : ${srcW} × ${srcH} px → Rendu : ${fit.width} × ${fit.height} px (page ${CANVAS_WIDTH} × ${CANVAS_HEIGHT})`;
       };
+      el.imagePreview.src = kb.imageDataUrl;
     } else {
       el.imagePlaceholder.classList.remove("hidden");
       el.imagePreviewWrap.classList.add("hidden");
@@ -1532,6 +1564,14 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     kb.sheetTheme = e.target.value;
     saveState();
     renderEditor();
+  });
+
+  el.imageBgSelect.addEventListener("change", (e) => {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    kb.sheetTheme = e.target.value;
+    saveState();
+    renderImagePreview(kb);
   });
 
   function bindKeywordInput(inputEl, stateKey) {

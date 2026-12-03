@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -233,8 +233,21 @@
                 <span>Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer</strong>.</span>
               </div>
               <div class="image-preview-wrap hidden" id="imagePreviewWrap">
-                <img id="imagePreview" alt="Aperçu de la planchette" />
-                <div class="image-meta" id="imageMeta"></div>
+                <div class="image-preview-bar">
+                  <label class="inline-option" title="Couleur de fond des marges pour l'export 1024 × 1365">
+                    <span>Fond :</span>
+                    <select id="imageBgSelect" class="mini-select">
+                      <option value="light">Papier clair</option>
+                      <option value="gray">Papier gris</option>
+                      <option value="dark">Tactique sombre</option>
+                      <option value="black">Noir</option>
+                    </select>
+                  </label>
+                  <div class="image-meta" id="imageMeta"></div>
+                </div>
+                <div class="image-sheet-frame sheet-light" id="imageSheetFrame">
+                  <img id="imagePreview" alt="Aperçu de la planchette" />
+                </div>
               </div>
             </div>
           </div>
@@ -307,6 +320,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
