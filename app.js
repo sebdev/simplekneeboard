@@ -176,6 +176,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     keywordsBlueRaw: "",
     keywordsGreenRaw: "",
     activeColInput: null,
+    historyByKb: new Map(),
     dcsDirHandle: null
   };
 
@@ -216,6 +217,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     colRightInput: document.getElementById("colRightInput"),
     btnInsertInlineImage: document.getElementById("btnInsertInlineImage"),
     inlineImageInput: document.getElementById("inlineImageInput"),
+    btnUndo: document.getElementById("btnUndo"),
+    btnRedo: document.getElementById("btnRedo"),
     kneeboardSheet: document.getElementById("kneeboardSheet"),
     sheetColumns: document.getElementById("sheetColumns"),
     sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
@@ -310,6 +313,161 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
   function getSelectedKneeboard() {
     return state.kneeboards.find((kb) => kb.id === state.selectedId) || null;
+  }
+
+  // ==========================================
+  // Historique Annuler / Rétablir (Ctrl+Z / Ctrl+Y)
+  // ==========================================
+  const MAX_HISTORY = 80;
+  const TYPING_COALESCE_MS = 450;
+
+  function captureSnapshot(kb) {
+    const activeEl = document.activeElement;
+    let activeField = null;
+    let selStart = 0;
+    let selEnd = 0;
+    if (activeEl === el.colLeftInput) activeField = "colLeft";
+    else if (activeEl === el.colRightInput) activeField = "colRight";
+    else if (activeEl === el.editorNameInput) activeField = "name";
+    if (activeField && typeof activeEl.selectionStart === "number") {
+      selStart = activeEl.selectionStart;
+      selEnd = activeEl.selectionEnd;
+    }
+
+    return {
+      name: kb.name || "",
+      colLeft: kb.colLeft || "",
+      colRight: kb.colRight || "",
+      columns: kb.columns === 1 ? 1 : 2,
+      sheetTheme: kb.sheetTheme || "gray",
+      imageBg: kb.imageBg || "black",
+      mode: kb.mode === "image" ? "image" : "text",
+      imageDataUrl: kb.imageDataUrl || null,
+      inlineImages: kb.inlineImages ? { ...kb.inlineImages } : {},
+      activeField,
+      selStart,
+      selEnd
+    };
+  }
+
+  function ensureKbHistory(kb) {
+    if (!kb) return null;
+    let entry = state.historyByKb.get(kb.id);
+    if (!entry) {
+      entry = {
+        undo: [],
+        redo: [],
+        head: captureSnapshot(kb),
+        lastTypeAt: 0,
+        lastTypeField: null
+      };
+      state.historyByKb.set(kb.id, entry);
+    }
+    return entry;
+  }
+
+  function syncHistoryHead(kb) {
+    const entry = ensureKbHistory(kb);
+    if (entry) {
+      entry.head = captureSnapshot(kb);
+    }
+  }
+
+  function recordDiscreteChange(kb) {
+    if (!kb) return;
+    const entry = ensureKbHistory(kb);
+    entry.undo.push(captureSnapshot(kb));
+    if (entry.undo.length > MAX_HISTORY) {
+      entry.undo.shift();
+    }
+    entry.redo = [];
+    entry.lastTypeAt = 0;
+    entry.lastTypeField = null;
+    updateUndoRedoButtons();
+  }
+
+  function recordTypingChange(kb, fieldName) {
+    if (!kb) return;
+    const entry = ensureKbHistory(kb);
+    const now = Date.now();
+    if (!entry.lastTypeAt || entry.lastTypeField !== fieldName || now - entry.lastTypeAt > TYPING_COALESCE_MS) {
+      entry.undo.push(entry.head);
+      if (entry.undo.length > MAX_HISTORY) {
+        entry.undo.shift();
+      }
+      entry.redo = [];
+    }
+    entry.lastTypeAt = now;
+    entry.lastTypeField = fieldName;
+    entry.head = captureSnapshot(kb);
+    updateUndoRedoButtons();
+  }
+
+  function applySnapshot(kb, snap) {
+    kb.name = snap.name;
+    kb.colLeft = snap.colLeft;
+    kb.colRight = snap.colRight;
+    kb.columns = snap.columns === 1 ? 1 : 2;
+    kb.sheetTheme = snap.sheetTheme;
+    kb.imageBg = snap.imageBg;
+    kb.mode = snap.mode;
+    kb.imageDataUrl = snap.imageDataUrl;
+    kb.inlineImages = snap.inlineImages ? { ...snap.inlineImages } : {};
+    kb.updatedAt = Date.now();
+
+    saveState();
+    renderTable();
+    renderEditor();
+
+    let targetInput = null;
+    if (snap.activeField === "colLeft" && kb.mode === "text") targetInput = el.colLeftInput;
+    else if (snap.activeField === "colRight" && kb.mode === "text" && kb.columns !== 1) targetInput = el.colRightInput;
+    else if (snap.activeField === "name") targetInput = el.editorNameInput;
+
+    if (targetInput) {
+      targetInput.focus();
+      const maxLen = targetInput.value.length;
+      const start = Math.min(snap.selStart ?? maxLen, maxLen);
+      const end = Math.min(snap.selEnd ?? start, maxLen);
+      targetInput.setSelectionRange(start, end);
+    }
+  }
+
+  function updateUndoRedoButtons() {
+    const kb = getSelectedKneeboard();
+    const entry = kb ? state.historyByKb.get(kb.id) : null;
+    el.btnUndo.disabled = !entry || entry.undo.length === 0;
+    el.btnRedo.disabled = !entry || entry.redo.length === 0;
+  }
+
+  function undoCurrentKneeboard() {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    const entry = ensureKbHistory(kb);
+    if (entry.undo.length === 0) return;
+
+    const snap = entry.undo.pop();
+    entry.redo.push(captureSnapshot(kb));
+    applySnapshot(kb, snap);
+    entry.head = captureSnapshot(kb);
+    entry.lastTypeAt = 0;
+    entry.lastTypeField = null;
+    updateUndoRedoButtons();
+  }
+
+  function redoCurrentKneeboard() {
+    const kb = getSelectedKneeboard();
+    if (!kb) return;
+    const entry = ensureKbHistory(kb);
+    if (entry.redo.length === 0) return;
+
+    const snap = entry.redo.pop();
+    entry.undo.push(captureSnapshot(kb));
+    applySnapshot(kb, snap);
+    entry.head = captureSnapshot(kb);
+    entry.lastTypeAt = 0;
+    entry.lastTypeField = null;
+    updateUndoRedoButtons();
   }
 
   // ==========================================
@@ -1016,8 +1174,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         inlineImages:
           item.inlineImages && typeof item.inlineImages === "object" && !Array.isArray(item.inlineImages)
             ? Object.fromEntries(
-                Object.entries(item.inlineImages).filter(([, v]) => typeof v === "string")
-              )
+              Object.entries(item.inlineImages).filter(([, v]) => typeof v === "string")
+            )
             : {},
         writtenLocation: null,
         updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
@@ -1203,8 +1361,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.sheetTargetBadge.textContent = "-";
       el.textWorkspace.classList.remove("hidden");
       el.imageWorkspace.classList.add("hidden");
+      updateUndoRedoButtons();
       return;
     }
+
+    ensureKbHistory(kb);
+    updateUndoRedoButtons();
 
     el.editorNameInput.value = kb.name;
     const isImageMode = kb.mode === "image";
@@ -1536,6 +1698,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       state.kneeboards.unshift(kb);
       state.selectedId = kb.id;
     } else {
+      recordDiscreteChange(kb);
       kb.mode = "image";
       kb.imageDataUrl = dataUrl;
       if (suggestedName && /^Planchette \d+$/.test(kb.name)) {
@@ -1545,6 +1708,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
 
     saveState();
+    syncHistoryHead(kb);
     renderTable();
     renderEditor();
     showToast(`Image chargée dans « ${kb.name} ».`, "success");
@@ -1647,6 +1811,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     if (!kb) return;
     kb.name = e.target.value;
     kb.updatedAt = Date.now();
+    recordTypingChange(kb, "name");
     saveState();
     renderTable();
     if (kb.mode === "text") {
@@ -1656,8 +1821,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
   el.btnModeText.addEventListener("click", () => {
     const kb = getSelectedKneeboard();
-    if (!kb) return;
+    if (!kb || kb.mode === "text") return;
+    recordDiscreteChange(kb);
     kb.mode = "text";
+    syncHistoryHead(kb);
     saveState();
     renderTable();
     renderEditor();
@@ -1665,8 +1832,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
   el.btnModeImage.addEventListener("click", () => {
     const kb = getSelectedKneeboard();
-    if (!kb) return;
+    if (!kb || kb.mode === "image") return;
+    recordDiscreteChange(kb);
     kb.mode = "image";
+    syncHistoryHead(kb);
     saveState();
     renderTable();
     renderEditor();
@@ -1679,11 +1848,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.columnsCountSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
+    recordDiscreteChange(kb);
     kb.columns = e.target.value === "1" ? 1 : 2;
     if (kb.columns === 1 && state.activeColInput === el.colRightInput) {
       state.activeColInput = el.colLeftInput;
     }
     kb.updatedAt = Date.now();
+    syncHistoryHead(kb);
     saveState();
     renderEditor();
   });
@@ -1691,7 +1862,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.sheetThemeSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
+    recordDiscreteChange(kb);
     kb.sheetTheme = e.target.value;
+    syncHistoryHead(kb);
     saveState();
     renderEditor();
   });
@@ -1699,7 +1872,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.imageBgSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
+    recordDiscreteChange(kb);
     kb.imageBg = e.target.value;
+    syncHistoryHead(kb);
     saveState();
     renderImagePreview(kb);
   });
@@ -1722,6 +1897,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function wrapSelectionInEditor(wrapStart, wrapEnd) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
+    recordDiscreteChange(kb);
     const isSingleCol = kb.columns === 1;
     const textarea = !isSingleCol && state.activeColInput === el.colRightInput
       ? el.colRightInput
@@ -1746,6 +1922,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     textarea.focus();
     const selStart = start + wrapStart.length;
     textarea.setSelectionRange(selStart, selStart + selected.length);
+    syncHistoryHead(kb);
+    updateUndoRedoButtons();
   }
 
   function getActiveTextTextarea(kb) {
@@ -1762,6 +1940,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const textarea = targetTextarea || getActiveTextTextarea(kb);
     const dataUrl = await readBlobAsDataUrl(blobOrFile);
 
+    recordDiscreteChange(kb);
     if (!kb.inlineImages || typeof kb.inlineImages !== "object") {
       kb.inlineImages = {};
     }
@@ -1796,8 +1975,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     textarea.focus();
     const caret = before.length + inserted.length;
     textarea.setSelectionRange(caret, caret);
+    syncHistoryHead(kb);
+    updateUndoRedoButtons();
     showToast(`Image ${tag} insérée dans la colonne.`, "success");
   }
+
+  el.btnUndo.addEventListener("click", undoCurrentKneeboard);
+  el.btnRedo.addEventListener("click", redoCurrentKneeboard);
 
   document.querySelectorAll(".fmt-btn[data-wrap-start]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1832,6 +2016,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     if (!kb) return;
     kb.colLeft = e.target.value;
     kb.updatedAt = Date.now();
+    recordTypingChange(kb, "colLeft");
     saveState();
     renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
   });
@@ -1841,6 +2026,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     if (!kb) return;
     kb.colRight = e.target.value;
     kb.updatedAt = Date.now();
+    recordTypingChange(kb, "colRight");
     saveState();
     renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
   });
@@ -1931,11 +2117,32 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
   });
 
-  // Raccourci Ctrl+S pour enregistrer
+  // Raccourcis clavier (Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const key = e.key.toLowerCase();
+
+    if (key === "s") {
       e.preventDefault();
       saveCurrentKneeboard();
+      return;
+    }
+
+    const activeEl = document.activeElement;
+    const isUtilityInput =
+      activeEl === el.searchInput ||
+      activeEl === el.keywordsInput ||
+      activeEl === el.keywordsBlueInput ||
+      activeEl === el.keywordsGreenInput ||
+      activeEl?.classList?.contains("target-folder-input");
+    if (isUtilityInput) return;
+
+    if (key === "z" && !e.shiftKey) {
+      e.preventDefault();
+      undoCurrentKneeboard();
+    } else if (key === "y" || (key === "z" && e.shiftKey)) {
+      e.preventDefault();
+      redoCurrentKneeboard();
     }
   });
 

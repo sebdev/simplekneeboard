@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <div class="app-shell">
@@ -188,6 +188,9 @@
             <div class="text-inputs-pane" id="textInputsPane">
               <div class="syntax-hint">
                 <div class="format-buttons" role="group" aria-label="Mise en forme sur la sélection">
+                  <button type="button" class="fmt-btn fmt-history" id="btnUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>↶</button>
+                  <button type="button" class="fmt-btn fmt-history" id="btnRedo" title="Rétablir (Ctrl+Y / Ctrl+Maj+Z)" aria-label="Rétablir" disabled>↷</button>
+                  <span class="fmt-sep" aria-hidden="true"></span>
                   <button type="button" class="fmt-btn" data-wrap-start="**" data-wrap-end="**" title="Mettre la sélection en gras (**texte**)"><strong>G</strong></button>
                   <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
                   <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
@@ -331,6 +334,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
