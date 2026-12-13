@@ -923,8 +923,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.keywordsGreenInput.value = state.keywordsGreenRaw;
 
       if (!initialized) {
-        state.kneeboards = createSampleKneeboards();
-        state.selectedId = state.kneeboards[0].id;
+        state.kneeboards = [];
+        state.selectedId = null;
         localStorage.setItem(STORAGE_KEYS.INITIALIZED, "1");
         saveState();
       } else {
@@ -936,8 +936,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         }
       }
     } catch {
-      state.kneeboards = createSampleKneeboards();
-      state.selectedId = state.kneeboards[0].id;
+      state.kneeboards = [];
+      state.selectedId = null;
     }
   }
 
@@ -1782,6 +1782,14 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     el.btnDelete.disabled = disabled;
     el.btnExportPng.disabled = disabled;
     el.btnSave.disabled = disabled;
+    el.colLeftInput.disabled = disabled;
+    el.colRightInput.disabled = disabled;
+    el.columnsCountSelect.disabled = disabled;
+    el.sheetThemeSelect.disabled = disabled;
+    el.btnInsertInlineImage.disabled = disabled;
+    document.querySelectorAll(".fmt-btn[data-wrap-start]").forEach((btn) => {
+      btn.disabled = disabled;
+    });
 
     if (!kb) {
       el.editorNameInput.value = "";
@@ -1791,6 +1799,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.previewColRight.innerHTML = "";
       el.sheetPreviewTitle.textContent = t("noKneeboard");
       el.sheetTargetBadge.textContent = "-";
+      el.textToolbar.classList.remove("hidden");
       el.textWorkspace.classList.remove("hidden");
       el.imageWorkspace.classList.add("hidden");
       updateUndoRedoButtons();
