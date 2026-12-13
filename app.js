@@ -8,7 +8,367 @@
     KEYWORDS: "simplekb_keywords_v1",
     KEYWORDS_BLUE: "simplekb_keywords_blue_v1",
     KEYWORDS_GREEN: "simplekb_keywords_green_v1",
+    LANG: "simplekb_lang_v1",
     INITIALIZED: "simplekb_initialized_v1"
+  };
+
+  const I18N = {
+    fr: {
+      docTitle: "SimpleKB — Gestionnaire de Kneeboards DCS World",
+      btnPaste: "Coller image",
+      pasteTitle: "Coller une image depuis le presse-papier (Ctrl+V)",
+      btnImport: "Importer image(s)",
+      importTitle: "Importer une ou plusieurs images d'un coup (PNG, JPG, WebP) : crée automatiquement une planchette dédiée par image sélectionnée",
+      btnDcsDir: "Dossier DCS",
+      dcsDirTitle: "Lier votre dossier DCS (ex: Saved Games\\DCS) — le dossier Kneeboard est créé/utilisé automatiquement",
+      dcsStatusTitle: "Statut du dossier DCS lié",
+      noFolderLinked: "Aucun dossier lié",
+      btnNew: "Nouveau",
+      newTitle: "Créer une nouvelle planchette",
+      btnSave: "Enregistrer",
+      saveTitle: "Enregistrer localement et écrire le PNG dans DCS si KB est coché",
+      btnDelete: "Supprimer",
+      deleteTitle: "Supprimer la planchette sélectionnée",
+      btnExportPng: "Exporter en PNG",
+      exportPngTitle: "Télécharger la planchette en image PNG",
+      btnHelp: "Aide",
+      helpTitle: "Guide d'utilisation de SimpleKB (F1)",
+      themeTitle: "Basculer mode sombre / mode clair",
+      langToggleTitle: "Switch to English",
+      namePlaceholder: "Nom de la planchette...",
+      modeText: "Texte",
+      modeImage: "Image",
+      viewSplit: "Éditeur + Aperçu",
+      viewEdit: "Éditeur seul",
+      viewPreview: "Aperçu seul",
+      columnsTitle: "Disposition du texte sur la planchette",
+      labelColumns: "Colonnes :",
+      opt2Cols: "2 colonnes",
+      opt1Col: "1 colonne",
+      sheetTitle: "Style de la planchette générée en PNG",
+      labelSheet: "Feuille :",
+      themeGray: "Papier gris",
+      themeLight: "Papier clair",
+      themeDark: "Tactique sombre",
+      themeBlack: "Noir",
+      kwRedTitle: "Mots-clés automatiquement colorés en rouge",
+      labelRed: "Rouge :",
+      kwBlueTitle: "Mots-clés automatiquement colorés en bleu",
+      labelBlue: "Bleu :",
+      kwBluePlaceholder: "ex: TACAN, ILS, TGP",
+      kwGreenTitle: "Mots-clés automatiquement colorés en vert",
+      labelGreen: "Vert :",
+      kwGreenPlaceholder: "ex: ON, READY, SAFE",
+      undoTitle: "Annuler (Ctrl+Z)",
+      redoTitle: "Rétablir (Ctrl+Y / Ctrl+Maj+Z)",
+      boldBtnLetter: "G",
+      boldTitle: "Mettre la sélection en gras (**texte**)",
+      fmtRed: "Rouge",
+      fmtRedTitle: "Colorer la sélection en rouge ([r:texte])",
+      fmtBlue: "Bleu",
+      fmtBlueTitle: "Colorer la sélection en bleu ([b:texte])",
+      fmtGreen: "Vert",
+      fmtGreenTitle: "Colorer la sélection en vert ([v:texte])",
+      btnInlineImage: "+ Image",
+      inlineImageTitle: "Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)",
+      syntaxTagsHtml: "<code># Titre</code><code>**gras**</code><code>[r:rouge]</code><code>[b:bleu]</code><code>[v:vert]</code><code>[img:id]</code>",
+      colLeft: "Colonne gauche",
+      colSingle: "Contenu",
+      colRight: "Colonne droite",
+      noImageTitle: "Aucune image chargée pour cette planchette",
+      noImageHint: "Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer image(s)</strong>.",
+      imageBgTitle: "Couleur de fond des marges pour l'export 1024 × 1365",
+      labelBg: "Fond :",
+      searchPlaceholder: "Filtrer par nom ou dossier...",
+      btnSaveJson: "Sauvegarder .json",
+      saveJsonTitle: "Télécharger une sauvegarde complète de toutes vos fiches (.json)",
+      btnLoadJson: "Charger .json",
+      loadJsonTitle: "Restaurer vos fiches depuis un fichier .json",
+      btnSamples: "Exemples",
+      samplesTitle: "Réinjecter les fiches d'exemple",
+      buildTitle: "Version et numéro de build",
+      helpModalTitle: "Guide d'utilisation — SimpleKB",
+      helpModalSubtitle: "Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)",
+      closeHelpTitle: "Fermer (Échap)",
+      untitled: "Sans titre",
+      noKneeboard: "Aucune planchette",
+      kbCounter: "{active}/{total} actives",
+      emptyTable: "Aucune planchette trouvée.",
+      folderPlaceholder: "Global (vide)",
+      folderTitle: "Vide pour global, ou sous-dossier DCS (ex: FA-18C_hornet)",
+      enableAria: "Activer {name}",
+      missingInlineImg: "[Image introuvable : {id}]",
+      imageMeta: "Source : {srcW} × {srcH} px → Rendu : {fitW} × {fitH} px (page {pageW} × {pageH})",
+      defaultSelectionWord: "texte",
+      newKbName: "Planchette {n}",
+      newKbColLeft: "# SECTION 1\nREQ Action\nSELECT Option",
+      newKbColRight: "# SECTION 2\nGO Vérification\nSHOW Statut",
+      pastedImageName: "Capture collée",
+      pastedInlineImgToast: "Image {tag} insérée dans la colonne.",
+      errStorageQuota: "Espace localStorage saturé : impossible de sauvegarder toutes les images.",
+      errLoadImage: "Impossible de charger l'image.",
+      errNoImage: "Cette planchette ne contient aucune image.",
+      errPngGen: "Erreur lors de la génération du PNG.",
+      errReadFile: "Lecture du fichier impossible.",
+      errDcsPerm: "Permission d'écriture refusée sur le dossier DCS.",
+      toastRemovedFromDcs: "Planchette retirée de DCS : {path}",
+      toastWrittenToDcs: "PNG écrit dans DCS : {path}",
+      errWriteDcs: "Erreur écriture DCS ({name}) : {msg}",
+      errJsonFormat: "Format de sauvegarde JSON invalide.",
+      errJsonEntry: "Entrée #{idx} invalide dans le fichier JSON.",
+      confirmRestoreDcs: "Une sauvegarde « {file} » ({count} planchette(s)) a été trouvée dans ce dossier DCS.\n\nVoulez-vous restaurer ces planchettes dans l'éditeur ?",
+      toastBackupExported: "Sauvegarde exportée ({count} planchette(s)).",
+      confirmLoadJson: "Charger {count} planchette(s) depuis « {file} » ?\n\nCela remplacera la liste actuelle dans l'éditeur.",
+      toastJsonRestored: "{count} planchette(s) restaurée(s) depuis le JSON.",
+      errLoadJson: "Impossible de charger le fichier JSON : {msg}",
+      errNoDirPicker: "Votre navigateur ne supporte pas showDirectoryPicker. Utilisez Chrome ou Edge (HTTPS / localhost).",
+      toastDcsLinkedRestored: "Dossier « {label} » lié — sauvegarde restaurée et {count} PNG synchronisé(s).",
+      toastDcsLinkedSynced: "Dossier « {label} » lié — {count} planchette(s) active(s) et {file} synchronisés.",
+      toastDcsLinkedOnly: "Dossier « {label} » lié ({file} sauvegardé).",
+      errOpenDir: "Impossible d'ouvrir le dossier : {msg}",
+      toastKbEnabledNoDcs: "« {name} » activée. Liez un dossier DCS pour générer le PNG automatiquement.",
+      toastKbCreated: "Nouvelle planchette créée.",
+      toastSavedWithDcs: "« {name} » enregistrée (local + {file}).",
+      toastSavedLocal: "« {name} » enregistrée en local.",
+      confirmDelete: "Supprimer la planchette « {name} » ?",
+      toastDeleted: "Planchette « {name} » supprimée.",
+      toastPngExported: "PNG exporté : {file}",
+      toastImageLoaded: "Image chargée dans « {name} ».",
+      warnInvalidImageFile: "Veuillez sélectionner un fichier image valide (PNG, JPG, WebP...).",
+      toastOneImageCreated: "1 planchette image créée.",
+      toastManyImagesCreated: "{count} planchettes image créées.",
+      infoUseCtrlV: "Utilisez directement Ctrl+V pour coller votre image.",
+      warnNoClipboardImg: "Aucune image trouvée dans le presse-papier.",
+      infoClipboardBlocked: "Accès presse-papier bloqué : appuyez directement sur Ctrl+V.",
+      confirmResetSamples: "Réajouter les fiches d'exemple (Viacom Commands, Hornet Quick Start, Viper BVR) ?",
+      toastSamplesAdded: "Fiches d'exemple ajoutées.",
+      helpModalHtml: `
+        <section class="help-section">
+          <h3>1. Lier votre dossier DCS</h3>
+          <ul>
+            <li>Cliquez sur <strong>Dossier DCS</strong> dans la barre du haut et sélectionnez votre dossier local (généralement <code>Saved Games\\DCS</code> ou <code>Saved Games\\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé si besoin.</li>
+            <li>Dans le tableau de droite, renseignez <strong>Target Folder</strong> : laissez <em>vide</em> pour une planchette <strong>Global</strong> (tous appareils), ou choisissez/saisissez un sous-dossier appareil (ex. <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
+            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) : l'image PNG est générée et écrite directement dans le bon sous-dossier de <code>Kneeboard</code>. Décocher <strong>KB</strong> retire le PNG correspondant.</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>2. Éditer une planchette Texte (1 ou 2 colonnes)</h3>
+          <ul>
+            <li><strong>Colonnes</strong> : choisissez <strong>2 colonnes</strong> (par défaut) ou <strong>1 colonne</strong> pleine largeur pour les fiches plus larges.</li>
+            <li><strong>Feuille</strong> : <em>Papier gris</em> (par défaut, doux pour les yeux), <em>Papier clair</em> ou <em>Tactique sombre</em>.</li>
+            <li><strong>Mise en forme</strong> :
+              <ul>
+                <li><code># Titre</code> en début de ligne → titre de section en gras souligné.</li>
+                <li><code>**texte**</code> (ou bouton <strong>G</strong>) → texte en gras.</li>
+                <li><code>[r:texte]</code>, <code>[b:texte]</code>, <code>[v:texte]</code> (ou boutons <strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> sur votre sélection) → coloration ponctuelle.</li>
+              </ul>
+            </li>
+            <li><strong>Mots-clés automatiques</strong> : les champs <strong>Rouge</strong>, <strong>Bleu</strong> et <strong>Vert</strong> de la barre d'édition colorent automatiquement les mots entiers correspondants (séparés par des virgules) sur toutes vos fiches.</li>
+            <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne. Une balise courte <code>[img:img-1]</code> est insérée et l'image reste confinée dans la largeur de la colonne avec une légère marge latérale.</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>3. Planchettes Image (cartes, briefings, schémas)</h3>
+          <ul>
+            <li><strong>Coller image (<code>Ctrl+V</code>)</strong> : colle une capture d'écran depuis le presse-papier (en dehors d'une colonne texte).</li>
+            <li><strong>Importer image(s)</strong> : sélectionnez une ou plusieurs images (PNG, JPG, WebP…) d'un coup — SimpleKB crée automatiquement une planchette dédiée par image.</li>
+            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1365</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>4. Sauvegarde, restauration et raccourcis</h3>
+          <ul>
+            <li><strong>Sauvegarde automatique</strong> : vos fiches, images intégrées et listes de mots-clés couleur sont enregistrées dans le navigateur (<code>localStorage</code>) ainsi que dans <code>simplekb-data.json</code> à l'intérieur du dossier <code>Kneeboard</code>.</li>
+            <li><strong>Sauvegarder .json / Charger .json</strong> (en bas à droite) : exportez ou restaurez toutes vos planchettes (textes, images et mots-clés) dans un fichier portable.</li>
+            <li><strong>Exporter en PNG</strong> : télécharge directement le PNG final de la planchette affichée.</li>
+          </ul>
+          <div class="shortcuts-grid">
+            <div class="shortcut-item"><kbd>Ctrl+S</kbd><span>Enregistrer / écrire dans DCS</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Z</kbd><span>Annuler (ou bouton ↶)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Maj+Z</kbd><span>Rétablir (ou bouton ↷)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+V</kbd><span>Coller une image</span></div>
+            <div class="shortcut-item"><kbd>F1</kbd> / <kbd>Échap</kbd><span>Ouvrir / fermer l'aide</span></div>
+          </div>
+        </section>`
+    },
+    en: {
+      docTitle: "SimpleKB — DCS World Kneeboard Manager",
+      btnPaste: "Paste image",
+      pasteTitle: "Paste an image from clipboard (Ctrl+V)",
+      btnImport: "Import image(s)",
+      importTitle: "Import one or more images at once (PNG, JPG, WebP): automatically creates a dedicated kneeboard per selected image",
+      btnDcsDir: "DCS Folder",
+      dcsDirTitle: "Link your DCS folder (e.g., Saved Games\\DCS) — the Kneeboard subfolder is created/used automatically",
+      dcsStatusTitle: "Linked DCS folder status",
+      noFolderLinked: "No folder linked",
+      btnNew: "New",
+      newTitle: "Create a new kneeboard",
+      btnSave: "Save",
+      saveTitle: "Save locally and write PNG to DCS if KB is checked",
+      btnDelete: "Delete",
+      deleteTitle: "Delete selected kneeboard",
+      btnExportPng: "Export PNG",
+      exportPngTitle: "Download kneeboard as a PNG image",
+      btnHelp: "Help",
+      helpTitle: "SimpleKB User Guide (F1)",
+      themeTitle: "Toggle dark / light mode",
+      langToggleTitle: "Passer en français",
+      namePlaceholder: "Kneeboard name...",
+      modeText: "Text",
+      modeImage: "Image",
+      viewSplit: "Editor + Preview",
+      viewEdit: "Editor only",
+      viewPreview: "Preview only",
+      columnsTitle: "Text layout on the kneeboard",
+      labelColumns: "Columns:",
+      opt2Cols: "2 columns",
+      opt1Col: "1 column",
+      sheetTitle: "Generated PNG sheet style",
+      labelSheet: "Sheet:",
+      themeGray: "Gray paper",
+      themeLight: "Light paper",
+      themeDark: "Tactical dark",
+      themeBlack: "Black",
+      kwRedTitle: "Keywords automatically highlighted in red",
+      labelRed: "Red:",
+      kwBlueTitle: "Keywords automatically highlighted in blue",
+      labelBlue: "Blue:",
+      kwBluePlaceholder: "e.g., TACAN, ILS, TGP",
+      kwGreenTitle: "Keywords automatically highlighted in green",
+      labelGreen: "Green:",
+      kwGreenPlaceholder: "e.g., ON, READY, SAFE",
+      undoTitle: "Undo (Ctrl+Z)",
+      redoTitle: "Redo (Ctrl+Y / Ctrl+Shift+Z)",
+      boldBtnLetter: "B",
+      boldTitle: "Bold selection (**text**)",
+      fmtRed: "Red",
+      fmtRedTitle: "Color selection red ([r:text])",
+      fmtBlue: "Blue",
+      fmtBlueTitle: "Color selection blue ([b:text])",
+      fmtGreen: "Green",
+      fmtGreenTitle: "Color selection green ([v:text])",
+      btnInlineImage: "+ Image",
+      inlineImageTitle: "Insert an image into the active column (or Ctrl+V / drag & drop)",
+      syntaxTagsHtml: "<code># Title</code><code>**bold**</code><code>[r:red]</code><code>[b:blue]</code><code>[v:green]</code><code>[img:id]</code>",
+      colLeft: "Left column",
+      colSingle: "Content",
+      colRight: "Right column",
+      noImageTitle: "No image loaded for this kneeboard",
+      noImageHint: "Press <strong>Ctrl+V</strong> to paste a screenshot, drag & drop a file here, or click <strong>Import image(s)</strong>.",
+      imageBgTitle: "Margin background color for 1024 × 1365 export",
+      labelBg: "Background:",
+      searchPlaceholder: "Filter by name or folder...",
+      btnSaveJson: "Save .json",
+      saveJsonTitle: "Download a full backup of all your kneeboards (.json)",
+      btnLoadJson: "Load .json",
+      loadJsonTitle: "Restore your kneeboards from a .json file",
+      btnSamples: "Samples",
+      samplesTitle: "Re-add sample kneeboards",
+      buildTitle: "Version and build number",
+      helpModalTitle: "User Guide — SimpleKB",
+      helpModalSubtitle: "DCS World Kneeboard Manager (1024 × 1365 px PNG export)",
+      closeHelpTitle: "Close (Esc)",
+      untitled: "Untitled",
+      noKneeboard: "No kneeboard",
+      kbCounter: "{active}/{total} active",
+      emptyTable: "No kneeboards found.",
+      folderPlaceholder: "Global (empty)",
+      folderTitle: "Empty for global, or DCS subfolder (e.g., FA-18C_hornet)",
+      enableAria: "Enable {name}",
+      missingInlineImg: "[Missing image: {id}]",
+      imageMeta: "Source: {srcW} × {srcH} px → Output: {fitW} × {fitH} px ({pageW} × {pageH} page)",
+      defaultSelectionWord: "text",
+      newKbName: "Kneeboard {n}",
+      newKbColLeft: "# SECTION 1\nREQ Action\nSELECT Option",
+      newKbColRight: "# SECTION 2\nGO Check\nSHOW Status",
+      pastedImageName: "Pasted capture",
+      pastedInlineImgToast: "Image {tag} inserted into column.",
+      errStorageQuota: "localStorage is full: unable to save all images.",
+      errLoadImage: "Unable to load image.",
+      errNoImage: "This kneeboard contains no image.",
+      errPngGen: "Error generating PNG.",
+      errReadFile: "Unable to read file.",
+      errDcsPerm: "Write permission denied on DCS folder.",
+      toastRemovedFromDcs: "Kneeboard removed from DCS: {path}",
+      toastWrittenToDcs: "PNG written to DCS: {path}",
+      errWriteDcs: "DCS write error ({name}): {msg}",
+      errJsonFormat: "Invalid JSON backup format.",
+      errJsonEntry: "Invalid entry #{idx} in JSON file.",
+      confirmRestoreDcs: "A backup « {file} » ({count} kneeboard(s)) was found in this DCS folder.\n\nDo you want to restore these kneeboards into the editor?",
+      toastBackupExported: "Backup exported ({count} kneeboard(s)).",
+      confirmLoadJson: "Load {count} kneeboard(s) from « {file} »?\n\nThis will replace the current list in the editor.",
+      toastJsonRestored: "{count} kneeboard(s) restored from JSON.",
+      errLoadJson: "Unable to load JSON file: {msg}",
+      errNoDirPicker: "Your browser does not support showDirectoryPicker. Use Chrome or Edge (HTTPS / localhost).",
+      toastDcsLinkedRestored: "Folder « {label} » linked — backup restored and {count} PNG(s) synced.",
+      toastDcsLinkedSynced: "Folder « {label} » linked — {count} active kneeboard(s) and {file} synced.",
+      toastDcsLinkedOnly: "Folder « {label} » linked ({file} saved).",
+      errOpenDir: "Unable to open folder: {msg}",
+      toastKbEnabledNoDcs: "« {name} » enabled. Link a DCS folder to generate the PNG automatically.",
+      toastKbCreated: "New kneeboard created.",
+      toastSavedWithDcs: "« {name} » saved (local + {file}).",
+      toastSavedLocal: "« {name} » saved locally.",
+      confirmDelete: "Delete kneeboard « {name} »?",
+      toastDeleted: "Kneeboard « {name} » deleted.",
+      toastPngExported: "PNG exported: {file}",
+      toastImageLoaded: "Image loaded into « {name} ».",
+      warnInvalidImageFile: "Please select a valid image file (PNG, JPG, WebP...).",
+      toastOneImageCreated: "1 image kneeboard created.",
+      toastManyImagesCreated: "{count} image kneeboards created.",
+      infoUseCtrlV: "Press Ctrl+V directly to paste your image.",
+      warnNoClipboardImg: "No image found in clipboard.",
+      infoClipboardBlocked: "Clipboard access blocked: press Ctrl+V directly.",
+      confirmResetSamples: "Re-add sample kneeboards (Viacom Commands, Hornet Quick Start, Viper BVR)?",
+      toastSamplesAdded: "Sample kneeboards added.",
+      helpModalHtml: `
+        <section class="help-section">
+          <h3>1. Link your DCS folder</h3>
+          <ul>
+            <li>Click <strong>DCS Folder</strong> in the top bar and select your local folder (typically <code>Saved Games\\DCS</code> or <code>Saved Games\\DCS.openbeta</code>) — requires <strong>Chrome</strong> or <strong>Edge</strong>. The <code>Kneeboard</code> subfolder is automatically used or created if needed.</li>
+            <li>In the right-hand table, set <strong>Target Folder</strong>: leave <em>empty</em> for a <strong>Global</strong> kneeboard (all aircraft), or pick/type an aircraft subfolder (e.g., <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
+            <li>Check the <strong>KB</strong> box (or click <strong>Save</strong> / <code>Ctrl+S</code>): the PNG is generated and written directly into the matching <code>Kneeboard</code> subfolder. Unchecking <strong>KB</strong> removes that PNG.</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>2. Edit a Text Kneeboard (1 or 2 columns)</h3>
+          <ul>
+            <li><strong>Columns</strong>: choose <strong>2 columns</strong> (default) or full-width <strong>1 column</strong> for wider sheets.</li>
+            <li><strong>Sheet</strong>: <em>Gray paper</em> (default, easy on the eyes), <em>Light paper</em>, or <em>Tactical dark</em>.</li>
+            <li><strong>Formatting</strong>:
+              <ul>
+                <li><code># Title</code> at the start of a line → bold underlined section heading.</li>
+                <li><code>**text**</code> (or <strong>B</strong> button) → bold text.</li>
+                <li><code>[r:text]</code>, <code>[b:text]</code>, <code>[v:text]</code> (or <strong>Red</strong>, <strong>Blue</strong>, <strong>Green</strong> buttons on your selection) → inline color highlighting.</li>
+              </ul>
+            </li>
+            <li><strong>Automatic keywords</strong>: the <strong>Red</strong>, <strong>Blue</strong>, and <strong>Green</strong> inputs in the editor bar automatically highlight matching whole words (comma-separated) across all your kneeboards.</li>
+            <li><strong>Insert images into a column</strong>: click <strong>+ Image</strong>, press <code>Ctrl+V</code> while your cursor is inside a column, or drag &amp; drop an image file onto a column. A short tag <code>[img:img-1]</code> is inserted and the image stays confined to the column width with small side margins.</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>3. Image Kneeboards (charts, briefings, diagrams)</h3>
+          <ul>
+            <li><strong>Paste image (<code>Ctrl+V</code>)</strong>: pastes a screenshot from the clipboard (when outside a text column).</li>
+            <li><strong>Import image(s)</strong>: select one or more images (PNG, JPG, WebP…) at once — SimpleKB automatically creates one dedicated kneeboard per image.</li>
+            <li><strong>Automatic scaling</strong>: the image is scaled up or down proportionally to maximum fit within <code>1024 × 1365</code> px with zero distortion, centered on the chosen <strong>Background</strong> (<em>Black</em> by default, <em>Gray paper</em>, <em>Light paper</em>, or <em>Tactical dark</em>).</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3>4. Backup, restore, and shortcuts</h3>
+          <ul>
+            <li><strong>Auto-save</strong>: your kneeboards, embedded images, and colored keyword lists are saved in browser storage (<code>localStorage</code>) as well as in <code>simplekb-data.json</code> inside your linked <code>Kneeboard</code> folder.</li>
+            <li><strong>Save .json / Load .json</strong> (bottom right): export or restore all your kneeboards (text, images, and keywords) in a portable file.</li>
+            <li><strong>Export PNG</strong>: directly downloads the final PNG of the active kneeboard.</li>
+          </ul>
+          <div class="shortcuts-grid">
+            <div class="shortcut-item"><kbd>Ctrl+S</kbd><span>Save / write to DCS</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Z</kbd><span>Undo (or ↶ button)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd><span>Redo (or ↷ button)</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+V</kbd><span>Paste image</span></div>
+            <div class="shortcut-item"><kbd>F1</kbd> / <kbd>Esc</kbd><span>Open / close help</span></div>
+          </div>
+        </section>`
+    }
   };
 
   const DEFAULT_KEYWORDS = "REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB";
@@ -178,7 +538,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     activeColInput: null,
     historyByKb: new Map(),
     dcsDirHandle: null,
-    dcsDisplayLabel: ""
+    dcsDisplayLabel: "",
+    lang: "fr"
   };
 
   // ==========================================
@@ -197,7 +558,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnExportPng: document.getElementById("btnExportPng"),
     btnHelp: document.getElementById("btnHelp"),
     helpModal: document.getElementById("helpModal"),
+    helpModalBody: document.getElementById("helpModalBody"),
     btnCloseHelp: document.getElementById("btnCloseHelp"),
+    btnLangToggle: document.getElementById("btnLangToggle"),
+    langLabel: document.getElementById("langLabel"),
     btnThemeToggle: document.getElementById("btnThemeToggle"),
     themeIcon: document.getElementById("themeIcon"),
 
@@ -223,6 +587,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     inlineImageInput: document.getElementById("inlineImageInput"),
     btnUndo: document.getElementById("btnUndo"),
     btnRedo: document.getElementById("btnRedo"),
+    btnFmtBold: document.getElementById("btnFmtBold"),
+    syntaxTags: document.getElementById("syntaxTags"),
     kneeboardSheet: document.getElementById("kneeboardSheet"),
     sheetColumns: document.getElementById("sheetColumns"),
     sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
@@ -252,6 +618,68 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   // ==========================================
   // Utilitaires
   // ==========================================
+  function t(key, vars = {}) {
+    const dict = I18N[state.lang] || I18N.fr;
+    let str = dict[key] !== undefined ? dict[key] : (I18N.fr[key] ?? key);
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+    return str;
+  }
+
+  function detectBrowserLanguage() {
+    const primary =
+      (Array.isArray(navigator.languages) && navigator.languages[0]) ||
+      navigator.language ||
+      "";
+    return primary.toLowerCase().startsWith("fr") ? "fr" : "en";
+  }
+
+  function applyLanguage(lang, rerender = true, persist = true) {
+    state.lang = lang === "en" ? "en" : "fr";
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+      } catch {
+        // Ignore
+      }
+    }
+
+    document.documentElement.lang = state.lang;
+    document.title = t("docTitle");
+    el.langLabel.textContent = state.lang.toUpperCase();
+    el.btnLangToggle.title = t("langToggleTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      node.textContent = t(node.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+      node.innerHTML = t(node.dataset.i18nHtml);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+      node.title = t(node.dataset.i18nTitle);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      node.placeholder = t(node.dataset.i18nPlaceholder);
+    });
+
+    el.btnFmtBold.innerHTML = `<strong>${t("boldBtnLetter")}</strong>`;
+    el.syntaxTags.innerHTML = t("syntaxTagsHtml");
+    el.helpModalBody.innerHTML = t("helpModalHtml");
+
+    if (rerender) {
+      updateDcsStatusUi();
+      renderTable();
+      renderEditor();
+    }
+  }
+
+  function initLanguage() {
+    const saved = localStorage.getItem(STORAGE_KEYS.LANG);
+    const initialLang = saved === "fr" || saved === "en" ? saved : detectBrowserLanguage();
+    applyLanguage(initialLang, false, false);
+  }
+
   function createId() {
     return "kb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
   }
@@ -525,7 +953,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       localStorage.setItem(STORAGE_KEYS.KEYWORDS_BLUE, state.keywordsBlueRaw);
       localStorage.setItem(STORAGE_KEYS.KEYWORDS_GREEN, state.keywordsGreenRaw);
     } catch {
-      showToast("Espace localStorage saturé : impossible de sauvegarder toutes les images.", "warning");
+      showToast(t("errStorageQuota"), "warning");
     }
   }
 
@@ -670,7 +1098,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         } else {
           const missing = document.createElement("div");
           missing.className = "kb-inline-img-missing";
-          missing.textContent = `[Image introuvable : ${item.id}]`;
+          missing.textContent = t("missingInlineImg", { id: item.id });
           container.appendChild(missing);
         }
       } else if (item.type === "heading") {
@@ -707,7 +1135,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error("Impossible de charger l'image."));
+      img.onerror = () => reject(new Error(t("errLoadImage")));
       img.src = src;
     });
   }
@@ -930,7 +1358,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     if (kb.mode === "image") {
       if (!kb.imageDataUrl) {
-        throw new Error("Cette planchette ne contient aucune image.");
+        throw new Error(t("errNoImage"));
       }
       const img = await loadImageElement(kb.imageDataUrl);
       ctx.fillStyle = getImageBackgroundColor(getImageTheme(kb));
@@ -1031,7 +1459,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return new Promise((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
-        else reject(new Error("Erreur lors de la génération du PNG."));
+        else reject(new Error(t("errPngGen")));
       }, "image/png");
     });
   }
@@ -1045,7 +1473,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.dcsFolderName.textContent = state.dcsDisplayLabel || state.dcsDirHandle.name;
     } else {
       el.dcsStatus.classList.remove("connected");
-      el.dcsFolderName.textContent = "Aucun dossier lié";
+      el.dcsFolderName.textContent = t("noFolderLinked");
     }
   }
 
@@ -1084,7 +1512,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     const granted = await ensureDcsPermission();
     if (!granted) {
-      showToast("Permission d'écriture refusée sur le dossier DCS.", "error");
+      showToast(t("errDcsPerm"), "error");
       return false;
     }
 
@@ -1107,7 +1535,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       await writeDcsBackupJson();
       if (!silent) {
         const pathLabel = targetFolder ? `${targetFolder}/${fileName}` : fileName;
-        showToast(`Planchette retirée de DCS : ${pathLabel}`, "info");
+        showToast(t("toastRemovedFromDcs", { path: pathLabel }), "info");
       }
       return true;
     }
@@ -1126,11 +1554,11 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       if (!silent) {
         const dest = targetFolder ? `${targetFolder}/${fileName}` : fileName;
-        showToast(`PNG écrit dans DCS : ${dest}`, "success");
+        showToast(t("toastWrittenToDcs", { path: dest }), "success");
       }
       return true;
     } catch (err) {
-      showToast(`Erreur écriture DCS (${kb.name}) : ${err.message}`, "error");
+      showToast(t("errWriteDcs", { name: kb.name, msg: err.message }), "error");
       return false;
     }
   }
@@ -1155,16 +1583,16 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function validateAndNormalizeBackup(rawData) {
     const items = Array.isArray(rawData) ? rawData : rawData?.kneeboards;
     if (!Array.isArray(items)) {
-      throw new Error("Format de sauvegarde JSON invalide.");
+      throw new Error(t("errJsonFormat"));
     }
 
     const normalized = items.map((item, idx) => {
       if (!item || typeof item !== "object") {
-        throw new Error(`Entrée #${idx + 1} invalide dans le fichier JSON.`);
+        throw new Error(t("errJsonEntry", { idx: idx + 1 }));
       }
       return {
         id: typeof item.id === "string" && item.id ? item.id : createId(),
-        name: typeof item.name === "string" && item.name.trim() ? item.name : `Planchette ${idx + 1}`,
+        name: typeof item.name === "string" && item.name.trim() ? item.name : t("newKbName", { n: idx + 1 }),
         targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
         enabled: Boolean(item.enabled),
         mode: item.mode === "image" ? "image" : "text",
@@ -1246,7 +1674,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (parsed.kneeboards.length === 0) return false;
 
       const shouldRestore = window.confirm(
-        `Une sauvegarde « ${DCS_BACKUP_FILENAME} » (${parsed.kneeboards.length} planchette(s)) a été trouvée dans ce dossier DCS.\n\nVoulez-vous restaurer ces planchettes dans l'éditeur ?`
+        t("confirmRestoreDcs", { file: DCS_BACKUP_FILENAME, count: parsed.kneeboards.length })
       );
       if (!shouldRestore) return false;
 
@@ -1269,7 +1697,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast(`Sauvegarde exportée (${payload.kneeboards.length} planchette(s)).`, "success");
+    showToast(t("toastBackupExported", { count: payload.kneeboards.length }), "success");
   }
 
   async function importBackupJsonFile(file) {
@@ -1280,7 +1708,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (
         state.kneeboards.length > 0 &&
         !window.confirm(
-          `Charger ${parsed.kneeboards.length} planchette(s) depuis « ${file.name} » ?\n\nCela remplacera la liste actuelle dans l'éditeur.`
+          t("confirmLoadJson", { count: parsed.kneeboards.length, file: file.name })
         )
       ) {
         return;
@@ -1290,18 +1718,15 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (state.dcsDirHandle) {
         await writeDcsBackupJson();
       }
-      showToast(`${parsed.kneeboards.length} planchette(s) restaurée(s) depuis le JSON.`, "success");
+      showToast(t("toastJsonRestored", { count: parsed.kneeboards.length }), "success");
     } catch (err) {
-      showToast(`Impossible de charger le fichier JSON : ${err.message}`, "error");
+      showToast(t("errLoadJson", { msg: err.message }), "error");
     }
   }
 
   async function chooseDcsDirectory() {
     if (typeof window.showDirectoryPicker !== "function") {
-      showToast(
-        "Votre navigateur ne supporte pas showDirectoryPicker. Utilisez Chrome ou Edge (HTTPS / localhost).",
-        "error"
-      );
+      showToast(t("errNoDirPicker"), "error");
       return;
     }
 
@@ -1331,21 +1756,15 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       const label = state.dcsDisplayLabel;
       if (restoredFromDcs) {
-        showToast(
-          `Dossier « ${label} » lié — sauvegarde restaurée et ${syncedCount} PNG synchronisé(s).`,
-          "success"
-        );
+        showToast(t("toastDcsLinkedRestored", { label, count: syncedCount }), "success");
       } else if (syncedCount > 0) {
-        showToast(
-          `Dossier « ${label} » lié — ${syncedCount} planchette(s) active(s) et ${DCS_BACKUP_FILENAME} synchronisés.`,
-          "success"
-        );
+        showToast(t("toastDcsLinkedSynced", { label, count: syncedCount, file: DCS_BACKUP_FILENAME }), "success");
       } else {
-        showToast(`Dossier « ${label} » lié (${DCS_BACKUP_FILENAME} sauvegardé).`, "success");
+        showToast(t("toastDcsLinkedOnly", { label, file: DCS_BACKUP_FILENAME }), "success");
       }
     } catch (err) {
       if (err.name !== "AbortError") {
-        showToast(`Impossible d'ouvrir le dossier : ${err.message}`, "error");
+        showToast(t("errOpenDir", { msg: err.message }), "error");
       }
     }
   }
@@ -1370,7 +1789,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.colRightInput.value = "";
       el.previewColLeft.innerHTML = "";
       el.previewColRight.innerHTML = "";
-      el.sheetPreviewTitle.textContent = "Aucune planchette";
+      el.sheetPreviewTitle.textContent = t("noKneeboard");
       el.sheetTargetBadge.textContent = "-";
       el.textWorkspace.classList.remove("hidden");
       el.imageWorkspace.classList.add("hidden");
@@ -1396,7 +1815,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.columnsCountSelect.value = String(colCount);
       el.columnsEditor.classList.toggle("single-col", isSingleCol);
       el.sheetColumns.classList.toggle("single-col", isSingleCol);
-      el.colLeftLabel.textContent = isSingleCol ? "Contenu" : "Colonne gauche";
+      el.colLeftLabel.textContent = isSingleCol ? t("colSingle") : t("colLeft");
 
       el.colLeftInput.value = kb.colLeft || "";
       el.colRightInput.value = kb.colRight || "";
@@ -1413,7 +1832,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   function renderTextPreview(kb) {
-    el.sheetPreviewTitle.textContent = kb.name || "Sans titre";
+    el.sheetPreviewTitle.textContent = kb.name || t("untitled");
     el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
     renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
     renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
@@ -1432,7 +1851,14 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         const srcW = el.imagePreview.naturalWidth;
         const srcH = el.imagePreview.naturalHeight;
         const fit = getImageFitRect(srcW, srcH);
-        el.imageMeta.textContent = `Source : ${srcW} × ${srcH} px → Rendu : ${fit.width} × ${fit.height} px (page ${CANVAS_WIDTH} × ${CANVAS_HEIGHT})`;
+        el.imageMeta.textContent = t("imageMeta", {
+          srcW,
+          srcH,
+          fitW: fit.width,
+          fitH: fit.height,
+          pageW: CANVAS_WIDTH,
+          pageH: CANVAS_HEIGHT
+        });
       };
       el.imagePreview.src = kb.imageDataUrl;
     } else {
@@ -1455,7 +1881,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function renderTable() {
     const query = state.searchQuery.trim().toLowerCase();
     const activeCount = state.kneeboards.filter((k) => k.enabled).length;
-    el.kbCounter.textContent = `${activeCount}/${state.kneeboards.length} actives`;
+    el.kbCounter.textContent = t("kbCounter", { active: activeCount, total: state.kneeboards.length });
 
     const visible = state.kneeboards.filter((kb) => {
       if (!query) return true;
@@ -1474,7 +1900,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       td.style.textAlign = "center";
       td.style.padding = "24px 12px";
       td.style.color = "var(--text-muted)";
-      td.textContent = "Aucune planchette trouvée.";
+      td.textContent = t("emptyTable");
       tr.appendChild(td);
       el.kbTableBody.appendChild(tr);
       return;
@@ -1505,8 +1931,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "kb-name-text";
-      nameSpan.textContent = kb.name || "Sans titre";
-      nameSpan.title = kb.name || "Sans titre";
+      nameSpan.textContent = kb.name || t("untitled");
+      nameSpan.title = kb.name || t("untitled");
 
       nameWrap.append(badge, nameSpan);
       tdName.appendChild(nameWrap);
@@ -1518,8 +1944,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       folderInput.className = "target-folder-input";
       folderInput.setAttribute("list", "dcsFoldersList");
       folderInput.value = kb.targetFolder || "";
-      folderInput.placeholder = "Global (vide)";
-      folderInput.title = "Vide pour global, ou sous-dossier DCS (ex: FA-18C_hornet)";
+      folderInput.placeholder = t("folderPlaceholder");
+      folderInput.title = t("folderTitle");
 
       folderInput.addEventListener("focus", () => {
         if (state.selectedId !== kb.id) {
@@ -1553,7 +1979,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       checkbox.type = "checkbox";
       checkbox.className = "kb-checkbox";
       checkbox.checked = Boolean(kb.enabled);
-      checkbox.setAttribute("aria-label", `Activer ${kb.name}`);
+      checkbox.setAttribute("aria-label", t("enableAria", { name: kb.name }));
 
       checkbox.addEventListener("change", async () => {
         kb.enabled = checkbox.checked;
@@ -1564,10 +1990,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         if (state.dcsDirHandle) {
           await syncKneeboardToDcs(kb);
         } else if (kb.enabled) {
-          showToast(
-            `« ${kb.name} » activée. Liez un dossier DCS pour générer le PNG automatiquement.`,
-            "info"
-          );
+          showToast(t("toastKbEnabledNoDcs", { name: kb.name }), "info");
         }
       });
 
@@ -1583,15 +2006,15 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function createNewKneeboard() {
     const newKb = {
       id: createId(),
-      name: `Planchette ${state.kneeboards.length + 1}`,
+      name: t("newKbName", { n: state.kneeboards.length + 1 }),
       targetFolder: "",
       enabled: false,
       mode: "text",
       columns: 2,
       sheetTheme: "gray",
       imageBg: "black",
-      colLeft: "# SECTION 1\nREQ Action\nSELECT Option",
-      colRight: "# SECTION 2\nGO Vérification\nSHOW Statut",
+      colLeft: t("newKbColLeft"),
+      colRight: t("newKbColRight"),
       imageDataUrl: null,
       writtenLocation: null,
       updatedAt: Date.now()
@@ -1604,7 +2027,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     renderEditor();
     el.editorNameInput.focus();
     el.editorNameInput.select();
-    showToast("Nouvelle planchette créée.", "success");
+    showToast(t("toastKbCreated"), "success");
   }
 
   async function saveCurrentKneeboard() {
@@ -1621,9 +2044,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       await syncKneeboardToDcs(kb);
     } else if (state.dcsDirHandle) {
       await writeDcsBackupJson();
-      showToast(`« ${kb.name} » enregistrée (local + ${DCS_BACKUP_FILENAME}).`, "success");
+      showToast(t("toastSavedWithDcs", { name: kb.name, file: DCS_BACKUP_FILENAME }), "success");
     } else {
-      showToast(`« ${kb.name} » enregistrée en local.`, "success");
+      showToast(t("toastSavedLocal", { name: kb.name }), "success");
     }
   }
 
@@ -1631,7 +2054,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const kb = getSelectedKneeboard();
     if (!kb) return;
 
-    if (!window.confirm(`Supprimer la planchette « ${kb.name} » ?`)) {
+    if (!window.confirm(t("confirmDelete", { name: kb.name }))) {
       return;
     }
 
@@ -1652,7 +2075,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
     renderTable();
     renderEditor();
-    showToast(`Planchette « ${kb.name} » supprimée.`, "info");
+    showToast(t("toastDeleted", { name: kb.name }), "info");
   }
 
   async function exportCurrentPng() {
@@ -1669,7 +2092,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast(`PNG exporté : ${sanitizeFileName(kb.name)}`, "success");
+      showToast(t("toastPngExported", { file: sanitizeFileName(kb.name) }), "success");
     } catch (err) {
       showToast(err.message, "error");
     }
@@ -1679,7 +2102,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error("Lecture du fichier impossible."));
+      reader.onerror = () => reject(new Error(t("errReadFile")));
       reader.readAsDataURL(blob);
     });
   }
@@ -1714,7 +2137,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       recordDiscreteChange(kb);
       kb.mode = "image";
       kb.imageDataUrl = dataUrl;
-      if (suggestedName && /^Planchette \d+$/.test(kb.name)) {
+      if (suggestedName && /^(Planchette|Kneeboard) \d+$/.test(kb.name)) {
         kb.name = suggestedName;
       }
       kb.updatedAt = Date.now();
@@ -1724,13 +2147,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     syncHistoryHead(kb);
     renderTable();
     renderEditor();
-    showToast(`Image chargée dans « ${kb.name} ».`, "success");
+    showToast(t("toastImageLoaded", { name: kb.name }), "success");
   }
 
   async function handleImportedFiles(files, alwaysCreateNew = false) {
     const imageFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (imageFiles.length === 0) {
-      showToast("Veuillez sélectionner un fichier image valide (PNG, JPG, WebP...).", "warning");
+      showToast(t("warnInvalidImageFile"), "warning");
       return;
     }
 
@@ -1767,13 +2190,15 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     saveState();
     renderTable();
     renderEditor();
-    const label = imageFiles.length === 1 ? "1 planchette image créée." : `${imageFiles.length} planchettes image créées.`;
+    const label = imageFiles.length === 1
+      ? t("toastOneImageCreated")
+      : t("toastManyImagesCreated", { count: imageFiles.length });
     showToast(label, "success");
   }
 
   async function pasteImageFromClipboardButton() {
     if (!navigator.clipboard || typeof navigator.clipboard.read !== "function") {
-      showToast("Utilisez directement Ctrl+V pour coller votre image.", "info");
+      showToast(t("infoUseCtrlV"), "info");
       return;
     }
     try {
@@ -1783,13 +2208,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         if (imgType) {
           const blob = await item.getType(imgType);
           const dataUrl = await readBlobAsDataUrl(blob);
-          await applyImageToKneeboard(dataUrl, "Capture collée");
+          await applyImageToKneeboard(dataUrl, t("pastedImageName"));
           return;
         }
       }
-      showToast("Aucune image trouvée dans le presse-papier.", "warning");
+      showToast(t("warnNoClipboardImg"), "warning");
     } catch {
-      showToast("Accès presse-papier bloqué : appuyez directement sur Ctrl+V.", "info");
+      showToast(t("infoClipboardBlocked"), "info");
     }
   }
 
@@ -1828,7 +2253,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     saveState();
     renderTable();
     if (kb.mode === "text") {
-      el.sheetPreviewTitle.textContent = kb.name || "Sans titre";
+      el.sheetPreviewTitle.textContent = kb.name || t("untitled");
     }
   });
 
@@ -1917,7 +2342,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       : el.colLeftInput;
     const start = textarea.selectionStart ?? 0;
     const end = textarea.selectionEnd ?? 0;
-    const selected = textarea.value.slice(start, end) || "texte";
+    const selected = textarea.value.slice(start, end) || t("defaultSelectionWord");
     const before = textarea.value.slice(0, start);
     const after = textarea.value.slice(end);
     textarea.value = before + wrapStart + selected + wrapEnd + after;
@@ -1990,7 +2415,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     textarea.setSelectionRange(caret, caret);
     syncHistoryHead(kb);
     updateUndoRedoButtons();
-    showToast(`Image ${tag} insérée dans la colonne.`, "success");
+    showToast(t("pastedInlineImgToast", { tag }), "success");
   }
 
   el.btnUndo.addEventListener("click", undoCurrentKneeboard);
@@ -2090,7 +2515,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   });
 
   el.btnResetSamples.addEventListener("click", () => {
-    if (!window.confirm("Réajouter les fiches d'exemple (Viacom Commands, Hornet Quick Start, Viper BVR) ?")) {
+    if (!window.confirm(t("confirmResetSamples"))) {
       return;
     }
     const samples = createSampleKneeboards().map((s) => ({ ...s, id: createId() }));
@@ -2099,7 +2524,11 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     saveState();
     renderTable();
     renderEditor();
-    showToast("Fiches d'exemple ajoutées.", "success");
+    showToast(t("toastSamplesAdded"), "success");
+  });
+
+  el.btnLangToggle.addEventListener("click", () => {
+    applyLanguage(state.lang === "fr" ? "en" : "fr", true);
   });
 
   // Raccourci global Ctrl+V pour coller une image (dans la colonne active si focus texte, sinon fiche Image)
@@ -2122,7 +2551,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
             await insertInlineImageIntoColumn(blob, activeEl);
           } else {
             const dataUrl = await readBlobAsDataUrl(blob);
-            await applyImageToKneeboard(dataUrl, "Capture collée");
+            await applyImageToKneeboard(dataUrl, t("pastedImageName"));
           }
         }
         return;
@@ -2217,6 +2646,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   // Initialisation
   // ==========================================
   initTheme();
+  initLanguage();
   loadState();
   updateDcsStatusUi();
   renderTable();

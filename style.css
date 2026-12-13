@@ -228,6 +228,14 @@ body {
   background: var(--bg-surface-hover);
 }
 
+.btn-lang {
+  min-width: 38px;
+  padding: 0 9px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
 .dcs-status {
   display: inline-flex;
   align-items: center;
@@ -1127,10 +1135,19 @@ body {
   background: var(--bg-surface);
 }
 
-.footer-actions {
+.footer-actions,
+.footer-right {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.build-version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 .footer-sep {

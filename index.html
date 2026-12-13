@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
   <div class="app-shell">
@@ -25,83 +25,87 @@
 
         <div class="toolbar-divider" aria-hidden="true"></div>
 
-        <button type="button" id="btnPasteImage" class="btn btn-secondary" title="Coller une image depuis le presse-papier (Ctrl+V)">
+        <button type="button" id="btnPasteImage" class="btn btn-secondary" data-i18n-title="pasteTitle" title="Coller une image depuis le presse-papier (Ctrl+V)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span>Coller image <kbd>Ctrl+V</kbd></span>
+          <span><span data-i18n="btnPaste">Coller image</span> <kbd>Ctrl+V</kbd></span>
         </button>
 
-        <button type="button" id="btnImport" class="btn btn-secondary" title="Importer une ou plusieurs images d'un coup (PNG, JPG, WebP) : crée automatiquement une planchette dédiée par image sélectionnée">
+        <button type="button" id="btnImport" class="btn btn-secondary" data-i18n-title="importTitle" title="Importer une ou plusieurs images d'un coup (PNG, JPG, WebP) : crée automatiquement une planchette dédiée par image sélectionnée">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>Importer image(s)</span>
+          <span data-i18n="btnImport">Importer image(s)</span>
         </button>
         <input type="file" id="fileInput" accept="image/*" multiple hidden />
       </div>
 
       <div class="toolbar-group toolbar-center">
-        <button type="button" id="btnChooseDcsDir" class="btn btn-dcs" title="Lier votre dossier DCS (ex: Saved Games\DCS) — le dossier Kneeboard est créé/utilisé automatiquement">
+        <button type="button" id="btnChooseDcsDir" class="btn btn-dcs" data-i18n-title="dcsDirTitle" title="Lier votre dossier DCS (ex: Saved Games\DCS) — le dossier Kneeboard est créé/utilisé automatiquement">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
           </svg>
-          <span>Dossier DCS</span>
+          <span data-i18n="btnDcsDir">Dossier DCS</span>
         </button>
-        <div class="dcs-status" id="dcsStatus" title="Statut du dossier DCS lié">
+        <div class="dcs-status" id="dcsStatus" data-i18n-title="dcsStatusTitle" title="Statut du dossier DCS lié">
           <span class="status-dot" id="dcsStatusDot"></span>
           <span class="status-text" id="dcsFolderName">Aucun dossier lié</span>
         </div>
       </div>
 
       <div class="toolbar-group toolbar-right">
-        <button type="button" id="btnNew" class="btn btn-secondary" title="Créer une nouvelle planchette">
+        <button type="button" id="btnNew" class="btn btn-secondary" data-i18n-title="newTitle" title="Créer une nouvelle planchette">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>Nouveau</span>
+          <span data-i18n="btnNew">Nouveau</span>
         </button>
 
-        <button type="button" id="btnSave" class="btn btn-primary" title="Enregistrer localement et écrire le PNG dans DCS si KB est coché">
+        <button type="button" id="btnSave" class="btn btn-primary" data-i18n-title="saveTitle" title="Enregistrer localement et écrire le PNG dans DCS si KB est coché">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
             <polyline points="17 21 17 13 7 13 7 21"></polyline>
             <polyline points="7 3 7 8 15 8"></polyline>
           </svg>
-          <span>Enregistrer</span>
+          <span data-i18n="btnSave">Enregistrer</span>
         </button>
 
-        <button type="button" id="btnDelete" class="btn btn-danger-outline" title="Supprimer la planchette sélectionnée">
+        <button type="button" id="btnDelete" class="btn btn-danger-outline" data-i18n-title="deleteTitle" title="Supprimer la planchette sélectionnée">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
           </svg>
-          <span>Supprimer</span>
+          <span data-i18n="btnDelete">Supprimer</span>
         </button>
 
-        <button type="button" id="btnExportPng" class="btn btn-accent" title="Télécharger la planchette en image PNG">
+        <button type="button" id="btnExportPng" class="btn btn-accent" data-i18n-title="exportPngTitle" title="Télécharger la planchette en image PNG">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Exporter en PNG</span>
+          <span data-i18n="btnExportPng">Exporter en PNG</span>
         </button>
 
-        <button type="button" id="btnHelp" class="btn btn-secondary" title="Guide d'utilisation de SimpleKB (F1)">
+        <button type="button" id="btnHelp" class="btn btn-secondary" data-i18n-title="helpTitle" title="Guide d'utilisation de SimpleKB (F1)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
-          <span>Aide</span>
+          <span data-i18n="btnHelp">Aide</span>
         </button>
 
-        <button type="button" id="btnThemeToggle" class="btn btn-icon" title="Basculer mode sombre / mode clair" aria-label="Basculer mode sombre ou mode clair">
+        <button type="button" id="btnLangToggle" class="btn btn-secondary btn-lang" title="Switch to English / Passer en français" aria-label="Changer de langue / Switch language">
+          <span id="langLabel">FR</span>
+        </button>
+
+        <button type="button" id="btnThemeToggle" class="btn btn-icon" data-i18n-title="themeTitle" title="Basculer mode sombre / mode clair" aria-label="Basculer mode sombre ou mode clair">
           <span id="themeIcon"></span>
         </button>
       </div>
@@ -117,43 +121,44 @@
               type="text"
               id="editorNameInput"
               class="editor-name-input"
+              data-i18n-placeholder="namePlaceholder"
               placeholder="Nom de la planchette..."
               aria-label="Nom de la planchette"
             />
             <div class="segmented-control" role="group" aria-label="Type de contenu">
-              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText">Texte</button>
-              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage">Image</button>
+              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText" data-i18n="modeText">Texte</button>
+              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage" data-i18n="modeImage">Image</button>
             </div>
           </div>
 
           <div class="editor-subbar" id="textToolbar">
             <div class="segmented-control compact" role="group" aria-label="Vue éditeur texte">
-              <button type="button" class="seg-btn active" data-view="split" id="btnViewSplit">Éditeur + Aperçu</button>
-              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit">Éditeur seul</button>
-              <button type="button" class="seg-btn" data-view="preview" id="btnViewPreview">Aperçu seul</button>
+              <button type="button" class="seg-btn active" data-view="split" id="btnViewSplit" data-i18n="viewSplit">Éditeur + Aperçu</button>
+              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit" data-i18n="viewEdit">Éditeur seul</button>
+              <button type="button" class="seg-btn" data-view="preview" id="btnViewPreview" data-i18n="viewPreview">Aperçu seul</button>
             </div>
 
             <div class="subbar-options">
-              <label class="inline-option" title="Disposition du texte sur la planchette">
-                <span>Colonnes :</span>
+              <label class="inline-option" data-i18n-title="columnsTitle" title="Disposition du texte sur la planchette">
+                <span data-i18n="labelColumns">Colonnes :</span>
                 <select id="columnsCountSelect" class="mini-select">
-                  <option value="2">2 colonnes</option>
-                  <option value="1">1 colonne</option>
+                  <option value="2" data-i18n="opt2Cols">2 colonnes</option>
+                  <option value="1" data-i18n="opt1Col">1 colonne</option>
                 </select>
               </label>
 
-              <label class="inline-option" title="Style de la planchette générée en PNG">
-                <span>Feuille :</span>
+              <label class="inline-option" data-i18n-title="sheetTitle" title="Style de la planchette générée en PNG">
+                <span data-i18n="labelSheet">Feuille :</span>
                 <select id="sheetThemeSelect" class="mini-select">
-                  <option value="gray">Papier gris</option>
-                  <option value="light">Papier clair</option>
-                  <option value="dark">Tactique sombre</option>
+                  <option value="gray" data-i18n="themeGray">Papier gris</option>
+                  <option value="light" data-i18n="themeLight">Papier clair</option>
+                  <option value="dark" data-i18n="themeDark">Tactique sombre</option>
                 </select>
               </label>
 
-              <label class="inline-option keywords-option" title="Mots-clés automatiquement colorés en rouge">
+              <label class="inline-option keywords-option" data-i18n-title="kwRedTitle" title="Mots-clés automatiquement colorés en rouge">
                 <span class="kw-dot kw-dot-red" aria-hidden="true"></span>
-                <span>Rouge :</span>
+                <span data-i18n="labelRed">Rouge :</span>
                 <input
                   type="text"
                   id="keywordsInput"
@@ -163,25 +168,27 @@
                 />
               </label>
 
-              <label class="inline-option keywords-option" title="Mots-clés automatiquement colorés en bleu">
+              <label class="inline-option keywords-option" data-i18n-title="kwBlueTitle" title="Mots-clés automatiquement colorés en bleu">
                 <span class="kw-dot kw-dot-blue" aria-hidden="true"></span>
-                <span>Bleu :</span>
+                <span data-i18n="labelBlue">Bleu :</span>
                 <input
                   type="text"
                   id="keywordsBlueInput"
                   class="keywords-input keywords-input-sm"
+                  data-i18n-placeholder="kwBluePlaceholder"
                   placeholder="ex: TACAN, ILS, TGP"
                   aria-label="Mots-clés mis en bleu"
                 />
               </label>
 
-              <label class="inline-option keywords-option" title="Mots-clés automatiquement colorés en vert">
+              <label class="inline-option keywords-option" data-i18n-title="kwGreenTitle" title="Mots-clés automatiquement colorés en vert">
                 <span class="kw-dot kw-dot-green" aria-hidden="true"></span>
-                <span>Vert :</span>
+                <span data-i18n="labelGreen">Vert :</span>
                 <input
                   type="text"
                   id="keywordsGreenInput"
                   class="keywords-input keywords-input-sm"
+                  data-i18n-placeholder="kwGreenPlaceholder"
                   placeholder="ex: ON, READY, SAFE"
                   aria-label="Mots-clés mis en vert"
                 />
@@ -197,17 +204,17 @@
             <div class="text-inputs-pane" id="textInputsPane">
               <div class="syntax-hint">
                 <div class="format-buttons" role="group" aria-label="Mise en forme sur la sélection">
-                  <button type="button" class="fmt-btn fmt-history" id="btnUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>↶</button>
-                  <button type="button" class="fmt-btn fmt-history" id="btnRedo" title="Rétablir (Ctrl+Y / Ctrl+Maj+Z)" aria-label="Rétablir" disabled>↷</button>
+                  <button type="button" class="fmt-btn fmt-history" id="btnUndo" data-i18n-title="undoTitle" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>↶</button>
+                  <button type="button" class="fmt-btn fmt-history" id="btnRedo" data-i18n-title="redoTitle" title="Rétablir (Ctrl+Y / Ctrl+Maj+Z)" aria-label="Rétablir" disabled>↷</button>
                   <span class="fmt-sep" aria-hidden="true"></span>
-                  <button type="button" class="fmt-btn" data-wrap-start="**" data-wrap-end="**" title="Mettre la sélection en gras (**texte**)"><strong>G</strong></button>
-                  <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
-                  <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
-                  <button type="button" class="fmt-btn fmt-green" data-wrap-start="[v:" data-wrap-end="]" title="Colorer la sélection en vert ([v:texte])">Vert</button>
-                  <button type="button" class="fmt-btn fmt-img" id="btnInsertInlineImage" title="Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)">+ Image</button>
+                  <button type="button" class="fmt-btn" id="btnFmtBold" data-wrap-start="**" data-wrap-end="**" data-i18n-title="boldTitle" title="Mettre la sélection en gras (**texte**)"><strong>G</strong></button>
+                  <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" data-i18n="fmtRed" data-i18n-title="fmtRedTitle" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
+                  <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" data-i18n="fmtBlue" data-i18n-title="fmtBlueTitle" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
+                  <button type="button" class="fmt-btn fmt-green" data-wrap-start="[v:" data-wrap-end="]" data-i18n="fmtGreen" data-i18n-title="fmtGreenTitle" title="Colorer la sélection en vert ([v:texte])">Vert</button>
+                  <button type="button" class="fmt-btn fmt-img" id="btnInsertInlineImage" data-i18n="btnInlineImage" data-i18n-title="inlineImageTitle" title="Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)">+ Image</button>
                   <input type="file" id="inlineImageInput" accept="image/*" hidden />
                 </div>
-                <span class="syntax-tags">
+                <span class="syntax-tags" id="syntaxTags">
                   <code># Titre</code>
                   <code>**gras**</code>
                   <code>[r:rouge]</code>
@@ -222,7 +229,7 @@
                   <textarea id="colLeftInput" spellcheck="false" placeholder="# SECTION 1&#10;REQ Status&#10;SELECT Mode..."></textarea>
                 </div>
                 <div class="col-editor" id="colRightWrap">
-                  <label for="colRightInput">Colonne droite</label>
+                  <label for="colRightInput" data-i18n="colRight">Colonne droite</label>
                   <textarea id="colRightInput" spellcheck="false" placeholder="# SECTION 2&#10;ENGAGE Target&#10;SHOW Map..."></textarea>
                 </div>
               </div>
@@ -252,18 +259,18 @@
                   <circle cx="8.5" cy="8.5" r="1.5"></circle>
                   <polyline points="21 15 16 10 5 21"></polyline>
                 </svg>
-                <p>Aucune image chargée pour cette planchette</p>
-                <span>Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer</strong>.</span>
+                <p data-i18n="noImageTitle">Aucune image chargée pour cette planchette</p>
+                <span data-i18n-html="noImageHint">Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer image(s)</strong>.</span>
               </div>
               <div class="image-preview-wrap hidden" id="imagePreviewWrap">
                 <div class="image-preview-bar">
-                  <label class="inline-option" title="Couleur de fond des marges pour l'export 1024 × 1365">
-                    <span>Fond :</span>
+                  <label class="inline-option" data-i18n-title="imageBgTitle" title="Couleur de fond des marges pour l'export 1024 × 1365">
+                    <span data-i18n="labelBg">Fond :</span>
                     <select id="imageBgSelect" class="mini-select">
-                      <option value="black">Noir</option>
-                      <option value="gray">Papier gris</option>
-                      <option value="light">Papier clair</option>
-                      <option value="dark">Tactique sombre</option>
+                      <option value="black" data-i18n="themeBlack">Noir</option>
+                      <option value="gray" data-i18n="themeGray">Papier gris</option>
+                      <option value="light" data-i18n="themeLight">Papier clair</option>
+                      <option value="dark" data-i18n="themeDark">Tactique sombre</option>
                     </select>
                   </label>
                   <div class="image-meta" id="imageMeta"></div>
@@ -288,6 +295,7 @@
             type="search"
             id="searchInput"
             class="search-input"
+            data-i18n-placeholder="searchPlaceholder"
             placeholder="Filtrer par nom ou dossier..."
             aria-label="Filtrer les kneeboards"
           />
@@ -308,12 +316,16 @@
 
         <div class="list-footer">
           <div class="footer-actions">
-            <button type="button" id="btnExportJson" class="link-btn" title="Télécharger une sauvegarde complète de toutes vos fiches (.json)">Sauvegarder .json</button>
+            <button type="button" id="btnExportJson" class="link-btn" data-i18n="btnSaveJson" data-i18n-title="saveJsonTitle" title="Télécharger une sauvegarde complète de toutes vos fiches (.json)">Sauvegarder .json</button>
             <span class="footer-sep" aria-hidden="true">•</span>
-            <button type="button" id="btnImportJson" class="link-btn" title="Restaurer vos fiches depuis un fichier .json">Charger .json</button>
+            <button type="button" id="btnImportJson" class="link-btn" data-i18n="btnLoadJson" data-i18n-title="loadJsonTitle" title="Restaurer vos fiches depuis un fichier .json">Charger .json</button>
             <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
           </div>
-          <button type="button" id="btnResetSamples" class="link-btn muted-link" title="Réinjecter les fiches d'exemple">Exemples</button>
+          <div class="footer-right">
+            <button type="button" id="btnResetSamples" class="link-btn muted-link" data-i18n="btnSamples" data-i18n-title="samplesTitle" title="Réinjecter les fiches d'exemple">Exemples</button>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b16</span>
+          </div>
         </div>
       </aside>
     </main>
@@ -346,13 +358,13 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title-group">
-          <h2 id="helpModalTitle">Guide d'utilisation — SimpleKB</h2>
-          <p>Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)</p>
+          <h2 id="helpModalTitle" data-i18n="helpModalTitle">Guide d'utilisation — SimpleKB</h2>
+          <p data-i18n="helpModalSubtitle">Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)</p>
         </div>
-        <button type="button" id="btnCloseHelp" class="btn btn-icon" aria-label="Fermer l'aide" title="Fermer (Échap)">✕</button>
+        <button type="button" id="btnCloseHelp" class="btn btn-icon" data-i18n-title="closeHelpTitle" aria-label="Fermer l'aide" title="Fermer (Échap)">✕</button>
       </div>
 
-      <div class="modal-body">
+      <div class="modal-body" id="helpModalBody">
         <section class="help-section">
           <h3>1. Lier votre dossier DCS</h3>
           <ul>
@@ -409,6 +421,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
