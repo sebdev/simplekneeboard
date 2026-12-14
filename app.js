@@ -2146,7 +2146,13 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       recordDiscreteChange(kb);
       kb.mode = "image";
       kb.imageDataUrl = dataUrl;
-      if (suggestedName && /^(Planchette|Kneeboard) \d+$/.test(kb.name)) {
+      if (
+        suggestedName &&
+        (!kb.imageDataUrl ||
+          !kb.name.trim() ||
+          /^(Planchette|Kneeboard|Image) \d+$/.test(kb.name) ||
+          kb.name === t("pastedImageName"))
+      ) {
         kb.name = suggestedName;
       }
       kb.updatedAt = Date.now();
@@ -2168,7 +2174,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     if (!alwaysCreateNew && imageFiles.length === 1) {
       const file = imageFiles[0];
-      const baseName = file.name.replace(/\.[^.]+$/, "");
+      const baseName = file.name.replace(/\.[^.]+$/, "") || file.name;
       const dataUrl = await readBlobAsDataUrl(file);
       await applyImageToKneeboard(dataUrl, baseName);
       return;
@@ -2176,7 +2182,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     // Crée une planchette dédiée par image sélectionnée
     for (const file of imageFiles) {
-      const baseName = file.name.replace(/\.[^.]+$/, "");
+      const baseName = file.name.replace(/\.[^.]+$/, "") || file.name;
       const dataUrl = await readBlobAsDataUrl(file);
       const kb = {
         id: createId(),
