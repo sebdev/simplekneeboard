@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
   <div class="app-shell">
@@ -211,6 +211,17 @@
                   <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" data-i18n="fmtRed" data-i18n-title="fmtRedTitle" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
                   <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" data-i18n="fmtBlue" data-i18n-title="fmtBlueTitle" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
                   <button type="button" class="fmt-btn fmt-green" data-wrap-start="[v:" data-wrap-end="]" data-i18n="fmtGreen" data-i18n-title="fmtGreenTitle" title="Colorer la sélection en vert ([v:texte])">Vert</button>
+                  <span class="fmt-sep" aria-hidden="true"></span>
+                  <button type="button" class="fmt-btn fmt-align" id="btnAlignLeft" data-align="left" data-i18n-title="alignLeftTitle" title="Aligner à gauche" aria-label="Aligner à gauche">
+                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x="0" y="1" width="14" height="2" rx="1" fill="currentColor"/><rect x="0" y="5" width="9" height="2" rx="1" fill="currentColor"/><rect x="0" y="9" width="12" height="2" rx="1" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="fmt-btn fmt-align" id="btnAlignCenter" data-align="center" data-i18n-title="alignCenterTitle" title="Centrer ([c] )" aria-label="Centrer">
+                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x="0" y="1" width="14" height="2" rx="1" fill="currentColor"/><rect x="2.5" y="5" width="9" height="2" rx="1" fill="currentColor"/><rect x="1" y="9" width="12" height="2" rx="1" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="fmt-btn fmt-align" id="btnAlignRight" data-align="right" data-i18n-title="alignRightTitle" title="Aligner à droite ([d] )" aria-label="Aligner à droite">
+                    <svg width="13" height="12" viewBox="0 0 14 12" aria-hidden="true"><rect x="0" y="1" width="14" height="2" rx="1" fill="currentColor"/><rect x="5" y="5" width="9" height="2" rx="1" fill="currentColor"/><rect x="2" y="9" width="12" height="2" rx="1" fill="currentColor"/></svg>
+                  </button>
+                  <span class="fmt-sep" aria-hidden="true"></span>
                   <button type="button" class="fmt-btn fmt-img" id="btnInsertInlineImage" data-i18n="btnInlineImage" data-i18n-title="inlineImageTitle" title="Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)">+ Image</button>
                   <input type="file" id="inlineImageInput" accept="image/*" hidden />
                 </div>
@@ -222,6 +233,10 @@
                   <code>[v:vert]</code>
                   <code>[img:id]</code>
                 </span>
+              </div>
+              <div class="symbol-bar" id="symbolBar" role="group" aria-label="Caractères spéciaux">
+                <span class="symbol-bar-label" data-i18n="labelSymbols">Symboles :</span>
+                <div class="symbol-buttons" id="symbolButtons"></div>
               </div>
               <div class="columns-editor" id="columnsEditor">
                 <div class="col-editor">
@@ -422,6 +437,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

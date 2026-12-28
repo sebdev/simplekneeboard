@@ -69,9 +69,15 @@
       fmtBlueTitle: "Colorer la sélection en bleu ([b:texte])",
       fmtGreen: "Vert",
       fmtGreenTitle: "Colorer la sélection en vert ([v:texte])",
+      alignLeftTitle: "Aligner à gauche",
+      alignCenterTitle: "Centrer la ligne ou l'image ([c] )",
+      alignRightTitle: "Aligner à droite ([d] )",
       btnInlineImage: "+ Image",
       inlineImageTitle: "Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)",
-      syntaxTagsHtml: "<code># Titre</code><code>**gras**</code><code>[r:rouge]</code><code>[b:bleu]</code><code>[v:vert]</code><code>[img:id]</code>",
+      inlineImgSmaller: "Réduire l'image",
+      inlineImgLarger: "Agrandir l'image",
+      labelSymbols: "Symboles :",
+      syntaxTagsHtml: "<code># Titre</code><code>**gras**</code><code>[r:rouge]</code><code>[b:bleu]</code><code>[v:vert]</code><code>[c] centré</code><code>[d] droite</code><code>[img:id:75%]</code>",
       colLeft: "Colonne gauche",
       colSingle: "Contenu",
       colRight: "Colonne droite",
@@ -161,10 +167,11 @@
                 <li><code># Titre</code> en début de ligne → titre de section en gras souligné.</li>
                 <li><code>**texte**</code> (ou bouton <strong>G</strong>) → texte en gras.</li>
                 <li><code>[r:texte]</code>, <code>[b:texte]</code>, <code>[v:texte]</code> (ou boutons <strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> sur votre sélection) → coloration ponctuelle.</li>
+                <li><code>[c] </code> / <code>[d] </code> en début de ligne (ou boutons d'alignement gauche / centré / droite) → aligner titres, textes et images.</li>
               </ul>
             </li>
             <li><strong>Mots-clés automatiques</strong> : les champs <strong>Rouge</strong>, <strong>Bleu</strong> et <strong>Vert</strong> de la barre d'édition colorent automatiquement les mots entiers correspondants (séparés par des virgules) sur toutes vos fiches.</li>
-            <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne. Une balise courte <code>[img:img-1]</code> est insérée et l'image reste confinée dans la largeur de la colonne avec une légère marge latérale.</li>
+            <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne. Sur une ligne vide, l'image s'insère seule (<code>[img:img-1]</code>) ; au milieu ou en bout d'une ligne de texte, elle s'insère directement sur la même ligne (ex. <code>[img:img-1:15%] Texte</code>). Survolez n'importe quelle image dans l'aperçu pour ajuster sa taille (de <code>5%</code> à <code>100%</code>) et son alignement.</li>
           </ul>
         </section>
         <section class="help-section">
@@ -247,9 +254,15 @@
       fmtBlueTitle: "Color selection blue ([b:text])",
       fmtGreen: "Green",
       fmtGreenTitle: "Color selection green ([v:text])",
+      alignLeftTitle: "Align left",
+      alignCenterTitle: "Center line or image ([c] )",
+      alignRightTitle: "Align right ([d] )",
       btnInlineImage: "+ Image",
       inlineImageTitle: "Insert an image into the active column (or Ctrl+V / drag & drop)",
-      syntaxTagsHtml: "<code># Title</code><code>**bold**</code><code>[r:red]</code><code>[b:blue]</code><code>[v:green]</code><code>[img:id]</code>",
+      inlineImgSmaller: "Smaller image",
+      inlineImgLarger: "Larger image",
+      labelSymbols: "Symbols:",
+      syntaxTagsHtml: "<code># Title</code><code>**bold**</code><code>[r:red]</code><code>[b:blue]</code><code>[v:green]</code><code>[c] center</code><code>[d] right</code><code>[img:id:75%]</code>",
       colLeft: "Left column",
       colSingle: "Content",
       colRight: "Right column",
@@ -339,10 +352,11 @@
                 <li><code># Title</code> at the start of a line → bold underlined section heading.</li>
                 <li><code>**text**</code> (or <strong>B</strong> button) → bold text.</li>
                 <li><code>[r:text]</code>, <code>[b:text]</code>, <code>[v:text]</code> (or <strong>Red</strong>, <strong>Blue</strong>, <strong>Green</strong> buttons on your selection) → inline color highlighting.</li>
+                <li><code>[c] </code> / <code>[d] </code> at the start of a line (or left / center / right alignment buttons) → align headings, text, and images.</li>
               </ul>
             </li>
             <li><strong>Automatic keywords</strong>: the <strong>Red</strong>, <strong>Blue</strong>, and <strong>Green</strong> inputs in the editor bar automatically highlight matching whole words (comma-separated) across all your kneeboards.</li>
-            <li><strong>Insert images into a column</strong>: click <strong>+ Image</strong>, press <code>Ctrl+V</code> while your cursor is inside a column, or drag &amp; drop an image file onto a column. A short tag <code>[img:img-1]</code> is inserted and the image stays confined to the column width with small side margins.</li>
+            <li><strong>Insert images into a column</strong>: click <strong>+ Image</strong>, press <code>Ctrl+V</code> while your cursor is inside a column, or drag &amp; drop an image file onto a column. On an empty line it inserts a standalone image (<code>[img:img-1]</code>); inside or at the end of a text line it inserts inline on the same line (e.g., <code>[img:img-1:15%] Text</code>). Hover over any image in the preview to resize it (<code>5%</code> to <code>100%</code>) and align it.</li>
           </ul>
         </section>
         <section class="help-section">
@@ -588,7 +602,11 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnUndo: document.getElementById("btnUndo"),
     btnRedo: document.getElementById("btnRedo"),
     btnFmtBold: document.getElementById("btnFmtBold"),
+    btnAlignLeft: document.getElementById("btnAlignLeft"),
+    btnAlignCenter: document.getElementById("btnAlignCenter"),
+    btnAlignRight: document.getElementById("btnAlignRight"),
     syntaxTags: document.getElementById("syntaxTags"),
+    symbolButtons: document.getElementById("symbolButtons"),
     kneeboardSheet: document.getElementById("kneeboardSheet"),
     sheetColumns: document.getElementById("sheetColumns"),
     sheetPreviewTitle: document.getElementById("sheetPreviewTitle"),
@@ -618,6 +636,41 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   // ==========================================
   // Utilitaires
   // ==========================================
+  const SPECIAL_SYMBOLS = [
+    { char: "→", fr: "Flèche droite (→)", en: "Right arrow (→)" },
+    { char: "←", fr: "Flèche gauche (←)", en: "Left arrow (←)" },
+    { char: "↑", fr: "Flèche haut (↑)", en: "Up arrow (↑)" },
+    { char: "↓", fr: "Flèche bas (↓)", en: "Down arrow (↓)" },
+    { char: "↔", fr: "Double flèche (↔)", en: "Left-right arrow (↔)" },
+    { char: "—", fr: "Tiret cadratin (—)", en: "Em dash (—)" },
+    { char: "•", fr: "Puce (•)", en: "Bullet point (•)" },
+    { char: "✓", fr: "Coche (✓)", en: "Checkmark (✓)" },
+    { char: "✕", fr: "Croix (✕)", en: "Cross mark (✕)" },
+    { char: "°", fr: "Degré (°)", en: "Degree (°)" },
+    { char: "±", fr: "Plus ou moins (±)", en: "Plus-minus (±)" },
+    { char: "×", fr: "Multiplication (×)", en: "Multiply (×)" },
+    { char: "▲", fr: "Triangle haut (▲)", en: "Up triangle (▲)" },
+    { char: "▼", fr: "Triangle bas (▼)", en: "Down triangle (▼)" },
+    { char: "★", fr: "Étoile (★)", en: "Star (★)" }
+  ];
+
+  function renderSymbolButtons() {
+    if (!el.symbolButtons) return;
+    const isDisabled = !getSelectedKneeboard();
+    el.symbolButtons.innerHTML = "";
+    for (const item of SPECIAL_SYMBOLS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sym-btn";
+      btn.textContent = item.char;
+      btn.title = state.lang === "en" ? item.en : item.fr;
+      btn.setAttribute("aria-label", btn.title);
+      btn.disabled = isDisabled;
+      btn.addEventListener("click", () => insertTextInEditor(item.char));
+      el.symbolButtons.appendChild(btn);
+    }
+  }
+
   function t(key, vars = {}) {
     const dict = I18N[state.lang] || I18N.fr;
     let str = dict[key] !== undefined ? dict[key] : (I18N.fr[key] ?? key);
@@ -666,6 +719,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     el.btnFmtBold.innerHTML = `<strong>${t("boldBtnLetter")}</strong>`;
     el.syntaxTags.innerHTML = t("syntaxTagsHtml");
     el.helpModalBody.innerHTML = t("helpModalHtml");
+    renderSymbolButtons();
 
     if (rerender) {
       updateDcsStatusUi();
@@ -1001,14 +1055,35 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     green: "green"
   };
 
+  const INLINE_TOKEN_RE =
+    /(\[img:[a-zA-Z0-9_-]+(?::\d{1,3}%?)?\]|\*\*[^*]+\*\*|\[(?:r|rouge|red|b|bleu|blue|v|vert|g|green):[^\]]+\])/gi;
+  const INLINE_IMG_TAG_RE = /^\[img:([a-zA-Z0-9_-]+)(?::(\d{1,3})%?)?\]$/i;
+  const INLINE_IMG_GLOBAL_RE = /\[img:([a-zA-Z0-9_-]+)(?::(\d{1,3})%?)?\]/gi;
+
+  function clampScalePct(rawPct) {
+    if (rawPct === undefined || rawPct === null || rawPct === "") return 100;
+    const parsed = parseInt(rawPct, 10);
+    return Math.max(5, Math.min(100, Number.isFinite(parsed) ? parsed : 100));
+  }
+
   function tokenizeInline(text, kwMatcher) {
     const segments = [];
-    const inlineParts = text.split(/(\*\*[^*]+\*\*|\[(?:r|rouge|red|b|bleu|blue|v|vert|g|green):[^\]]+\])/gi);
+    const inlineParts = text.split(INLINE_TOKEN_RE);
 
     for (const part of inlineParts) {
       if (!part) continue;
 
-      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const imgMatch = part.match(INLINE_IMG_TAG_RE);
+      if (imgMatch) {
+        segments.push({
+          type: "image",
+          id: imgMatch[1],
+          scalePct: clampScalePct(imgMatch[2])
+        });
+        continue;
+      }
+
+      if (part.startsWith("**") && part.length > 4 && part.endsWith("**")) {
         pushKeywordSegments(part.slice(2, -2), true, null, kwMatcher, segments);
         continue;
       }
@@ -1047,6 +1122,28 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
   }
 
+  const ALIGN_PREFIX_RE = /^\[(c|center|d|right|g|left)\]\s*(.*)$/i;
+
+  function extractLineAlignment(trimmedLine) {
+    const match = trimmedLine.match(ALIGN_PREFIX_RE);
+    if (!match) {
+      return { align: "left", content: trimmedLine };
+    }
+    const token = match[1].toLowerCase();
+    const align =
+      token === "c" || token === "center"
+        ? "center"
+        : token === "d" || token === "right"
+          ? "right"
+          : "left";
+    return { align, content: match[2].trimStart() };
+  }
+
+  function formatAlignedContent(content, align) {
+    const prefix = align === "center" ? "[c] " : align === "right" ? "[d] " : "";
+    return prefix + content;
+  }
+
   function parseColumnLines(rawText) {
     const kwMatcher = buildKeywordMatcher();
     const lines = (rawText || "").split(/\r?\n/);
@@ -1055,31 +1152,206 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (!trimmed) {
         return { type: "spacer" };
       }
-      const imgMatch = trimmed.match(/^\[img:([a-zA-Z0-9_-]+)\]$/);
+      const { align, content } = extractLineAlignment(trimmed);
+      if (!content) {
+        return { type: "spacer" };
+      }
+      const imgMatch = content.match(INLINE_IMG_TAG_RE);
       if (imgMatch) {
         return {
           type: "image",
-          id: imgMatch[1]
+          align,
+          id: imgMatch[1],
+          scalePct: clampScalePct(imgMatch[2])
         };
       }
-      const headingMatch = trimmed.match(/^#{1,3}\s+(.+)$/);
+      const headingMatch = content.match(/^#{1,3}\s+(.+)$/);
       if (headingMatch) {
         return {
           type: "heading",
+          align,
           text: headingMatch[1].replace(/\*\*/g, "")
         };
       }
       return {
         type: "line",
-        segments: tokenizeInline(line, kwMatcher)
+        align,
+        segments: tokenizeInline(content, kwMatcher)
       };
     });
   }
 
+  function updateColumnLineAndRender(kb, colName, lines) {
+    const nextText = lines.join("\n");
+    if (colName === "colRight") {
+      kb.colRight = nextText;
+      el.colRightInput.value = nextText;
+      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+    } else {
+      kb.colLeft = nextText;
+      el.colLeftInput.value = nextText;
+      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    }
+    kb.updatedAt = Date.now();
+    saveState();
+    syncHistoryHead(kb);
+    updateUndoRedoButtons();
+  }
+
+  function getNextScalePct(currentPct, deltaDir) {
+    if (deltaDir < 0) {
+      const step = currentPct <= 20 ? 5 : 10;
+      return Math.max(5, currentPct - step);
+    }
+    const step = currentPct < 20 ? 5 : 10;
+    return Math.min(100, currentPct + step);
+  }
+
+  function updateInlineImageSize(colName, lineIndex, deltaDir, imgOccurrence = 0) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    const raw = colName === "colRight" ? kb.colRight : kb.colLeft;
+    const lines = (raw || "").split(/\r?\n/);
+    const line = lines[lineIndex];
+    if (typeof line !== "string") return;
+
+    let currentOcc = 0;
+    let changed = false;
+    const nextLine = line.replace(INLINE_IMG_GLOBAL_RE, (fullMatch, id, rawPct) => {
+      if (currentOcc++ !== imgOccurrence) return fullMatch;
+      const currentPct = clampScalePct(rawPct);
+      const nextPct = getNextScalePct(currentPct, deltaDir);
+      if (nextPct === currentPct) return fullMatch;
+      changed = true;
+      return nextPct === 100 ? `[img:${id}]` : `[img:${id}:${nextPct}%]`;
+    });
+
+    if (!changed) return;
+
+    recordDiscreteChange(kb);
+    lines[lineIndex] = nextLine;
+    updateColumnLineAndRender(kb, colName, lines);
+  }
+
+  function setInlineImageAlignment(colName, lineIndex, nextAlign) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    const raw = colName === "colRight" ? kb.colRight : kb.colLeft;
+    const lines = (raw || "").split(/\r?\n/);
+    const line = lines[lineIndex];
+    if (typeof line !== "string") return;
+
+    const { align, content } = extractLineAlignment(line.trim());
+    const match = content.match(INLINE_IMG_TAG_RE);
+    if (!match || align === nextAlign) return;
+
+    recordDiscreteChange(kb);
+    lines[lineIndex] = formatAlignedContent(content, nextAlign);
+    updateColumnLineAndRender(kb, colName, lines);
+  }
+
+  function createAlignIconSvg(align) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", "10");
+    svg.setAttribute("height", "9");
+    svg.setAttribute("viewBox", "0 0 14 12");
+    svg.setAttribute("aria-hidden", "true");
+    const rects =
+      align === "center"
+        ? [
+            [0, 1, 14],
+            [2.5, 5, 9],
+            [1, 9, 12]
+          ]
+        : align === "right"
+          ? [
+              [0, 1, 14],
+              [5, 5, 9],
+              [2, 9, 12]
+            ]
+          : [
+              [0, 1, 14],
+              [0, 5, 9],
+              [0, 9, 12]
+            ];
+    for (const [rx, ry, rw] of rects) {
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", String(rx));
+      rect.setAttribute("y", String(ry));
+      rect.setAttribute("width", String(rw));
+      rect.setAttribute("height", "2");
+      rect.setAttribute("rx", "1");
+      rect.setAttribute("fill", "currentColor");
+      svg.appendChild(rect);
+    }
+    return svg;
+  }
+
+  function createInlineImageControls({ colName, lineIndex, scalePct, align, imgOccurrence, includeAlign }) {
+    const controls = document.createElement("div");
+    controls.className = "kb-inline-img-controls";
+
+    const btnMinus = document.createElement("button");
+    btnMinus.type = "button";
+    btnMinus.className = "kb-img-size-btn";
+    btnMinus.textContent = "−";
+    btnMinus.title = t("inlineImgSmaller");
+    btnMinus.disabled = scalePct <= 5;
+    btnMinus.addEventListener("click", (e) => {
+      e.stopPropagation();
+      updateInlineImageSize(colName, lineIndex, -1, imgOccurrence);
+    });
+
+    const sizeLabel = document.createElement("span");
+    sizeLabel.className = "kb-img-size-label";
+    sizeLabel.textContent = `${scalePct}%`;
+
+    const btnPlus = document.createElement("button");
+    btnPlus.type = "button";
+    btnPlus.className = "kb-img-size-btn";
+    btnPlus.textContent = "+";
+    btnPlus.title = t("inlineImgLarger");
+    btnPlus.disabled = scalePct >= 100;
+    btnPlus.addEventListener("click", (e) => {
+      e.stopPropagation();
+      updateInlineImageSize(colName, lineIndex, 1, imgOccurrence);
+    });
+
+    controls.append(btnMinus, sizeLabel, btnPlus);
+
+    if (includeAlign) {
+      const sep = document.createElement("span");
+      sep.className = "kb-img-ctrl-sep";
+      controls.appendChild(sep);
+
+      const alignDefs = [
+        { align: "left", titleKey: "alignLeftTitle" },
+        { align: "center", titleKey: "alignCenterTitle" },
+        { align: "right", titleKey: "alignRightTitle" }
+      ];
+      for (const def of alignDefs) {
+        const alignBtn = document.createElement("button");
+        alignBtn.type = "button";
+        alignBtn.className = `kb-img-align-btn${align === def.align ? " is-active" : ""}`;
+        alignBtn.title = t(def.titleKey);
+        alignBtn.appendChild(createAlignIconSvg(def.align));
+        alignBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setInlineImageAlignment(colName, lineIndex, def.align);
+        });
+        controls.appendChild(alignBtn);
+      }
+    }
+
+    return controls;
+  }
+
   function renderColumnToDom(container, rawText, inlineImages = {}) {
     container.innerHTML = "";
+    const colName = container === el.previewColRight ? "colRight" : "colLeft";
     const parsed = parseColumnLines(rawText);
-    for (const item of parsed) {
+    for (let idx = 0; idx < parsed.length; idx++) {
+      const item = parsed[idx];
       if (item.type === "spacer") {
         const spacer = document.createElement("div");
         spacer.className = "kb-spacer";
@@ -1089,11 +1361,23 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         if (src) {
           const wrap = document.createElement("div");
           wrap.className = "kb-inline-img-wrap";
+
           const img = document.createElement("img");
-          img.className = "kb-inline-img";
+          img.className = `kb-inline-img align-${item.align}`;
           img.src = src;
           img.alt = `Image ${item.id}`;
-          wrap.appendChild(img);
+          img.style.width = `${item.scalePct}%`;
+
+          const controls = createInlineImageControls({
+            colName,
+            lineIndex: idx,
+            scalePct: item.scalePct,
+            align: item.align,
+            imgOccurrence: 0,
+            includeAlign: true
+          });
+
+          wrap.append(img, controls);
           container.appendChild(wrap);
         } else {
           const missing = document.createElement("div");
@@ -1103,14 +1387,45 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         }
       } else if (item.type === "heading") {
         const h = document.createElement("div");
-        h.className = "kb-section-title";
+        h.className = `kb-section-title align-${item.align}`;
         h.textContent = item.text;
         container.appendChild(h);
       } else {
         const p = document.createElement("div");
-        p.className = "kb-line";
+        p.className = `kb-line align-${item.align}`;
+        let imgOccurrence = 0;
         for (const seg of item.segments) {
-          if (seg.color) {
+          if (seg.type === "image") {
+            const occ = imgOccurrence++;
+            const src = inlineImages && inlineImages[seg.id];
+            if (src) {
+              const chipWrap = document.createElement("span");
+              chipWrap.className = "kb-inline-chip-wrap";
+              chipWrap.style.width = `${seg.scalePct}%`;
+
+              const img = document.createElement("img");
+              img.className = "kb-inline-chip-img";
+              img.src = src;
+              img.alt = `Image ${seg.id}`;
+
+              const controls = createInlineImageControls({
+                colName,
+                lineIndex: idx,
+                scalePct: seg.scalePct,
+                align: item.align,
+                imgOccurrence: occ,
+                includeAlign: false
+              });
+
+              chipWrap.append(img, controls);
+              p.appendChild(chipWrap);
+            } else {
+              const missing = document.createElement("span");
+              missing.className = "kb-inline-img-missing";
+              missing.textContent = t("missingInlineImg", { id: seg.id });
+              p.appendChild(missing);
+            }
+          } else if (seg.color) {
             const span = document.createElement("span");
             span.className = `kw-${seg.color}`;
             span.textContent = seg.text;
@@ -1140,14 +1455,33 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     });
   }
 
-  function wrapStyledSegments(ctx, segments, maxWidth, fontRegular, fontBold) {
-    // Découpe chaque segment en mots tout en préservant les espaces
+  function wrapStyledSegments(ctx, segments, maxWidth, fontRegular, fontBold, loadedInlineImages) {
+    // Découpe chaque segment en mots ou images intégrées tout en préservant les espaces
     const tokens = [];
     for (const seg of segments) {
+      if (seg.type === "image") {
+        const img = loadedInlineImages?.get(seg.id);
+        if (img) {
+          const srcW = img.naturalWidth || maxWidth;
+          const srcH = img.naturalHeight || maxWidth;
+          const drawW = Math.max(8, Math.round(maxWidth * ((seg.scalePct || 100) / 100)));
+          const drawH = Math.max(4, Math.round((srcH * drawW) / srcW));
+          tokens.push({ kind: "image", img, width: drawW, height: drawH });
+        } else {
+          tokens.push({
+            kind: "text",
+            text: t("missingInlineImg", { id: seg.id }),
+            bold: false,
+            color: null
+          });
+        }
+        continue;
+      }
+
       const pieces = seg.text.split(/(\s+)/);
       for (const piece of pieces) {
         if (piece.length > 0) {
-          tokens.push({ text: piece, bold: seg.bold, color: seg.color || null });
+          tokens.push({ kind: "text", text: piece, bold: seg.bold, color: seg.color || null });
         }
       }
     }
@@ -1157,14 +1491,21 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     let currentWidth = 0;
 
     for (const token of tokens) {
-      ctx.font = token.bold ? fontBold : fontRegular;
-      const w = ctx.measureText(token.text).width;
+      let w;
+      let isWhitespace = false;
+      if (token.kind === "image") {
+        w = token.width;
+      } else {
+        ctx.font = token.bold ? fontBold : fontRegular;
+        w = ctx.measureText(token.text).width;
+        isWhitespace = /^\s+$/.test(token.text);
+      }
 
-      if (currentLine.length > 0 && currentWidth + w > maxWidth && !/^\s+$/.test(token.text)) {
+      if (currentLine.length > 0 && currentWidth + w > maxWidth && !isWhitespace) {
         lines.push(currentLine);
         currentLine = [];
         currentWidth = 0;
-        if (/^\s+$/.test(token.text)) continue;
+        if (isWhitespace) continue;
       }
 
       currentLine.push({ ...token, width: w });
@@ -1175,6 +1516,32 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       lines.push(currentLine);
     }
     return lines;
+  }
+
+  function getTokensVisibleWidth(tokens) {
+    let lastVisibleIdx = tokens.length - 1;
+    while (
+      lastVisibleIdx >= 0 &&
+      tokens[lastVisibleIdx].kind === "text" &&
+      !tokens[lastVisibleIdx].text.trim()
+    ) {
+      lastVisibleIdx--;
+    }
+    let total = 0;
+    for (let i = 0; i <= lastVisibleIdx; i++) {
+      total += tokens[i].width;
+    }
+    return total;
+  }
+
+  function getAlignedStartX(x, colWidth, contentWidth, align) {
+    if (align === "center") {
+      return x + Math.max(0, (colWidth - contentWidth) / 2);
+    }
+    if (align === "right") {
+      return x + Math.max(0, colWidth - contentWidth);
+    }
+    return x;
   }
 
   function drawCanvasColumn(ctx, rawText, x, y, width, maxY, palette, loadedInlineImages) {
@@ -1206,8 +1573,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
         const srcW = img.naturalWidth || availW;
         const srcH = img.naturalHeight || availW;
-        let drawW = availW;
-        let drawH = Math.round((srcH * availW) / srcW);
+        const targetW = Math.max(20, Math.round(availW * ((item.scalePct || 100) / 100)));
+        let drawW = targetW;
+        let drawH = Math.round((srcH * targetW) / srcW);
 
         if (drawH > availH) {
           const scaleH = availH / drawH;
@@ -1215,7 +1583,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
           drawW = Math.max(1, Math.round(drawW * scaleH));
         }
 
-        const offsetX = Math.round((availW - drawW) / 2);
+        const offsetX =
+          item.align === "center"
+            ? Math.round((availW - drawW) / 2)
+            : item.align === "right"
+              ? Math.max(0, availW - drawW)
+              : 0;
         if (!isFirst) cursorY += 4;
         isFirst = false;
 
@@ -1245,7 +1618,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         ctx.fillStyle = palette.heading;
         for (const hLine of headingLines) {
           if (cursorY > maxY) break;
-          let hx = x;
+          let hx = getAlignedStartX(x, width, getTokensVisibleWidth(hLine), item.align);
           for (const tok of hLine) {
             ctx.fillText(tok.text, hx, cursorY);
             hx += tok.width;
@@ -1266,17 +1639,68 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       }
 
       isFirst = false;
-      const wrappedLines = wrapStyledSegments(ctx, item.segments, width, fontRegular, fontBold);
+      const wrappedLines = wrapStyledSegments(
+        ctx,
+        item.segments,
+        width,
+        fontRegular,
+        fontBold,
+        loadedInlineImages
+      );
       for (const lineTokens of wrappedLines) {
-        if (cursorY > maxY) break;
-        let cursorX = x;
+        let maxImgH = 0;
         for (const tok of lineTokens) {
-          ctx.font = tok.bold ? fontBold : fontRegular;
-          ctx.fillStyle = tok.color ? (palette[tok.color] || palette.text) : palette.text;
-          ctx.fillText(tok.text, cursorX, cursorY);
-          cursorX += tok.width;
+          if (tok.kind === "image" && tok.height > maxImgH) {
+            maxImgH = tok.height;
+          }
         }
-        cursorY += lineHeight;
+
+        if (maxImgH === 0) {
+          if (cursorY > maxY) break;
+          let cursorX = getAlignedStartX(x, width, getTokensVisibleWidth(lineTokens), item.align);
+          for (const tok of lineTokens) {
+            ctx.font = tok.bold ? fontBold : fontRegular;
+            ctx.fillStyle = tok.color ? (palette[tok.color] || palette.text) : palette.text;
+            ctx.fillText(tok.text, cursorX, cursorY);
+            cursorX += tok.width;
+          }
+          cursorY += lineHeight;
+        } else {
+          const rowTop = cursorY - 16;
+          const availRowH = maxY - rowTop + 16;
+          if (availRowH < 16) break;
+
+          const cappedImgH = Math.min(maxImgH, availRowH);
+          const rowHeight = Math.max(lineHeight, cappedImgH + 6);
+          const rowCenterY = rowTop + rowHeight / 2;
+          const textBaselineY = Math.round(rowCenterY + 6);
+
+          let cursorX = getAlignedStartX(x, width, getTokensVisibleWidth(lineTokens), item.align);
+          for (const tok of lineTokens) {
+            if (tok.kind === "image") {
+              let drawW = tok.width;
+              let drawH = tok.height;
+              if (drawH > availRowH) {
+                const s = availRowH / drawH;
+                drawH = Math.floor(availRowH);
+                drawW = Math.max(1, Math.round(drawW * s));
+              }
+              const imgY = Math.round(rowCenterY - drawH / 2);
+              ctx.save();
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
+              ctx.drawImage(tok.img, cursorX, imgY, drawW, drawH);
+              ctx.restore();
+              cursorX += tok.width;
+            } else {
+              ctx.font = tok.bold ? fontBold : fontRegular;
+              ctx.fillStyle = tok.color ? (palette[tok.color] || palette.text) : palette.text;
+              ctx.fillText(tok.text, cursorX, textBaselineY);
+              cursorX += tok.width;
+            }
+          }
+          cursorY += rowHeight;
+        }
       }
     }
   }
@@ -1375,7 +1799,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-      const padX = 44;
+      const padX = 18;
       const padTop = 48;
 
       // Badge dossier cible
@@ -1426,6 +1850,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       for (const line of [...parseColumnLines(kb.colLeft), ...(colCount === 2 ? parseColumnLines(kb.colRight) : [])]) {
         if (line.type === "image" && inlineMap[line.id]) {
           referencedIds.add(line.id);
+        } else if (line.type === "line" && Array.isArray(line.segments)) {
+          for (const seg of line.segments) {
+            if (seg.type === "image" && inlineMap[seg.id]) {
+              referencedIds.add(seg.id);
+            }
+          }
         }
       }
       for (const imgId of referencedIds) {
@@ -1440,7 +1870,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       if (colCount === 1) {
         drawCanvasColumn(ctx, kb.colLeft, padX, colTop, CANVAS_WIDTH - padX * 2, maxY, palette, loadedInlineImages);
       } else {
-        const colGap = 40;
+        const colGap = 22;
         const colWidth = (CANVAS_WIDTH - padX * 2 - colGap) / 2;
         const centerX = padX + colWidth + colGap / 2;
 
@@ -1787,7 +2217,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     el.columnsCountSelect.disabled = disabled;
     el.sheetThemeSelect.disabled = disabled;
     el.btnInsertInlineImage.disabled = disabled;
-    document.querySelectorAll(".fmt-btn[data-wrap-start]").forEach((btn) => {
+    document.querySelectorAll(".fmt-btn[data-wrap-start], .fmt-btn[data-align]").forEach((btn) => {
+      btn.disabled = disabled;
+    });
+    el.symbolButtons.querySelectorAll(".sym-btn").forEach((btn) => {
       btn.disabled = disabled;
     });
 
@@ -2379,6 +2812,84 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     updateUndoRedoButtons();
   }
 
+  function alignSelectedLines(align) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    const textarea = getActiveTextTextarea(kb);
+    const val = textarea.value;
+    const start = textarea.selectionStart ?? 0;
+    const end = textarea.selectionEnd ?? start;
+    const effectiveEnd = end > start && val[end - 1] === "\n" ? end - 1 : end;
+
+    const lineStart = start === 0 ? 0 : val.lastIndexOf("\n", start - 1) + 1;
+    const nextNl = val.indexOf("\n", effectiveEnd);
+    const lineEnd = nextNl === -1 ? val.length : nextNl;
+
+    const block = val.slice(lineStart, lineEnd);
+    const rawLines = block.split("\n");
+    const hasNonEmpty = rawLines.some((l) => l.trim().length > 0);
+    if (!hasNonEmpty) return;
+
+    const updatedLines = rawLines.map((rawLine) => {
+      const trimmed = rawLine.trim();
+      if (!trimmed) return rawLine;
+      const { content } = extractLineAlignment(trimmed);
+      return content ? formatAlignedContent(content, align) : "";
+    });
+
+    const nextBlock = updatedLines.join("\n");
+    if (nextBlock === block) {
+      textarea.focus();
+      return;
+    }
+
+    recordDiscreteChange(kb);
+    textarea.value = val.slice(0, lineStart) + nextBlock + val.slice(lineEnd);
+
+    if (textarea === el.colRightInput) {
+      kb.colRight = textarea.value;
+      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+    } else {
+      kb.colLeft = textarea.value;
+      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    }
+    kb.updatedAt = Date.now();
+    saveState();
+
+    textarea.focus();
+    textarea.setSelectionRange(lineStart, lineStart + nextBlock.length);
+    syncHistoryHead(kb);
+    updateUndoRedoButtons();
+  }
+
+  function insertTextInEditor(text) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    recordDiscreteChange(kb);
+    const textarea = getActiveTextTextarea(kb);
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    textarea.value = before + text + after;
+
+    if (textarea === el.colRightInput) {
+      kb.colRight = textarea.value;
+      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+    } else {
+      kb.colLeft = textarea.value;
+      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    }
+    kb.updatedAt = Date.now();
+    saveState();
+
+    textarea.focus();
+    const caret = start + text.length;
+    textarea.setSelectionRange(caret, caret);
+    syncHistoryHead(kb);
+    updateUndoRedoButtons();
+  }
+
   function getActiveTextTextarea(kb) {
     const isSingleCol = kb?.columns === 1;
     return !isSingleCol && state.activeColInput === el.colRightInput
@@ -2405,13 +2916,20 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const imgId = `img-${idx}`;
     kb.inlineImages[imgId] = dataUrl;
 
-    const tag = `[img:${imgId}]`;
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? textarea.value.length;
     const before = textarea.value.slice(0, start);
     const after = textarea.value.slice(end);
-    const prefix = before && !before.endsWith("\n") ? "\n" : "";
-    const suffix = after && !after.startsWith("\n") ? "\n" : "";
+    const lineStart = before.lastIndexOf("\n") + 1;
+    const nextNlAfter = after.indexOf("\n");
+    const beforeOnLine = before.slice(lineStart);
+    const afterOnLine = nextNlAfter === -1 ? after : after.slice(0, nextNlAfter);
+    const isInlineWithText =
+      beforeOnLine.trim().length > 0 || afterOnLine.trim().length > 0;
+
+    const tag = isInlineWithText ? `[img:${imgId}:15%]` : `[img:${imgId}]`;
+    const prefix = isInlineWithText && beforeOnLine && !/\s$/.test(beforeOnLine) ? " " : "";
+    const suffix = isInlineWithText && afterOnLine && !/^\s/.test(afterOnLine) ? " " : "";
     const inserted = prefix + tag + suffix;
 
     textarea.value = before + inserted + after;
@@ -2439,6 +2957,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   document.querySelectorAll(".fmt-btn[data-wrap-start]").forEach((btn) => {
     btn.addEventListener("click", () => {
       wrapSelectionInEditor(btn.dataset.wrapStart, btn.dataset.wrapEnd);
+    });
+  });
+
+  document.querySelectorAll(".fmt-btn[data-align]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      alignSelectedLines(btn.dataset.align);
     });
   });
 
