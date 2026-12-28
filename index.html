@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=27" />
 </head>
 <body>
   <div class="app-shell">
@@ -207,6 +207,7 @@
                   <button type="button" class="fmt-btn fmt-history" id="btnUndo" data-i18n-title="undoTitle" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>↶</button>
                   <button type="button" class="fmt-btn fmt-history" id="btnRedo" data-i18n-title="redoTitle" title="Rétablir (Ctrl+Y / Ctrl+Maj+Z)" aria-label="Rétablir" disabled>↷</button>
                   <span class="fmt-sep" aria-hidden="true"></span>
+                  <button type="button" class="fmt-btn fmt-heading" id="btnFmtHeading" data-i18n="fmtHeading" data-i18n-title="fmtHeadingTitle" title="Mettre ou retirer le titre de section (# Titre)"># Titre</button>
                   <button type="button" class="fmt-btn" id="btnFmtBold" data-wrap-start="**" data-wrap-end="**" data-i18n-title="boldTitle" title="Mettre la sélection en gras (**texte**)"><strong>G</strong></button>
                   <button type="button" class="fmt-btn fmt-red" data-wrap-start="[r:" data-wrap-end="]" data-i18n="fmtRed" data-i18n-title="fmtRedTitle" title="Colorer la sélection en rouge ([r:texte])">Rouge</button>
                   <button type="button" class="fmt-btn fmt-blue" data-wrap-start="[b:" data-wrap-end="]" data-i18n="fmtBlue" data-i18n-title="fmtBlueTitle" title="Colorer la sélection en bleu ([b:texte])">Bleu</button>
@@ -437,6 +438,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>
