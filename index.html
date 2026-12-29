@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=38" />
+  <link rel="stylesheet" href="style.css?v=40" />
 </head>
 <body>
   <div class="app-shell">
@@ -243,7 +243,9 @@
                   <polyline points="21 15 16 10 5 21"></polyline>
                 </svg>
                 <p data-i18n="noImageTitle">Aucune image chargée pour cette planchette</p>
-                <span data-i18n-html="noImageHint">Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer image(s)</strong>.</span>
+                <span data-i18n-html="noImageHint">Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou importez une image ci-dessous.</span>
+                <button type="button" id="btnChooseSingleImage" class="btn btn-primary btn-placeholder-import" data-i18n="btnChooseImageHere" data-i18n-title="chooseImageHereTitle" title="Sélectionner une image depuis votre ordinateur pour cette planchette">Importer une image</button>
+                <input type="file" id="singleImageInput" accept="image/*" hidden />
               </div>
               <div class="image-preview-wrap hidden" id="imagePreviewWrap">
                 <div class="image-preview-bar">
@@ -256,6 +258,7 @@
                       <option value="dark" data-i18n="themeDark">Tactique sombre</option>
                     </select>
                   </label>
+                  <button type="button" id="btnReplaceSingleImage" class="btn btn-secondary btn-compact" data-i18n="btnReplaceImage" data-i18n-title="replaceImageTitle" title="Remplacer l'image de cette planchette">Remplacer l'image</button>
                   <div class="image-meta" id="imageMeta" data-i18n-title="imageMetaTitle" title="Dimensions source et taille rendue sur la page PNG 1024 × 1365"></div>
                 </div>
                 <div class="image-sheet-frame sheet-black" id="imageSheetFrame">
@@ -435,6 +438,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=38"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

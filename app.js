@@ -110,7 +110,11 @@
       colSingle: "Contenu",
       colRight: "Colonne droite",
       noImageTitle: "Aucune image chargée pour cette planchette",
-      noImageHint: "Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer image(s)</strong>.",
+      noImageHint: "Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou importez une image ci-dessous.",
+      btnChooseImageHere: "Importer une image",
+      chooseImageHereTitle: "Sélectionner une image depuis votre ordinateur pour cette planchette",
+      btnReplaceImage: "Remplacer l'image",
+      replaceImageTitle: "Remplacer l'image de cette planchette",
       imageBgTitle: "Couleur de fond des marges pour l'export 1024 × 1365",
       imageMetaTitle: "Dimensions source et taille rendue sur la page PNG 1024 × 1365",
       labelBg: "Fond :",
@@ -120,6 +124,7 @@
       thNameTitle: "Nom de la planchette (cliquez sur une ligne pour l'ouvrir)",
       thFolderTitle: "Dossier appareil dans DCS\\Kneeboard (laisser vide pour Global)",
       thKbTitle: "Cocher pour activer et générer automatiquement le PNG dans le dossier DCS",
+      badgeTxtTitle: "Planchette Texte / Visuel",
       badgeImgTitle: "Planchette Image",
       kbCheckboxTitle: "Activer / désactiver la génération du PNG dans le dossier DCS",
       btnSaveJson: "Sauvegarder .json",
@@ -343,7 +348,11 @@
       colSingle: "Content",
       colRight: "Right column",
       noImageTitle: "No image loaded for this kneeboard",
-      noImageHint: "Press <strong>Ctrl+V</strong> to paste a screenshot, drag & drop a file here, or click <strong>Import image(s)</strong>.",
+      noImageHint: "Press <strong>Ctrl+V</strong> to paste a screenshot, drag &amp; drop a file here, or import an image below.",
+      btnChooseImageHere: "Import an image",
+      chooseImageHereTitle: "Select an image from your computer for this kneeboard",
+      btnReplaceImage: "Replace image",
+      replaceImageTitle: "Replace this kneeboard's image",
       imageBgTitle: "Margin background color for 1024 × 1365 export",
       imageMetaTitle: "Source dimensions and rendered fit inside the 1024 × 1365 PNG page",
       labelBg: "Background:",
@@ -353,6 +362,7 @@
       thNameTitle: "Kneeboard name (click any row to open it)",
       thFolderTitle: "Aircraft folder inside DCS\\Kneeboard (leave empty for Global)",
       thKbTitle: "Check to enable and automatically write the PNG to the DCS folder",
+      badgeTxtTitle: "Text / Visual kneeboard",
       badgeImgTitle: "Image kneeboard",
       kbCheckboxTitle: "Enable / disable automatic PNG export to the DCS folder",
       btnSaveJson: "Save .json",
@@ -712,6 +722,9 @@
     imageWorkspace: document.getElementById("imageWorkspace"),
     imageDropzone: document.getElementById("imageDropzone"),
     imagePlaceholder: document.getElementById("imagePlaceholder"),
+    btnChooseSingleImage: document.getElementById("btnChooseSingleImage"),
+    btnReplaceSingleImage: document.getElementById("btnReplaceSingleImage"),
+    singleImageInput: document.getElementById("singleImageInput"),
     imagePreviewWrap: document.getElementById("imagePreviewWrap"),
     imageBgSelect: document.getElementById("imageBgSelect"),
     imageSheetFrame: document.getElementById("imageSheetFrame"),
@@ -3160,20 +3173,17 @@
       const nameWrap = document.createElement("div");
       nameWrap.className = "kb-name-cell";
 
+      const badge = document.createElement("span");
+      badge.className = "kb-type-badge";
+      badge.textContent = kb.mode === "image" ? "IMG" : "TXT";
+      badge.title = kb.mode === "image" ? t("badgeImgTitle") : t("badgeTxtTitle");
+
       const nameSpan = document.createElement("span");
       nameSpan.className = "kb-name-text";
       nameSpan.textContent = kb.name || t("untitled");
       nameSpan.title = kb.name || t("untitled");
 
-      if (kb.mode === "image") {
-        const badge = document.createElement("span");
-        badge.className = "kb-type-badge";
-        badge.textContent = "IMG";
-        badge.title = t("badgeImgTitle");
-        nameWrap.append(badge, nameSpan);
-      } else {
-        nameWrap.append(nameSpan);
-      }
+      nameWrap.append(badge, nameSpan);
       tdName.appendChild(nameWrap);
 
       // Colonne 2 : Target Folder (menu déroulant + texte libre)
@@ -3652,6 +3662,20 @@
   el.btnImport.addEventListener("click", () => {
     el.fileInput.value = "";
     el.fileInput.click();
+  });
+
+  function triggerSingleImageImport() {
+    el.singleImageInput.value = "";
+    el.singleImageInput.click();
+  }
+
+  el.btnChooseSingleImage.addEventListener("click", triggerSingleImageImport);
+  el.btnReplaceSingleImage.addEventListener("click", triggerSingleImageImport);
+
+  el.singleImageInput.addEventListener("change", async (e) => {
+    if (e.target.files?.length) {
+      await handleImportedFiles(e.target.files, false);
+    }
   });
 
   el.fileInput.addEventListener("change", (e) => {

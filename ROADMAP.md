@@ -13,7 +13,8 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 
 ## Idées / Évolutions futures (Backlog)
 
-- [ ] *(Ajoute ici tes idées à garder sous le coude…)*
+- [ ] Créer un favicon personnalisé lié à DCS World
+- [ ] Redesign complet du site inspiré du site officiel DCS World
 
 ---
 
@@ -27,7 +28,6 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 
 ### Édition Visuelle, Mise en page & Documentation
 - [x] Maintien fixe de la position du sélecteur `Texte | Image` lors du passage entre les deux modes
-- [x] Suppression du badge redondant `TXT` dans la liste des planchettes (seul le badge `IMG` reste affiché pour les fiches Image)
 - [x] Aligner les rappels de tag en mode texte à gauche
 - [x] Mode **Visuel** éditable directement sur la feuille avec bascule **Visuel / Mixte / Texte** (`925c13d`)
 - [x] Barre d'outils unifiée sur une ligne (mise en forme + symboles spéciaux) et en-tête compact sur une ligne (`925c13d`)
@@ -37,6 +37,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Bouton cliquable **`# Titre`**, bouton **`✕`** pour retirer une image, barre de symboles spéciaux (`→ ← ↑ ↓...`), alignement gauche/centré/droite et marges réduites (`a3fffcf`, `2d8a299`, `925c13d`)
 
 ### Images, Formats & Appareils DCS
+- [x] Boutons **Importer une image** / **Remplacer l'image** directement dans la zone centrale du mode Image
 - [x] Ajout du **F-104G Starfighter** (`F-104G`) dans la liste des dossiers DCS suggérés (`02503e5`)
 - [x] Nommage automatique des planchettes importées à partir du nom de fichier image (`fda10f4`)
 - [x] Insertion d'images dans les colonnes texte (`+ Image`, `Ctrl+V`, glisser-déposer) avec redimensionnement (`a96c888`, `a3fffcf`)
