@@ -142,7 +142,13 @@
       kbCounter: "{active}/{total} actives",
       emptyTable: "Aucune planchette trouvée.",
       folderPlaceholder: "Global (vide)",
-      folderTitle: "Vide pour global, ou sous-dossier DCS (ex: FA-18C_hornet)",
+      folderTitle: "Choisir ou filtrer un dossier DCS fixe (vide = Global)",
+      folderDropdownToggleTitle: "Afficher tous les dossiers DCS disponibles",
+      folderGlobalOptionLabel: "Global (racine Kneeboard)",
+      folderCustomOptionLabel: "+ Dossier personnalisé…",
+      folderCustomOptionWithVal: "+ Dossier personnalisé : « {val} »",
+      folderCustomPlaceholder: "Saisir un dossier (ex: Su-25T)...",
+      folderNoMatch: "Aucun appareil prédéfini",
       enableAria: "Activer {name}",
       missingInlineImg: "[Image introuvable : {id}]",
       imageMeta: "Source : {srcW} × {srcH} px → Rendu : {fitW} × {fitH} px (page {pageW} × {pageH})",
@@ -380,7 +386,13 @@
       kbCounter: "{active}/{total} active",
       emptyTable: "No kneeboards found.",
       folderPlaceholder: "Global (empty)",
-      folderTitle: "Empty for global, or DCS subfolder (e.g., FA-18C_hornet)",
+      folderTitle: "Pick or filter a fixed DCS folder (empty = Global)",
+      folderDropdownToggleTitle: "Show all available DCS folders",
+      folderGlobalOptionLabel: "Global (Kneeboard root)",
+      folderCustomOptionLabel: "+ Custom folder…",
+      folderCustomOptionWithVal: "+ Custom folder: « {val} »",
+      folderCustomPlaceholder: "Type folder name (e.g., Su-25T)...",
+      folderNoMatch: "No preset aircraft match",
       enableAria: "Enable {name}",
       missingInlineImg: "[Missing image: {id}]",
       imageMeta: "Source: {srcW} × {srcH} px → Output: {fitW} × {fitH} px ({pageW} × {pageH} page)",
@@ -740,6 +752,7 @@
     btnCloseTrash: document.getElementById("btnCloseTrash"),
     searchInput: document.getElementById("searchInput"),
     kbTableBody: document.getElementById("kbTableBody"),
+    folderDropdownMenu: document.getElementById("folderDropdownMenu"),
     btnExportJson: document.getElementById("btnExportJson"),
     btnImportJson: document.getElementById("btnImportJson"),
     jsonFileInput: document.getElementById("jsonFileInput"),
@@ -3125,7 +3138,198 @@
     el.btnOpenTrash.classList.toggle("has-items", count > 0);
   }
 
+  const DCS_TARGET_FOLDERS = [
+    { value: "", isGlobal: true },
+    { value: "A-10C_2", label: "A-10C II Tank Killer" },
+    { value: "A-10C", label: "A-10C Warthog" },
+    { value: "AH-64D_BLK_II", label: "AH-64D Apache" },
+    { value: "AV8BNA", label: "AV-8B Harrier II" },
+    { value: "CH-47Fbl1", label: "CH-47F Chinook" },
+    { value: "F-104G", label: "F-104G Starfighter" },
+    { value: "F-14B", label: "F-14B Tomcat" },
+    { value: "F-15ESE", label: "F-15E Strike Eagle" },
+    { value: "F-16C_50", label: "F-16C Viper" },
+    { value: "F-4E-45MC", label: "F-4E Phantom II" },
+    { value: "FA-18C_hornet", label: "F/A-18C Hornet" },
+    { value: "JF-17", label: "JF-17 Thunder" },
+    { value: "Ka-50_3", label: "Ka-50 Black Shark III" },
+    { value: "M-2000C", label: "Mirage 2000C" },
+    { value: "Mi-24P", label: "Mi-24P Hind" },
+    { value: "Mirage-F1CE", label: "Mirage F1" },
+    { value: "OH58D", label: "OH-58D Kiowa Warrior" },
+    { value: "UH-1H", label: "UH-1H Huey" }
+  ];
+
+  let activeFolderDropdown = null;
+
+  function getFolderOptionLabel(opt) {
+    return opt.isGlobal ? t("folderGlobalOptionLabel") : opt.label;
+  }
+
+  function filterFolderOptions(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) return DCS_TARGET_FOLDERS;
+    return DCS_TARGET_FOLDERS.filter((opt) => {
+      const label = getFolderOptionLabel(opt).toLowerCase();
+      return opt.value.toLowerCase().includes(q) || label.includes(q);
+    });
+  }
+
+  function resolveFixedFolderValue(rawText, fallbackValue) {
+    const trimmed = (rawText || "").trim();
+    if (!trimmed) return "";
+    const lower = trimmed.toLowerCase();
+    if (lower === "global") return "";
+    const exact = DCS_TARGET_FOLDERS.find(
+      (opt) => opt.value.toLowerCase() === lower || getFolderOptionLabel(opt).toLowerCase() === lower
+    );
+    if (exact) return exact.value;
+    const matches = filterFolderOptions(trimmed);
+    if (matches.length === 1) return matches[0].value;
+    return fallbackValue || "";
+  }
+
+  function closeFolderDropdown() {
+    if (!activeFolderDropdown) return;
+    activeFolderDropdown = null;
+    el.folderDropdownMenu.classList.add("hidden");
+    el.folderDropdownMenu.innerHTML = "";
+  }
+
+  function renderFolderDropdownItems() {
+    if (!activeFolderDropdown) return;
+    const { kb, inputEl, query, highlightIndex, commitValue } = activeFolderDropdown;
+    const fixedItems = filterFolderOptions(query);
+    const trimmedQuery = (query || "").trim();
+    const customPreset = trimmedQuery ? sanitizeFolderPath(trimmedQuery) : "";
+    const exactFixed =
+      trimmedQuery &&
+      fixedItems.some(
+        (opt) =>
+          opt.value.toLowerCase() === trimmedQuery.toLowerCase() ||
+          getFolderOptionLabel(opt).toLowerCase() === trimmedQuery.toLowerCase()
+      );
+
+    const customEntry = {
+      isCustom: true,
+      customValue: !exactFixed && customPreset ? customPreset : "",
+      hasPresetValue: Boolean(!exactFixed && customPreset)
+    };
+    const selectable = [...fixedItems.map((opt) => ({ ...opt, isCustom: false })), customEntry];
+    activeFolderDropdown.filteredItems = selectable;
+
+    el.folderDropdownMenu.innerHTML = "";
+    if (fixedItems.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "folder-dropdown-empty";
+      empty.textContent = t("folderNoMatch");
+      el.folderDropdownMenu.appendChild(empty);
+    }
+
+    const safeIdx = Math.max(0, Math.min(highlightIndex, selectable.length - 1));
+    activeFolderDropdown.highlightIndex = safeIdx;
+
+    selectable.forEach((opt, i) => {
+      if (opt.isCustom) {
+        const div = document.createElement("div");
+        div.className = "folder-dropdown-divider";
+        el.folderDropdownMenu.appendChild(div);
+
+        const customBtn = document.createElement("button");
+        customBtn.type = "button";
+        customBtn.className = "folder-dropdown-item is-custom";
+        if (i === safeIdx) customBtn.classList.add("is-highlighted");
+        customBtn.setAttribute("role", "option");
+        customBtn.textContent = opt.hasPresetValue
+          ? t("folderCustomOptionWithVal", { val: opt.customValue })
+          : t("folderCustomOptionLabel");
+        customBtn.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          if (opt.hasPresetValue) {
+            commitValue(opt.customValue);
+            closeFolderDropdown();
+            inputEl.blur();
+          } else {
+            closeFolderDropdown();
+            const curVal = kb.targetFolder || "";
+            const isKnown = DCS_TARGET_FOLDERS.some((f) => f.value === curVal);
+            inputEl.dataset.customMode = "1";
+            inputEl.placeholder = t("folderCustomPlaceholder");
+            inputEl.value = isKnown ? "" : curVal;
+            inputEl.focus();
+            inputEl.select();
+          }
+        });
+        el.folderDropdownMenu.appendChild(customBtn);
+        return;
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "folder-dropdown-item";
+      if ((kb.targetFolder || "") === opt.value) btn.classList.add("is-selected");
+      if (i === safeIdx) btn.classList.add("is-highlighted");
+      btn.setAttribute("role", "option");
+
+      const codeSpan = document.createElement("span");
+      codeSpan.className = "folder-dropdown-code";
+      codeSpan.textContent = opt.isGlobal ? "GLOBAL" : opt.value;
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "folder-dropdown-label";
+      labelSpan.textContent = opt.isGlobal ? t("folderPlaceholder") : opt.label;
+
+      btn.append(codeSpan, labelSpan);
+      btn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        delete inputEl.dataset.customMode;
+        inputEl.placeholder = t("folderPlaceholder");
+        commitValue(opt.value);
+        closeFolderDropdown();
+        inputEl.blur();
+      });
+      el.folderDropdownMenu.appendChild(btn);
+    });
+  }
+
+  function positionFolderDropdown(anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const menuWidth = Math.max(rect.width, 230);
+    const spaceBelow = window.innerHeight - rect.bottom - 12;
+    const menuHeight = Math.min(260, el.folderDropdownMenu.scrollHeight || 220);
+
+    el.folderDropdownMenu.style.width = `${menuWidth}px`;
+    el.folderDropdownMenu.style.left = `${Math.min(rect.left, window.innerWidth - menuWidth - 10)}px`;
+    if (spaceBelow < 160 && rect.top > menuHeight + 16) {
+      el.folderDropdownMenu.style.top = `${Math.max(8, rect.top - menuHeight - 4)}px`;
+    } else {
+      el.folderDropdownMenu.style.top = `${rect.bottom + 4}px`;
+    }
+  }
+
+  function openFolderDropdown(ctx, query = "") {
+    const { kb } = ctx;
+    const items = filterFolderOptions(query);
+    let initialIdx = 0;
+    if (!query) {
+      const curIdx = items.findIndex((opt) => opt.value === (kb.targetFolder || ""));
+      if (curIdx >= 0) initialIdx = curIdx;
+    }
+    activeFolderDropdown = {
+      ...ctx,
+      query,
+      highlightIndex: initialIdx,
+      filteredItems: items
+    };
+    el.folderDropdownMenu.classList.remove("hidden");
+    renderFolderDropdownItems();
+    positionFolderDropdown(ctx.anchorEl);
+    const selectedEl = el.folderDropdownMenu.querySelector(".is-selected, .is-highlighted");
+    selectedEl?.scrollIntoView({ block: "nearest" });
+  }
+
   function renderTable() {
+    closeFolderDropdown();
     const query = state.searchQuery.trim().toLowerCase();
     const activeCount = state.kneeboards.filter((k) => k.enabled).length;
     el.kbCounter.textContent = t("kbCounter", { active: activeCount, total: state.kneeboards.length });
@@ -3186,40 +3390,181 @@
       nameWrap.append(badge, nameSpan);
       tdName.appendChild(nameWrap);
 
-      // Colonne 2 : Target Folder (menu déroulant + texte libre)
+      // Colonne 2 : Target Folder (liste déroulante fixe avec autocomplétion)
       const tdFolder = document.createElement("td");
+      const comboWrap = document.createElement("div");
+      comboWrap.className = "folder-combobox";
+
       const folderInput = document.createElement("input");
       folderInput.type = "text";
       folderInput.className = "target-folder-input";
-      folderInput.setAttribute("list", "dcsFoldersList");
       folderInput.value = kb.targetFolder || "";
       folderInput.placeholder = t("folderPlaceholder");
       folderInput.title = t("folderTitle");
+      folderInput.autocomplete = "off";
 
-      folderInput.addEventListener("focus", () => {
-        if (state.selectedId !== kb.id) {
-          state.selectedId = kb.id;
-          renderTable();
-          renderEditor();
-        }
-      });
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "folder-combo-toggle";
+      toggleBtn.tabIndex = -1;
+      toggleBtn.textContent = "▾";
+      toggleBtn.title = t("folderDropdownToggleTitle");
+      toggleBtn.setAttribute("aria-label", t("folderDropdownToggleTitle"));
 
-      folderInput.addEventListener("input", (e) => {
-        kb.targetFolder = e.target.value;
+      const selectRowWithoutRerender = () => {
+        if (state.selectedId === kb.id) return;
+        state.selectedId = kb.id;
+        saveState();
+        el.kbTableBody.querySelector("tr.selected")?.classList.remove("selected");
+        tr.classList.add("selected");
+        renderEditor();
+      };
+
+      const commitFolderValue = async (nextVal) => {
+        const prevVal = kb.targetFolder || "";
+        folderInput.value = nextVal;
+        if (nextVal === prevVal) return;
+        kb.targetFolder = nextVal;
         kb.updatedAt = Date.now();
         saveState();
         if (state.selectedId === kb.id && kb.mode === "text") {
           el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
         }
-      });
-
-      folderInput.addEventListener("change", async () => {
         if (kb.enabled && state.dcsDirHandle) {
           await syncKneeboardToDcs(kb);
         }
+      };
+
+      const comboCtx = {
+        kb,
+        anchorEl: comboWrap,
+        inputEl: folderInput,
+        commitValue: commitFolderValue
+      };
+
+      folderInput.addEventListener("focus", () => {
+        selectRowWithoutRerender();
+        if (folderInput.dataset.customMode === "1") return;
+        openFolderDropdown(comboCtx, "");
+        folderInput.select();
       });
 
-      tdFolder.appendChild(folderInput);
+      folderInput.addEventListener("input", () => {
+        if (folderInput.dataset.customMode === "1") return;
+        openFolderDropdown(comboCtx, folderInput.value);
+      });
+
+      folderInput.addEventListener("keydown", (e) => {
+        if (folderInput.dataset.customMode === "1") {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const customVal = sanitizeFolderPath(folderInput.value);
+            delete folderInput.dataset.customMode;
+            folderInput.placeholder = t("folderPlaceholder");
+            commitFolderValue(customVal);
+            folderInput.blur();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            delete folderInput.dataset.customMode;
+            folderInput.placeholder = t("folderPlaceholder");
+            folderInput.value = kb.targetFolder || "";
+            folderInput.blur();
+          }
+          return;
+        }
+        if (!activeFolderDropdown || activeFolderDropdown.inputEl !== folderInput) {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            openFolderDropdown(comboCtx, "");
+          }
+          return;
+        }
+        const items = activeFolderDropdown.filteredItems || [];
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (items.length > 0) {
+            activeFolderDropdown.highlightIndex = (activeFolderDropdown.highlightIndex + 1) % items.length;
+            renderFolderDropdownItems();
+            el.folderDropdownMenu.querySelector(".is-highlighted")?.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (items.length > 0) {
+            activeFolderDropdown.highlightIndex =
+              (activeFolderDropdown.highlightIndex - 1 + items.length) % items.length;
+            renderFolderDropdownItems();
+            el.folderDropdownMenu.querySelector(".is-highlighted")?.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          const chosen = items[activeFolderDropdown.highlightIndex];
+          if (chosen?.isCustom) {
+            if (chosen.hasPresetValue) {
+              commitFolderValue(chosen.customValue);
+              closeFolderDropdown();
+              folderInput.blur();
+            } else {
+              closeFolderDropdown();
+              const curVal = kb.targetFolder || "";
+              const isKnown = DCS_TARGET_FOLDERS.some((f) => f.value === curVal);
+              folderInput.dataset.customMode = "1";
+              folderInput.placeholder = t("folderCustomPlaceholder");
+              folderInput.value = isKnown ? "" : curVal;
+              folderInput.focus();
+              folderInput.select();
+            }
+            return;
+          }
+          if (chosen) {
+            commitFolderValue(chosen.value);
+          } else {
+            folderInput.value = kb.targetFolder || "";
+          }
+          closeFolderDropdown();
+          folderInput.blur();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          folderInput.value = kb.targetFolder || "";
+          closeFolderDropdown();
+          folderInput.blur();
+        }
+      });
+
+      folderInput.addEventListener("blur", () => {
+        if (folderInput.dataset.customMode === "1") {
+          const customVal = sanitizeFolderPath(folderInput.value);
+          delete folderInput.dataset.customMode;
+          folderInput.placeholder = t("folderPlaceholder");
+          commitFolderValue(customVal);
+          return;
+        }
+        if (activeFolderDropdown?.inputEl === folderInput) {
+          const fixedOnly = (activeFolderDropdown.filteredItems || []).filter((it) => !it.isCustom);
+          const raw = folderInput.value.trim();
+          const resolved =
+            raw && fixedOnly.length === 1
+              ? fixedOnly[0].value
+              : resolveFixedFolderValue(folderInput.value, kb.targetFolder);
+          commitFolderValue(resolved);
+          closeFolderDropdown();
+        }
+      });
+
+      toggleBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        delete folderInput.dataset.customMode;
+        folderInput.placeholder = t("folderPlaceholder");
+        selectRowWithoutRerender();
+        if (activeFolderDropdown?.inputEl === folderInput) {
+          closeFolderDropdown();
+        } else {
+          folderInput.focus();
+          openFolderDropdown(comboCtx, "");
+        }
+      });
+
+      comboWrap.append(folderInput, toggleBtn);
+      tdFolder.appendChild(comboWrap);
 
       // Colonne 3 : KB (case à cocher)
       const tdKb = document.createElement("td");
@@ -4646,6 +4991,18 @@
       closeTrashModal();
     }
   });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (
+      activeFolderDropdown &&
+      !e.target.closest("#folderDropdownMenu") &&
+      !e.target.closest(".folder-combobox")
+    ) {
+      closeFolderDropdown();
+    }
+  });
+  document.querySelector(".table-container")?.addEventListener("scroll", closeFolderDropdown);
+  window.addEventListener("resize", closeFolderDropdown);
 
   // Raccourcis clavier (F1 aide, Échap fermer aide/corbeille, Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
   document.addEventListener("keydown", (e) => {

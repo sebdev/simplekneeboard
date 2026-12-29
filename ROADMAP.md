@@ -13,9 +13,10 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 
 ## Idées / Évolutions futures (Backlog)
 
+- [ ] import d'un fichier pdf : création d'une planchette par page
 - [ ] Créer un favicon personnalisé lié à DCS World
 - [ ] Redesign complet du site inspiré du site officiel DCS World
-
+- [ ] ajout d un lien ko-fi
 ---
 
 ## Bugs ou points à surveiller
@@ -37,6 +38,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Bouton cliquable **`# Titre`**, bouton **`✕`** pour retirer une image, barre de symboles spéciaux (`→ ← ↑ ↓...`), alignement gauche/centré/droite et marges réduites (`a3fffcf`, `2d8a299`, `925c13d`)
 
 ### Images, Formats & Appareils DCS
+- [x] Liste déroulante `Target Folder` à valeurs fixes avec autocomplétion (`GLOBAL` + 18 appareils DCS) et option **Dossier personnalisé…** en bas de liste
 - [x] Boutons **Importer une image** / **Remplacer l'image** directement dans la zone centrale du mode Image
 - [x] Ajout du **F-104G Starfighter** (`F-104G`) dans la liste des dossiers DCS suggérés (`02503e5`)
 - [x] Nommage automatique des planchettes importées à partir du nom de fichier image (`fda10f4`)

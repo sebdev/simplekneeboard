@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=40" />
+  <link rel="stylesheet" href="style.css?v=42" />
 </head>
 <body>
   <div class="app-shell">
@@ -332,29 +332,6 @@
     </main>
   </div>
 
-  <!-- Datalist des dossiers DCS courants (permet aussi la saisie libre ou vide pour global) -->
-  <datalist id="dcsFoldersList">
-    <option value="">Global (racine Kneeboard)</option>
-    <option value="A-10C_2">A-10C II Tank Killer</option>
-    <option value="A-10C">A-10C Warthog</option>
-    <option value="AH-64D_BLK_II">AH-64D Apache</option>
-    <option value="AV8BNA">AV-8B Harrier II</option>
-    <option value="CH-47Fbl1">CH-47F Chinook</option>
-    <option value="F-104G">F-104G Starfighter</option>
-    <option value="F-14B">F-14B Tomcat</option>
-    <option value="F-15ESE">F-15E Strike Eagle</option>
-    <option value="F-16C_50">F-16C Viper</option>
-    <option value="F-4E-45MC">F-4E Phantom II</option>
-    <option value="FA-18C_hornet">F/A-18C Hornet</option>
-    <option value="JF-17">JF-17 Thunder</option>
-    <option value="Ka-50_3">Ka-50 Black Shark III</option>
-    <option value="M-2000C">Mirage 2000C</option>
-    <option value="Mi-24P">Mi-24P Hind</option>
-    <option value="Mirage-F1CE">Mirage F1</option>
-    <option value="OH58D">OH-58D Kiowa Warrior</option>
-    <option value="UH-1H">UH-1H Huey</option>
-  </datalist>
-
   <!-- Modale Guide d'utilisation -->
   <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
     <div class="modal-dialog">
@@ -436,8 +413,10 @@
     </div>
   </div>
 
+  <div class="folder-dropdown hidden" id="folderDropdownMenu" role="listbox"></div>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=42"></script>
 </body>
 </html>
