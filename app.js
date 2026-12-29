@@ -64,7 +64,7 @@
       modeText: "Texte",
       modeTextTitle: "Planchette texte / visuelle (1 ou 2 colonnes avec mise en forme et images)",
       modeImage: "Image",
-      modeImageTitle: "Planchette image plein format (1024 × 1365 px)",
+      modeImageTitle: "Planchette image plein format (1024 × 1536 px)",
       viewSplit: "Mixte",
       viewSplitTitle: "Afficher le texte brut à gauche et la feuille éditable à droite",
       viewEdit: "Texte",
@@ -115,8 +115,8 @@
       chooseImageHereTitle: "Sélectionner une image depuis votre ordinateur pour cette planchette",
       btnReplaceImage: "Remplacer l'image",
       replaceImageTitle: "Remplacer l'image de cette planchette",
-      imageBgTitle: "Couleur de fond des marges pour l'export 1024 × 1365",
-      imageMetaTitle: "Dimensions source et taille rendue sur la page PNG 1024 × 1365",
+      imageBgTitle: "Couleur de fond des marges pour l'export 1024 × 1536",
+      imageMetaTitle: "Dimensions source et taille rendue sur la page PNG 1024 × 1536",
       labelBg: "Fond :",
       kbCounterTitle: "Nombre de planchettes activées (KB coché) sur le total",
       searchPlaceholder: "Filtrer par nom ou dossier...",
@@ -135,7 +135,7 @@
       samplesTitle: "Réinjecter les fiches d'exemple",
       buildTitle: "Version et numéro de build",
       helpModalTitle: "Guide d'utilisation — SimpleKB",
-      helpModalSubtitle: "Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)",
+      helpModalSubtitle: "Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1536 px)",
       closeHelpTitle: "Fermer (Échap)",
       untitled: "Sans titre",
       noKneeboard: "Aucune planchette",
@@ -236,7 +236,7 @@
           <ul>
             <li><strong>Coller image (<code>Ctrl+V</code>)</strong> : colle une capture d'écran depuis le presse-papier (en dehors d'une colonne texte).</li>
             <li><strong>Importer image(s)</strong> : sélectionnez une ou plusieurs images (PNG, JPG, WebP…) d'un coup — SimpleKB crée automatiquement une planchette dédiée par image.</li>
-            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1365</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
+            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1536</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
           </ul>
         </section>
         <section class="help-section">
@@ -308,7 +308,7 @@
       modeText: "Text",
       modeTextTitle: "Text / visual kneeboard (1 or 2 columns with formatting and images)",
       modeImage: "Image",
-      modeImageTitle: "Full-page image kneeboard (1024 × 1365 px)",
+      modeImageTitle: "Full-page image kneeboard (1024 × 1536 px)",
       viewSplit: "Split",
       viewSplitTitle: "Show raw text on the left and editable sheet on the right",
       viewEdit: "Text",
@@ -359,8 +359,8 @@
       chooseImageHereTitle: "Select an image from your computer for this kneeboard",
       btnReplaceImage: "Replace image",
       replaceImageTitle: "Replace this kneeboard's image",
-      imageBgTitle: "Margin background color for 1024 × 1365 export",
-      imageMetaTitle: "Source dimensions and rendered fit inside the 1024 × 1365 PNG page",
+      imageBgTitle: "Margin background color for 1024 × 1536 export",
+      imageMetaTitle: "Source dimensions and rendered fit inside the 1024 × 1536 PNG page",
       labelBg: "Background:",
       kbCounterTitle: "Number of enabled kneeboards (KB checked) out of total",
       searchPlaceholder: "Filter by name or folder...",
@@ -379,7 +379,7 @@
       samplesTitle: "Re-add sample kneeboards",
       buildTitle: "Version and build number",
       helpModalTitle: "User Guide — SimpleKB",
-      helpModalSubtitle: "DCS World Kneeboard Manager (1024 × 1365 px PNG export)",
+      helpModalSubtitle: "DCS World Kneeboard Manager (1024 × 1536 px PNG export)",
       closeHelpTitle: "Close (Esc)",
       untitled: "Untitled",
       noKneeboard: "No kneeboard",
@@ -480,7 +480,7 @@
           <ul>
             <li><strong>Paste image (<code>Ctrl+V</code>)</strong>: pastes a screenshot from the clipboard (when outside a text column).</li>
             <li><strong>Import image(s)</strong>: select one or more images (PNG, JPG, WebP…) at once — SimpleKB automatically creates one dedicated kneeboard per image.</li>
-            <li><strong>Automatic scaling</strong>: the image is scaled up or down proportionally to maximum fit within <code>1024 × 1365</code> px with zero distortion, centered on the chosen <strong>Background</strong> (<em>Black</em> by default, <em>Gray paper</em>, <em>Light paper</em>, or <em>Tactical dark</em>).</li>
+            <li><strong>Automatic scaling</strong>: the image is scaled up or down proportionally to maximum fit within <code>1024 × 1536</code> px with zero distortion, centered on the chosen <strong>Background</strong> (<em>Black</em> by default, <em>Gray paper</em>, <em>Light paper</em>, or <em>Tactical dark</em>).</li>
           </ul>
         </section>
         <section class="help-section">
@@ -502,7 +502,7 @@
   };
 
   const CANVAS_WIDTH = 1024;
-  const CANVAS_HEIGHT = 1365;
+  const CANVAS_HEIGHT = 1536;
   const DCS_BACKUP_FILENAME = "simplekb-data.json";
 
   // ==========================================

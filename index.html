@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=42" />
+  <link rel="stylesheet" href="style.css?v=43" />
 </head>
 <body>
   <div class="app-shell">
@@ -129,7 +129,7 @@
             />
             <div class="segmented-control" role="group" aria-label="Type de contenu">
               <button type="button" class="seg-btn active" data-mode="text" id="btnModeText" data-i18n="modeText" data-i18n-title="modeTextTitle" title="Planchette texte / visuelle (1 ou 2 colonnes avec mise en forme et images)">Texte</button>
-              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage" data-i18n="modeImage" data-i18n-title="modeImageTitle" title="Planchette image plein format (1024 × 1365 px)">Image</button>
+              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage" data-i18n="modeImage" data-i18n-title="modeImageTitle" title="Planchette image plein format (1024 × 1536 px)">Image</button>
             </div>
           </div>
 
@@ -249,7 +249,7 @@
               </div>
               <div class="image-preview-wrap hidden" id="imagePreviewWrap">
                 <div class="image-preview-bar">
-                  <label class="inline-option" data-i18n-title="imageBgTitle" title="Couleur de fond des marges pour l'export 1024 × 1365">
+                  <label class="inline-option" data-i18n-title="imageBgTitle" title="Couleur de fond des marges pour l'export 1024 × 1536">
                     <span data-i18n="labelBg">Fond :</span>
                     <select id="imageBgSelect" class="mini-select">
                       <option value="black" data-i18n="themeBlack">Noir</option>
@@ -259,7 +259,7 @@
                     </select>
                   </label>
                   <button type="button" id="btnReplaceSingleImage" class="btn btn-secondary btn-compact" data-i18n="btnReplaceImage" data-i18n-title="replaceImageTitle" title="Remplacer l'image de cette planchette">Remplacer l'image</button>
-                  <div class="image-meta" id="imageMeta" data-i18n-title="imageMetaTitle" title="Dimensions source et taille rendue sur la page PNG 1024 × 1365"></div>
+                  <div class="image-meta" id="imageMeta" data-i18n-title="imageMetaTitle" title="Dimensions source et taille rendue sur la page PNG 1024 × 1536"></div>
                 </div>
                 <div class="image-sheet-frame sheet-black" id="imageSheetFrame">
                   <img id="imagePreview" alt="Aperçu de la planchette" />
@@ -325,7 +325,7 @@
           <div class="footer-right">
             <button type="button" id="btnResetSamples" class="link-btn muted-link" data-i18n="btnSamples" data-i18n-title="samplesTitle" title="Réinjecter les fiches d'exemple">Exemples</button>
             <span class="footer-sep" aria-hidden="true">•</span>
-            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b16</span>
+            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b17</span>
           </div>
         </div>
       </aside>
@@ -338,7 +338,7 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <h2 id="helpModalTitle" data-i18n="helpModalTitle">Guide d'utilisation — SimpleKB</h2>
-          <p data-i18n="helpModalSubtitle">Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1365 px)</p>
+          <p data-i18n="helpModalSubtitle">Gestionnaire de Kneeboards pour DCS World (export PNG 1024 × 1536 px)</p>
         </div>
         <button type="button" id="btnCloseHelp" class="btn btn-icon" data-i18n-title="closeHelpTitle" aria-label="Fermer l'aide" title="Fermer (Échap)">✕</button>
       </div>
@@ -374,7 +374,7 @@
           <ul>
             <li><strong>Coller image (<code>Ctrl+V</code>)</strong> : colle une capture d'écran depuis le presse-papier (en dehors d'une colonne texte).</li>
             <li><strong>Importer image(s)</strong> : sélectionnez une ou plusieurs images (PNG, JPG, WebP…) d'un coup — SimpleKB crée automatiquement une planchette dédiée par image.</li>
-            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1365</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
+            <li><strong>Mise à l'échelle automatique</strong> : l'image est étirée ou réduite proportionnellement à la taille maximale dans le format <code>1024 × 1536</code> px sans aucune déformation, sur le <strong>Fond</strong> choisi (<em>Noir</em> par défaut, <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>).</li>
           </ul>
         </section>
 
@@ -417,6 +417,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=42"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>

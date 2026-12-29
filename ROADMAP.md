@@ -38,6 +38,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Bouton cliquable **`# Titre`**, bouton **`✕`** pour retirer une image, barre de symboles spéciaux (`→ ← ↑ ↓...`), alignement gauche/centré/droite et marges réduites (`a3fffcf`, `2d8a299`, `925c13d`)
 
 ### Images, Formats & Appareils DCS
+- [x] Passage du rendu global au format `1024 × 1536 px` (`2:3`) pour tous les kneeboards (export PNG et aperçus visuel/image)
 - [x] Liste déroulante `Target Folder` à valeurs fixes avec autocomplétion (`GLOBAL` + 18 appareils DCS) et option **Dossier personnalisé…** en bas de liste
 - [x] Boutons **Importer une image** / **Remplacer l'image** directement dans la zone centrale du mode Image
 - [x] Ajout du **F-104G Starfighter** (`F-104G`) dans la liste des dossiers DCS suggérés (`02503e5`)

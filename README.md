@@ -1,6 +1,6 @@
 # SimpleKB — Gestionnaire de Kneeboards pour DCS World
 
-Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur requis) permettant de créer, organiser et exporter vos planchettes de vol (*kneeboards*) pour **DCS World** directement au format PNG haute résolution (**1024 × 1365 px**).
+Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur requis) permettant de créer, organiser et exporter vos planchettes de vol (*kneeboards*) pour **DCS World** directement au format PNG haute résolution (**1024 × 1536 px**).
 
 - **Application en ligne (GitHub Pages)** : https://sebdev.github.io/simplekneeboard/
 - **Dépôt GitHub** : https://github.com/sebdev/simplekneeboard
@@ -63,7 +63,7 @@ Vous pouvez ajouter des images via **`+ Image`**, **`Ctrl+V`** (lorsque le curse
 ### 3. Planchettes Image (cartes, briefings, schémas)
 - **Coller image (`Ctrl+V` ou bouton `Coller image`)** : crée ou remplit une planchette Image à partir du presse-papier (sans écraser une planchette texte existante).
 - **Importer image(s)** : sélectionnez une ou plusieurs images (`PNG`, `JPG`, `WebP`, etc.) d'un coup — SimpleKB crée automatiquement une planchette dédiée par image en utilisant le nom du fichier comme nom de planchette.
-- **Export sans déformation (`1024 × 1365 px`)** : l'image source est ajustée proportionnellement à la taille maximale possible sans déformation, centrée sur le **Fond** choisi : **Noir** *(par défaut)*, **Papier gris**, **Papier clair** ou **Tactique sombre**.
+- **Export sans déformation (`1024 × 1536 px`)** : l'image source est ajustée proportionnellement à la taille maximale possible sans déformation, centrée sur le **Fond** choisi : **Noir** *(par défaut)*, **Papier gris**, **Papier clair** ou **Tactique sombre**.
 
 ---
 
@@ -73,7 +73,7 @@ Vous pouvez ajouter des images via **`+ Image`**, **`Ctrl+V`** (lorsque le curse
   - Toutes vos planchettes et leurs images intégrées sont enregistrées localement dans le navigateur (`localStorage`).
   - Lorsqu'un dossier DCS est lié, un fichier portable `simplekb-data.json` est également maintenu à jour dans le dossier `Kneeboard`, avec proposition de restauration automatique à la reconnexion du dossier.
 - **Export / Import manuel (`.json`)** : boutons **`Sauvegarder .json`** et **`Charger .json`** en bas à droite pour sauvegarder ou transférer l'ensemble de vos planchettes (textes et images).
-- **Export PNG individuel** : bouton **`Exporter en PNG`** dans la barre du haut pour télécharger directement l'image `1024 × 1365 px`.
+- **Export PNG individuel** : bouton **`Exporter en PNG`** dans la barre du haut pour télécharger directement l'image `1024 × 1536 px`.
 - **Fiches d'exemple** : bouton **`Exemples`** en bas à droite pour réinjecter les fiches de démonstration (*Viacom Commands*, *Hornet Quick Start*, *Viper BVR*).
 - **Interface multilingue & thème** :
   - Switch manuel **`FR` / `EN`** (avec détection automatique de la langue du navigateur au premier lancement).
