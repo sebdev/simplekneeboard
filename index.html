@@ -286,6 +286,32 @@
               <span class="kb-counter" id="kbCounter" data-i18n-title="kbCounterTitle" title="Nombre de planchettes activées (KB coché) sur le total">0/0 actives</span>
             </div>
           </div>
+          <div class="segmented-control list-scope-tabs" role="tablist" aria-label="Catégorie de kneeboards">
+            <button
+              type="button"
+              id="btnTabAircraft"
+              class="seg-btn active"
+              role="tab"
+              aria-selected="true"
+              data-i18n-title="tabAircraftTitle"
+              title="Afficher les planchettes Global et Appareils (synchronisées dans Saved Games)"
+            >
+              <span data-i18n="tabAircraftLabel">Appareils / Global</span>
+              <span class="tab-count" id="tabAircraftCount">(0)</span>
+            </button>
+            <button
+              type="button"
+              id="btnTabMaps"
+              class="seg-btn"
+              role="tab"
+              aria-selected="false"
+              data-i18n-title="tabMapsTitle"
+              title="Afficher les planchettes Maps (export SimpleKB-Maps.zip pour OvGME)"
+            >
+              <span data-i18n="tabMapsLabel">Maps (OvGME)</span>
+              <span class="tab-count" id="tabMapsCount">(0)</span>
+            </button>
+          </div>
           <input
             type="search"
             id="searchInput"
@@ -315,7 +341,7 @@
               <tr>
                 <th data-i18n-title="thNameTitle" title="Nom de la planchette (cliquez sur une ligne pour l'ouvrir)">Kneeboard Name</th>
                 <th data-i18n-title="thFolderTitle" title="Dossier appareil dans DCS\Kneeboard (laisser vide pour Global)">Target Folder</th>
-                <th class="col-kb" data-i18n-title="thKbTitle" title="Cocher pour synchroniser dans DCS (Appareils/Global) ou inclure dans SimpleKB-Maps.zip (Maps)">KB</th>
+                <th class="col-kb" id="thKbCol" data-i18n-title="thKbTitle" title="Cocher pour synchroniser dans DCS (Appareils/Global)">KB</th>
               </tr>
             </thead>
             <tbody id="kbTableBody"></tbody>
@@ -334,7 +360,7 @@
           <div class="footer-right">
             <button type="button" id="btnResetSamples" class="link-btn muted-link" data-i18n="btnSamples" data-i18n-title="samplesTitle" title="Réinjecter les fiches d'exemple">Exemples</button>
             <span class="footer-sep" aria-hidden="true">•</span>
-            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b25</span>
+            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b26</span>
           </div>
         </div>
       </aside>
@@ -440,6 +466,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=51"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>

@@ -297,6 +297,27 @@ body {
   background: var(--dcs-soft);
 }
 
+.list-scope-tabs {
+  width: 100%;
+  display: flex;
+}
+
+.list-scope-tabs .seg-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 0.77rem;
+}
+
+.tab-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
 .dcs-sync-notice {
   display: flex;
   align-items: center;
@@ -1622,6 +1643,17 @@ body {
 
 .folder-dropdown-item.is-custom {
   color: var(--accent);
+  font-weight: 600;
+}
+
+.folder-dropdown-item.is-move {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.folder-dropdown-item.is-move:hover,
+.folder-dropdown-item.is-move.is-highlighted {
+  color: var(--accent);
 }
 
 .folder-dropdown-section {
@@ -1635,8 +1667,6 @@ body {
 
 .folder-dropdown-item.is-map .folder-dropdown-code {
   color: var(--accent);
-}
-  font-weight: 600;
 }
 
 .kb-checkbox {

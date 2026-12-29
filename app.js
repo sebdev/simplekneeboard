@@ -5,6 +5,7 @@
     KNEEBOARDS: "simplekb_kneeboards_v1",
     TRASH: "simplekb_trash_v1",
     SELECTED_ID: "simplekb_selected_id_v1",
+    LIST_TAB: "simplekb_list_tab_v1",
     THEME: "simplekb_theme_v1",
     LANG: "simplekb_lang_v1",
     INITIALIZED: "simplekb_initialized_v1"
@@ -124,8 +125,14 @@
       searchPlaceholder: "Filtrer par nom ou dossier...",
       searchTitle: "Rechercher par nom de planchette ou dossier appareil (ex: F-16, global)",
       thNameTitle: "Nom de la planchette (cliquez sur une ligne pour l'ouvrir)",
-      thFolderTitle: "Dossier appareil dans DCS\\Kneeboard (laisser vide pour Global)",
-      thKbTitle: "Cocher pour synchroniser dans DCS (Appareils/Global) ou inclure dans SimpleKB-Maps.zip (Maps)",
+      thFolderTitle: "Dossier cible (Global / Appareil ou Map)",
+      thKbTitle: "Cocher pour synchroniser dans DCS (Appareils / Global)",
+      thZip: "ZIP",
+      thZipTitle: "Cocher pour inclure dans SimpleKB-Maps.zip (OvGME)",
+      tabAircraftLabel: "Appareils / Global",
+      tabAircraftTitle: "Planchettes Global et Appareils (synchronisées dans Saved Games)",
+      tabMapsLabel: "Maps (OvGME)",
+      tabMapsTitle: "Planchettes spécifiques aux Maps (export SimpleKB-Maps.zip pour OvGME)",
       badgeTxtTitle: "Planchette Texte / Visuel",
       badgeImgTitle: "Planchette Image",
       kbCheckboxTitle: "Activer / désactiver la génération du PNG dans le dossier DCS",
@@ -143,10 +150,14 @@
       untitled: "Sans titre",
       noKneeboard: "Aucune planchette",
       kbCounter: "{active}/{total} actives",
+      kbCounterMaps: "{active}/{total} dans .zip",
       emptyTable: "Aucune planchette trouvée.",
+      emptyTableMaps: "Aucune planchette Map. Cliquez sur « Nouveau » pour en créer une.",
       folderPlaceholder: "Global (vide)",
-      folderTitle: "Choisir ou filtrer un dossier DCS (appareil dans Saved Games ou map dans SimpleKB-Maps.zip)",
-      folderDropdownToggleTitle: "Afficher tous les appareils et maps DCS disponibles",
+      folderPlaceholderMaps: "Choisir une map...",
+      folderTitle: "Choisir ou filtrer un appareil DCS (vide = Global)",
+      folderTitleMaps: "Choisir ou filtrer une map DCS pour SimpleKB-Maps.zip",
+      folderDropdownToggleTitle: "Afficher les dossiers disponibles",
       folderSectionAircraft: "Appareils (Saved Games)",
       folderSectionMaps: "Maps (OvGME .zip)",
       folderGlobalOptionLabel: "Global (racine Kneeboard)",
@@ -154,9 +165,11 @@
       folderCustomOptionWithVal: "+ Appareil personnalisé : « {val} »",
       folderCustomMapOptionLabel: "+ Dossier map personnalisé…",
       folderCustomMapOptionWithVal: "+ Map personnalisée : « {val} »",
+      folderMoveToMaps: "⇄ Déplacer vers Maps (OvGME)",
+      folderMoveToAircraft: "⇄ Déplacer vers Appareils / Global",
       folderCustomPlaceholder: "Dossier appareil (ex: Su-25T)...",
       folderCustomMapPlaceholder: "Dossier map (ex: Syria)...",
-      folderNoMatch: "Aucun appareil ou map prédéfini",
+      folderNoMatch: "Aucun dossier prédéfini correspondant",
       enableAria: "Activer {name}",
       missingInlineImg: "[Image introuvable : {id}]",
       imageMeta: "Source : {srcW} × {srcH} px → Rendu : {fitW} × {fitH} px (page {pageW} × {pageH})",
@@ -430,8 +443,14 @@
       searchPlaceholder: "Filter by name or folder...",
       searchTitle: "Search by kneeboard name or target folder (e.g., F-16, global)",
       thNameTitle: "Kneeboard name (click any row to open it)",
-      thFolderTitle: "Aircraft folder inside DCS\\Kneeboard (leave empty for Global)",
-      thKbTitle: "Check to sync to DCS (Aircraft/Global) or include in SimpleKB-Maps.zip (Maps)",
+      thFolderTitle: "Target folder (Global / Aircraft or Map)",
+      thKbTitle: "Check to sync to DCS (Aircraft / Global)",
+      thZip: "ZIP",
+      thZipTitle: "Check to include in SimpleKB-Maps.zip (OvGME)",
+      tabAircraftLabel: "Aircraft / Global",
+      tabAircraftTitle: "Global and Aircraft kneeboards (synced to Saved Games)",
+      tabMapsLabel: "Maps (OvGME)",
+      tabMapsTitle: "Map-specific kneeboards (SimpleKB-Maps.zip export for OvGME)",
       badgeTxtTitle: "Text / Visual kneeboard",
       badgeImgTitle: "Image kneeboard",
       kbCheckboxTitle: "Enable / disable automatic PNG export to the DCS folder",
@@ -449,10 +468,14 @@
       untitled: "Untitled",
       noKneeboard: "No kneeboard",
       kbCounter: "{active}/{total} active",
+      kbCounterMaps: "{active}/{total} in .zip",
       emptyTable: "No kneeboards found.",
+      emptyTableMaps: "No Map kneeboards yet. Click « New » to create one.",
       folderPlaceholder: "Global (empty)",
-      folderTitle: "Pick or filter a DCS folder (aircraft in Saved Games or map in SimpleKB-Maps.zip)",
-      folderDropdownToggleTitle: "Show all available DCS aircraft and maps",
+      folderPlaceholderMaps: "Pick a map...",
+      folderTitle: "Pick or filter a DCS aircraft folder (empty = Global)",
+      folderTitleMaps: "Pick or filter a DCS map folder for SimpleKB-Maps.zip",
+      folderDropdownToggleTitle: "Show available folders",
       folderSectionAircraft: "Aircraft (Saved Games)",
       folderSectionMaps: "Maps (OvGME .zip)",
       folderGlobalOptionLabel: "Global (Kneeboard root)",
@@ -460,9 +483,11 @@
       folderCustomOptionWithVal: "+ Custom aircraft: « {val} »",
       folderCustomMapOptionLabel: "+ Custom map folder…",
       folderCustomMapOptionWithVal: "+ Custom map: « {val} »",
+      folderMoveToMaps: "⇄ Move to Maps (OvGME)",
+      folderMoveToAircraft: "⇄ Move to Aircraft / Global",
       folderCustomPlaceholder: "Aircraft folder (e.g., Su-25T)...",
       folderCustomMapPlaceholder: "Map folder (e.g., Syria)...",
-      folderNoMatch: "No preset aircraft or map match",
+      folderNoMatch: "No matching preset folder",
       enableAria: "Enable {name}",
       missingInlineImg: "[Missing image: {id}]",
       imageMeta: "Source: {srcW} × {srcH} px → Output: {fitW} × {fitH} px ({pageW} × {pageH} page)",
@@ -786,6 +811,8 @@
     kneeboards: [],
     trash: [],
     selectedId: null,
+    listTab: "aircraft",
+    lastSelectedByTab: { aircraft: null, maps: null },
     searchQuery: "",
     textViewMode: "visual",
     activeColSide: "left",
@@ -876,6 +903,11 @@
     kbCounter: document.getElementById("kbCounter"),
     btnOpenTrash: document.getElementById("btnOpenTrash"),
     trashCount: document.getElementById("trashCount"),
+    btnTabAircraft: document.getElementById("btnTabAircraft"),
+    tabAircraftCount: document.getElementById("tabAircraftCount"),
+    btnTabMaps: document.getElementById("btnTabMaps"),
+    tabMapsCount: document.getElementById("tabMapsCount"),
+    thKbCol: document.getElementById("thKbCol"),
     trashModal: document.getElementById("trashModal"),
     trashListBody: document.getElementById("trashListBody"),
     btnEmptyTrash: document.getElementById("btnEmptyTrash"),
@@ -1260,6 +1292,8 @@
       const savedKbs = localStorage.getItem(STORAGE_KEYS.KNEEBOARDS);
       const savedTrash = localStorage.getItem(STORAGE_KEYS.TRASH);
       const savedSelected = localStorage.getItem(STORAGE_KEYS.SELECTED_ID);
+      const savedTab = localStorage.getItem(STORAGE_KEYS.LIST_TAB);
+      state.listTab = savedTab === "maps" ? "maps" : "aircraft";
 
       if (!initialized) {
         state.kneeboards = [];
@@ -1273,8 +1307,19 @@
         if (!Array.isArray(state.trash)) state.trash = [];
         if (savedSelected && state.kneeboards.some((k) => k.id === savedSelected)) {
           state.selectedId = savedSelected;
+          const sel = getSelectedKneeboard();
+          if (sel) {
+            state.listTab = getKbListScope(sel);
+            rememberSelectedForTab(sel);
+          }
         } else {
-          state.selectedId = state.kneeboards[0]?.id || null;
+          const inTab = state.kneeboards.find((k) => getKbListScope(k) === state.listTab);
+          const fallback = inTab || state.kneeboards[0] || null;
+          state.selectedId = fallback?.id || null;
+          if (fallback) {
+            state.listTab = getKbListScope(fallback);
+            rememberSelectedForTab(fallback);
+          }
         }
       }
     } catch {
@@ -2745,13 +2790,61 @@
     };
   }
 
-  function hasAnyMapNeed() {
-    const selected = getSelectedKneeboard();
-    if (selected && isMapTargetFolder(selected.targetFolder)) return true;
-    return state.kneeboards.some((k) => k.enabled && isMapTargetFolder(k.targetFolder));
+  function getKbListScope(kb) {
+    return isMapTargetFolder(kb?.targetFolder) ? "maps" : "aircraft";
+  }
+
+  function rememberSelectedForTab(kb) {
+    if (!kb) return;
+    state.lastSelectedByTab[getKbListScope(kb)] = kb.id;
+  }
+
+  function getDefaultMapTarget() {
+    const sel = getSelectedKneeboard();
+    if (sel && isMapTargetFolder(sel.targetFolder)) {
+      return sel.targetFolder;
+    }
+    const existingMap = state.kneeboards.find((k) => isMapTargetFolder(k.targetFolder));
+    return existingMap?.targetFolder || "map:Caucasus";
+  }
+
+  function setListTab(tab, persist = true) {
+    const nextTab = tab === "maps" ? "maps" : "aircraft";
+    state.listTab = nextTab;
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LIST_TAB, nextTab);
+      } catch {
+        // Ignore
+      }
+    }
+
+    const cur = getSelectedKneeboard();
+    if (!cur || getKbListScope(cur) !== nextTab) {
+      const rememberedId = state.lastSelectedByTab[nextTab];
+      const remembered = rememberedId
+        ? state.kneeboards.find((k) => k.id === rememberedId && getKbListScope(k) === nextTab)
+        : null;
+      const fallback = remembered || state.kneeboards.find((k) => getKbListScope(k) === nextTab) || null;
+      state.selectedId = fallback ? fallback.id : null;
+      rememberSelectedForTab(fallback);
+    } else {
+      rememberSelectedForTab(cur);
+    }
+
+    saveState();
+    updateDcsStatusUi();
+    renderTable();
+    renderEditor();
   }
 
   function updateDcsStatusUi() {
+    const isMapsTab = state.listTab === "maps";
+    el.btnTabAircraft?.classList.toggle("active", !isMapsTab);
+    el.btnTabAircraft?.setAttribute("aria-selected", String(!isMapsTab));
+    el.btnTabMaps?.classList.toggle("active", isMapsTab);
+    el.btnTabMaps?.setAttribute("aria-selected", String(isMapsTab));
+
     if (state.dcsDirHandle) {
       const label = state.dcsDisplayLabel || state.dcsDirHandle.name;
       el.dcsStatus.classList.add("connected");
@@ -2772,7 +2865,7 @@
         el.btnLinkDcsInline.textContent = t("btnReactivateDcsNow");
         el.btnLinkDcsInline.title = t("dcsStatusSavedTitle", { label });
       }
-      el.dcsSyncNotice?.classList.remove("hidden");
+      el.dcsSyncNotice?.classList.toggle("hidden", isMapsTab);
     } else {
       el.dcsStatus.classList.remove("connected", "saved");
       el.dcsFolderName.textContent = t("noFolderLinked");
@@ -2784,10 +2877,10 @@
         el.btnLinkDcsInline.textContent = t("btnLinkDcsNow");
         el.btnLinkDcsInline.title = t("dcsDirTitle");
       }
-      el.dcsSyncNotice?.classList.remove("hidden");
+      el.dcsSyncNotice?.classList.toggle("hidden", isMapsTab);
     }
 
-    el.dcsInstallSyncNotice?.classList.toggle("hidden", !hasAnyMapNeed());
+    el.dcsInstallSyncNotice?.classList.toggle("hidden", !isMapsTab);
   }
 
   async function restoreSavedDcsDirectory() {
@@ -3056,7 +3149,13 @@
   function applyBackupPayload(payload) {
     state.kneeboards = payload.kneeboards;
     state.trash = Array.isArray(payload.trash) ? payload.trash : [];
-    state.selectedId = payload.kneeboards[0]?.id || null;
+    const inTab = state.kneeboards.find((k) => getKbListScope(k) === state.listTab);
+    const initial = inTab || state.kneeboards[0] || null;
+    state.selectedId = initial?.id || null;
+    if (initial) {
+      state.listTab = getKbListScope(initial);
+      rememberSelectedForTab(initial);
+    }
     saveState();
     updateDcsStatusUi();
     renderTable();
@@ -3572,10 +3671,13 @@
     return opt.isGlobal ? t("folderGlobalOptionLabel") : opt.label;
   }
 
-  function filterFolderOptions(query) {
+  function filterFolderOptions(query, scope = state.listTab) {
     const q = (query || "").trim().toLowerCase();
-    if (!q) return DCS_TARGET_FOLDERS;
-    return DCS_TARGET_FOLDERS.filter((opt) => {
+    const scopedOptions = DCS_TARGET_FOLDERS.filter((opt) =>
+      scope === "maps" ? Boolean(opt.isMap) : !opt.isMap
+    );
+    if (!q) return scopedOptions;
+    return scopedOptions.filter((opt) => {
       const label = getFolderOptionLabel(opt).toLowerCase();
       return (
         opt.value.toLowerCase().includes(q) ||
@@ -3585,24 +3687,27 @@
     });
   }
 
-  function resolveFixedFolderValue(rawText, fallbackValue) {
+  function resolveFixedFolderValue(rawText, fallbackValue, scope = state.listTab) {
     const trimmed = (rawText || "").trim();
-    if (!trimmed) return "";
+    if (!trimmed) return scope === "maps" ? fallbackValue || getDefaultMapTarget() : "";
     const lower = trimmed.toLowerCase();
     if (lower === "global") return "";
     if (isMapTargetFolder(trimmed)) {
       return normalizeTargetFolderInput(trimmed, true);
     }
-    const exact = DCS_TARGET_FOLDERS.find(
+    const scopedOptions = DCS_TARGET_FOLDERS.filter((opt) =>
+      scope === "maps" ? Boolean(opt.isMap) : !opt.isMap
+    );
+    const exact = scopedOptions.find(
       (opt) =>
         opt.value.toLowerCase() === lower ||
         getFolderOptionLabel(opt).toLowerCase() === lower ||
         (opt.isMap && getMapFolderName(opt.value).toLowerCase() === lower)
     );
     if (exact) return exact.value;
-    const matches = filterFolderOptions(trimmed);
+    const matches = filterFolderOptions(trimmed, scope);
     if (matches.length === 1) return matches[0].value;
-    return fallbackValue || "";
+    return fallbackValue || (scope === "maps" ? getDefaultMapTarget() : "");
   }
 
   function closeFolderDropdown() {
@@ -3629,10 +3734,11 @@
   function renderFolderDropdownItems() {
     if (!activeFolderDropdown) return;
     const { kb, inputEl, query, highlightIndex, commitValue } = activeFolderDropdown;
-    const fixedItems = filterFolderOptions(query);
+    const kbScope = getKbListScope(kb);
+    const isMapScope = kbScope === "maps";
+    const fixedItems = filterFolderOptions(query, kbScope);
     const trimmedQuery = (query || "").trim();
-    const customAircraftPreset = trimmedQuery ? normalizeTargetFolderInput(trimmedQuery, false) : "";
-    const customMapPreset = trimmedQuery ? normalizeTargetFolderInput(trimmedQuery, true) : "";
+    const customPreset = trimmedQuery ? normalizeTargetFolderInput(trimmedQuery, isMapScope) : "";
     const exactFixed =
       trimmedQuery &&
       fixedItems.some(
@@ -3642,22 +3748,20 @@
           (opt.isMap && getMapFolderName(opt.value).toLowerCase() === trimmedQuery.toLowerCase())
       );
 
-    const customAircraftEntry = {
+    const customEntry = {
       isCustom: true,
-      customKind: "aircraft",
-      customValue: !exactFixed && customAircraftPreset && !isMapTargetFolder(trimmedQuery) ? customAircraftPreset : "",
-      hasPresetValue: Boolean(!exactFixed && customAircraftPreset && !isMapTargetFolder(trimmedQuery))
+      customKind: isMapScope ? "map" : "aircraft",
+      customValue: !exactFixed && customPreset && (isMapScope || !isMapTargetFolder(trimmedQuery)) ? customPreset : "",
+      hasPresetValue: Boolean(!exactFixed && customPreset && (isMapScope || !isMapTargetFolder(trimmedQuery)))
     };
-    const customMapEntry = {
-      isCustom: true,
-      customKind: "map",
-      customValue: !exactFixed && customMapPreset ? customMapPreset : "",
-      hasPresetValue: Boolean(!exactFixed && customMapPreset)
+    const moveScopeEntry = {
+      isMoveScope: true,
+      targetScope: isMapScope ? "aircraft" : "maps"
     };
     const selectable = [
       ...fixedItems.map((opt) => ({ ...opt, isCustom: false })),
-      customAircraftEntry,
-      customMapEntry
+      customEntry,
+      moveScopeEntry
     ];
     activeFolderDropdown.filteredItems = selectable;
 
@@ -3672,17 +3776,34 @@
     const safeIdx = Math.max(0, Math.min(highlightIndex, selectable.length - 1));
     activeFolderDropdown.highlightIndex = safeIdx;
 
-    let renderedAircraftHeader = false;
-    let renderedMapHeader = false;
     let renderedCustomDivider = false;
 
     selectable.forEach((opt, i) => {
-      if (opt.isCustom) {
+      if (opt.isCustom || opt.isMoveScope) {
         if (!renderedCustomDivider) {
           renderedCustomDivider = true;
           const div = document.createElement("div");
           div.className = "folder-dropdown-divider";
           el.folderDropdownMenu.appendChild(div);
+        }
+
+        if (opt.isMoveScope) {
+          const moveBtn = document.createElement("button");
+          moveBtn.type = "button";
+          moveBtn.className = "folder-dropdown-item is-move";
+          if (i === safeIdx) moveBtn.classList.add("is-highlighted");
+          moveBtn.setAttribute("role", "option");
+          moveBtn.textContent = opt.targetScope === "maps" ? t("folderMoveToMaps") : t("folderMoveToAircraft");
+          moveBtn.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            delete inputEl.dataset.customMode;
+            inputEl.placeholder = opt.targetScope === "maps" ? t("folderPlaceholderMaps") : t("folderPlaceholder");
+            commitValue(opt.targetScope === "maps" ? getDefaultMapTarget() : "");
+            closeFolderDropdown();
+            inputEl.blur();
+          });
+          el.folderDropdownMenu.appendChild(moveBtn);
+          return;
         }
 
         const isMapCustom = opt.customKind === "map";
@@ -3715,20 +3836,6 @@
         return;
       }
 
-      if (!opt.isGlobal && !opt.isMap && !renderedAircraftHeader) {
-        renderedAircraftHeader = true;
-        const sec = document.createElement("div");
-        sec.className = "folder-dropdown-section";
-        sec.textContent = t("folderSectionAircraft");
-        el.folderDropdownMenu.appendChild(sec);
-      } else if (opt.isMap && !renderedMapHeader) {
-        renderedMapHeader = true;
-        const sec = document.createElement("div");
-        sec.className = "folder-dropdown-section";
-        sec.textContent = t("folderSectionMaps");
-        el.folderDropdownMenu.appendChild(sec);
-      }
-
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `folder-dropdown-item${opt.isMap ? " is-map" : ""}`;
@@ -3752,7 +3859,7 @@
       btn.addEventListener("mousedown", (e) => {
         e.preventDefault();
         delete inputEl.dataset.customMode;
-        inputEl.placeholder = t("folderPlaceholder");
+        inputEl.placeholder = isMapScope ? t("folderPlaceholderMaps") : t("folderPlaceholder");
         commitValue(opt.value);
         closeFolderDropdown();
         inputEl.blur();
@@ -3778,7 +3885,8 @@
 
   function openFolderDropdown(ctx, query = "") {
     const { kb } = ctx;
-    const items = filterFolderOptions(query);
+    const kbScope = getKbListScope(kb);
+    const items = filterFolderOptions(query, kbScope);
     let initialIdx = 0;
     if (!query) {
       const curIdx = items.findIndex((opt) => opt.value === (kb.targetFolder || ""));
@@ -3799,12 +3907,27 @@
 
   function renderTable() {
     closeFolderDropdown();
+    const isMapsTab = state.listTab === "maps";
+    const aircraftKbs = state.kneeboards.filter((k) => getKbListScope(k) === "aircraft");
+    const mapsKbs = state.kneeboards.filter((k) => getKbListScope(k) === "maps");
+
+    if (el.tabAircraftCount) el.tabAircraftCount.textContent = `(${aircraftKbs.length})`;
+    if (el.tabMapsCount) el.tabMapsCount.textContent = `(${mapsKbs.length})`;
+    if (el.thKbCol) {
+      el.thKbCol.textContent = isMapsTab ? t("thZip") : "KB";
+      el.thKbCol.title = isMapsTab ? t("thZipTitle") : t("thKbTitle");
+    }
+
+    const scopedKbs = isMapsTab ? mapsKbs : aircraftKbs;
     const query = state.searchQuery.trim().toLowerCase();
-    const activeCount = state.kneeboards.filter((k) => k.enabled).length;
-    el.kbCounter.textContent = t("kbCounter", { active: activeCount, total: state.kneeboards.length });
+    const activeCount = scopedKbs.filter((k) => k.enabled).length;
+    el.kbCounter.textContent = t(isMapsTab ? "kbCounterMaps" : "kbCounter", {
+      active: activeCount,
+      total: scopedKbs.length
+    });
     updateTrashBadge();
 
-    const visible = state.kneeboards.filter((kb) => {
+    const visible = scopedKbs.filter((kb) => {
       if (!query) return true;
       return (
         kb.name.toLowerCase().includes(query) ||
@@ -3821,7 +3944,7 @@
       td.style.textAlign = "center";
       td.style.padding = "24px 12px";
       td.style.color = "var(--text-muted)";
-      td.textContent = t("emptyTable");
+      td.textContent = isMapsTab && !query && scopedKbs.length === 0 ? t("emptyTableMaps") : t("emptyTable");
       tr.appendChild(td);
       el.kbTableBody.appendChild(tr);
       return;
@@ -3836,6 +3959,7 @@
       tr.addEventListener("click", (e) => {
         if (e.target.closest("input")) return;
         state.selectedId = kb.id;
+        rememberSelectedForTab(kb);
         saveState();
         renderTable();
         renderEditor();
@@ -3868,8 +3992,8 @@
       folderInput.type = "text";
       folderInput.className = "target-folder-input";
       folderInput.value = kb.targetFolder || "";
-      folderInput.placeholder = t("folderPlaceholder");
-      folderInput.title = t("folderTitle");
+      folderInput.placeholder = isMapsTab ? t("folderPlaceholderMaps") : t("folderPlaceholder");
+      folderInput.title = isMapsTab ? t("folderTitleMaps") : t("folderTitle");
       folderInput.autocomplete = "off";
 
       const toggleBtn = document.createElement("button");
@@ -3883,6 +4007,7 @@
       const selectRowWithoutRerender = () => {
         if (state.selectedId === kb.id) return;
         state.selectedId = kb.id;
+        rememberSelectedForTab(kb);
         saveState();
         el.kbTableBody.querySelector("tr.selected")?.classList.remove("selected");
         tr.classList.add("selected");
@@ -3895,6 +4020,18 @@
         if (nextVal === prevVal) return;
         kb.targetFolder = nextVal;
         kb.updatedAt = Date.now();
+        const nextScope = getKbListScope(kb);
+        state.selectedId = kb.id;
+        rememberSelectedForTab(kb);
+        if (nextScope !== state.listTab) {
+          state.listTab = nextScope;
+          try {
+            localStorage.setItem(STORAGE_KEYS.LIST_TAB, nextScope);
+          } catch {
+            // Ignore
+          }
+          renderTable();
+        }
         saveState();
         updateDcsStatusUi();
         if (state.selectedId === kb.id && kb.mode === "text") {
@@ -3973,6 +4110,15 @@
         } else if (e.key === "Enter") {
           e.preventDefault();
           const chosen = items[activeFolderDropdown.highlightIndex];
+          if (chosen?.isMoveScope) {
+            delete folderInput.dataset.customMode;
+            folderInput.placeholder =
+              chosen.targetScope === "maps" ? t("folderPlaceholderMaps") : t("folderPlaceholder");
+            commitFolderValue(chosen.targetScope === "maps" ? getDefaultMapTarget() : "");
+            closeFolderDropdown();
+            folderInput.blur();
+            return;
+          }
           if (chosen?.isCustom) {
             if (chosen.hasPresetValue) {
               commitFolderValue(chosen.customValue);
@@ -4005,12 +4151,13 @@
           return;
         }
         if (activeFolderDropdown?.inputEl === folderInput) {
-          const fixedOnly = (activeFolderDropdown.filteredItems || []).filter((it) => !it.isCustom);
+          const kbScope = getKbListScope(kb);
+          const fixedOnly = (activeFolderDropdown.filteredItems || []).filter((it) => !it.isCustom && !it.isMoveScope);
           const raw = folderInput.value.trim();
           const resolved =
             raw && fixedOnly.length === 1
               ? fixedOnly[0].value
-              : resolveFixedFolderValue(folderInput.value, kb.targetFolder);
+              : resolveFixedFolderValue(folderInput.value, kb.targetFolder, kbScope);
           commitFolderValue(resolved);
           closeFolderDropdown();
         }
@@ -4019,7 +4166,7 @@
       toggleBtn.addEventListener("mousedown", (e) => {
         e.preventDefault();
         delete folderInput.dataset.customMode;
-        folderInput.placeholder = t("folderPlaceholder");
+        folderInput.placeholder = isMapsTab ? t("folderPlaceholderMaps") : t("folderPlaceholder");
         selectRowWithoutRerender();
         if (activeFolderDropdown?.inputEl === folderInput) {
           closeFolderDropdown();
@@ -4032,7 +4179,7 @@
       comboWrap.append(folderInput, toggleBtn);
       tdFolder.appendChild(comboWrap);
 
-      // Colonne 3 : KB (case à cocher)
+      // Colonne 3 : KB (Saved Games) ou ZIP (Maps OvGME)
       const tdKb = document.createElement("td");
       tdKb.className = "col-kb";
       const isMapZipMode = isMapTargetFolder(kb.targetFolder);
@@ -4060,13 +4207,6 @@
       });
 
       checkWrap.appendChild(checkbox);
-      if (isMapZipMode) {
-        const zipTag = document.createElement("span");
-        zipTag.className = "kb-zip-tag";
-        zipTag.textContent = "ZIP";
-        zipTag.title = t("kbMapZipCheckboxTitle");
-        checkWrap.appendChild(zipTag);
-      }
       tdKb.appendChild(checkWrap);
       tr.append(tdName, tdFolder, tdKb);
       el.kbTableBody.appendChild(tr);
@@ -4080,7 +4220,7 @@
     const newKb = {
       id: createId(),
       name: t("newKbName", { n: state.kneeboards.length + 1 }),
-      targetFolder: "",
+      targetFolder: state.listTab === "maps" ? getDefaultMapTarget() : "",
       enabled: false,
       mode: "text",
       columns: 2,
@@ -4095,6 +4235,7 @@
 
     state.kneeboards.unshift(newKb);
     state.selectedId = newKb.id;
+    rememberSelectedForTab(newKb);
     saveState();
     renderTable();
     renderEditor();
@@ -4171,7 +4312,10 @@
 
     state.trash = [trashEntry, ...state.trash.filter((item) => item.id !== kb.id)].slice(0, MAX_TRASH);
     state.kneeboards.splice(idx, 1);
-    state.selectedId = state.kneeboards[Math.min(idx, state.kneeboards.length - 1)]?.id || null;
+    const sameTabAfterDelete = state.kneeboards.filter((k) => getKbListScope(k) === state.listTab);
+    const nextSel = sameTabAfterDelete[0] || null;
+    state.selectedId = nextSel ? nextSel.id : null;
+    rememberSelectedForTab(nextSel);
 
     saveState();
     if (state.dcsDirHandle) {
@@ -4204,6 +4348,13 @@
     const insertIdx = Math.max(0, Math.min(originalIndex ?? 0, state.kneeboards.length));
     state.kneeboards.splice(insertIdx, 0, restoredKb);
     state.selectedId = restoredKb.id;
+    state.listTab = getKbListScope(restoredKb);
+    rememberSelectedForTab(restoredKb);
+    try {
+      localStorage.setItem(STORAGE_KEYS.LIST_TAB, state.listTab);
+    } catch {
+      // Ignore
+    }
 
     saveState();
     updateDcsStatusUi();
@@ -4388,10 +4539,18 @@
       ((kb.colLeft && kb.colLeft.trim()) || (kb.colRight && kb.colRight.trim()));
 
     if (!kb || (hasTextContent && !kb.imageDataUrl)) {
+      const defaultFolder =
+        state.listTab === "maps"
+          ? isMapTargetFolder(kb?.targetFolder)
+            ? kb.targetFolder
+            : getDefaultMapTarget()
+          : kb?.targetFolder && !isMapTargetFolder(kb.targetFolder)
+            ? kb.targetFolder
+            : "";
       kb = {
         id: createId(),
         name: suggestedName || `Image ${state.kneeboards.length + 1}`,
-        targetFolder: kb?.targetFolder || "",
+        targetFolder: defaultFolder,
         enabled: false,
         mode: "image",
         sheetTheme: "gray",
@@ -4404,6 +4563,7 @@
       };
       state.kneeboards.unshift(kb);
       state.selectedId = kb.id;
+      rememberSelectedForTab(kb);
     } else {
       recordDiscreteChange(kb);
       kb.mode = "image";
@@ -4443,13 +4603,14 @@
     }
 
     // Crée une planchette dédiée par image sélectionnée
+    const defaultFolder = state.listTab === "maps" ? getDefaultMapTarget() : "";
     for (const file of imageFiles) {
       const baseName = file.name.replace(/\.[^.]+$/, "") || file.name;
       const dataUrl = await readBlobAsDataUrl(file);
       const kb = {
         id: createId(),
         name: baseName,
-        targetFolder: "",
+        targetFolder: defaultFolder,
         enabled: false,
         mode: "image",
         sheetTheme: "gray",
@@ -4463,6 +4624,7 @@
       };
       state.kneeboards.unshift(kb);
       state.selectedId = kb.id;
+      rememberSelectedForTab(kb);
     }
     saveState();
     renderTable();
@@ -5440,12 +5602,23 @@
     }
     const samples = createSampleKneeboards().map((s) => ({ ...s, id: createId() }));
     state.kneeboards = [...samples, ...state.kneeboards];
+    state.listTab = "aircraft";
     state.selectedId = samples[0].id;
+    rememberSelectedForTab(samples[0]);
+    try {
+      localStorage.setItem(STORAGE_KEYS.LIST_TAB, "aircraft");
+    } catch {
+      // Ignore
+    }
     saveState();
+    updateDcsStatusUi();
     renderTable();
     renderEditor();
     showToast(t("toastSamplesAdded"), "success");
   });
+
+  el.btnTabAircraft?.addEventListener("click", () => setListTab("aircraft"));
+  el.btnTabMaps?.addEventListener("click", () => setListTab("maps"));
 
   el.btnLangToggle.addEventListener("click", () => {
     applyLanguage(state.lang === "fr" ? "en" : "fr", true);
