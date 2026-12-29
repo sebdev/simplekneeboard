@@ -8,11 +8,12 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ## À faire — Prioritaire
 
 - [ ] *(Ajoute ici tes prochaines priorités…)*
+- [ ] possibilité de copier un kneeboard (utile pour les déclinaisons d'un même appareil)
 ---
 
 ## Idées / Évolutions futures (Backlog)
 
-- [ ] import d'un fichier pdf : création d'une planchette par page
+- [ ] import d'un fichier pdf : création d'une planchette par page avec choix des pages optionnel  et pour défaut toutes les pages
 - [ ] Créer un favicon personnalisé lié à DCS World
 - [ ] Redesign complet du site inspiré du site officiel DCS World
 - [ ] ajout d un lien ko-fi
@@ -39,7 +40,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ### Images, Formats & Appareils DCS
 - [x] Support des kneeboards spécifiques aux **maps DCS** dans un onglet dédié **`Maps (OvGME)`** (séparé de **`Appareils / Global`**) avec export **`Maps .zip`** (`SimpleKB-Maps.zip` conforme à `GME_ZipIsValidMod` d'**OvGME** : `SimpleKB-Maps/Mods/terrains/<Map>/Kneeboard/*.png` + `README.txt`/`VERSION.txt`, 14 maps prédéfinies + map personnalisée, tutoriel dédié séparé dans l'app et [OVGME.md](OVGME.md))
 - [x] Passage du rendu global au format `1024 × 1536 px` (`2:3`) pour tous les kneeboards (export PNG et aperçus visuel/image)
-- [x] Liste déroulante `Target Folder` à valeurs fixes avec autocomplétion (`GLOBAL` + 18 appareils DCS) et option **Dossier personnalisé…** en bas de liste
+- [x] Liste déroulante `Target Folder` à valeurs fixes avec autocomplétion (`GLOBAL` + 71 appareils DCS : Full Fidelity, FC/FC 2024, Warbirds, entraîneurs, hélicoptères, cargo) et option **Dossier personnalisé…** en bas de liste
 - [x] Boutons **Importer une image** / **Remplacer l'image** directement dans la zone centrale du mode Image
 - [x] Ajout du **F-104G Starfighter** (`F-104G`) dans la liste des dossiers DCS suggérés (`02503e5`)
 - [x] Nommage automatique des planchettes importées à partir du nom de fichier image (`fda10f4`)

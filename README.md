@@ -20,7 +20,7 @@ Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur r
 - **Export `Maps .zip` *(OvGME — Maps)*** : pour les planchettes spécifiques à une map (`map:Syria`, `map:Caucasus`, etc.), cochez leur case **ZIP** et cliquez sur **`Maps .zip`** pour générer `SimpleKB-Maps.zip` compatible **OvGME** — voir le guide dédié **[OVGME.md](OVGME.md)**.
 - **Dossiers cibles (`Target Folder`)** :
   - Laissez vide pour une planchette **Global** (visible dans tous les appareils).
-  - Choisissez un **appareil** (`A-10C_2`, `A-10C`, `AH-64D_BLK_II`, `AV8BNA`, `CH-47Fbl1`, `F-104G`, `F-14B`, `F-15ESE`, `F-16C_50`, `F-4E-45MC`, `FA-18C_hornet`, `JF-17`, `Ka-50_3`, `M-2000C`, `Mi-24P`, `Mirage-F1CE`, `OH58D`, `UH-1H`), une **map** (`map:Afghanistan`, `map:Caucasus`, `map:Falklands`, `map:GermanyCW`, `map:Iraq`, `map:Kola`, `map:MarianaIslands`, `map:MarianaIslandsWWII`, `map:Nevada`, `map:Normandy`, `map:PersianGulf`, `map:Sinai`, `map:Syria`, `map:TheChannel`), ou saisissez un dossier personnalisé en bas de liste.
+  - Choisissez parmi **71 appareils DCS** (modules *Full Fidelity*, *Flaming Cliffs* / *FC 2024*, *Warbirds*, entraîneurs et hélicoptères : `FA-18C_hornet`, `F-16C_50`, `F-14A-135-GR` / `F-14B`, `F-15ESE`, `F-4E-45MC`, `A-10C_2`, `AJS37`, `M-2000C`, `Mirage-F1CE/EE/BE`, `MiG-21bis`, `MiG-29 Fulcrum`, `Su-25T`, `Su-27`, `AH-64D_BLK_II`, `CH-47Fbl1`, `OH58D`, `C-130J-30`, etc.), une **map** (`map:Afghanistan`, `map:Caucasus`, `map:Falklands`, `map:GermanyCW`, `map:Iraq`, `map:Kola`, `map:MarianaIslands`, `map:MarianaIslandsWWII`, `map:Nevada`, `map:Normandy`, `map:PersianGulf`, `map:Sinai`, `map:Syria`, `map:TheChannel`), ou saisissez un dossier personnalisé en bas de liste.
 
 ---
 
