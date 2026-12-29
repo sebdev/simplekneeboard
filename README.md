@@ -4,6 +4,7 @@ Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur r
 
 - **Application en ligne (GitHub Pages)** : https://sebdev.github.io/simplekneeboard/
 - **Dépôt GitHub** : https://github.com/sebdev/simplekneeboard
+- **Tutoriel OvGME (Maps)** : [OVGME.md](OVGME.md)
 - **Feuille de route** : [ROADMAP.md](ROADMAP.md)
 - **Licence** : [MIT](LICENSE)
 
@@ -11,15 +12,15 @@ Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur r
 
 ## Fonctionnalités principales
 
-### 1. Liaison directe avec votre dossier DCS World
-- **Bouton `Dossier DCS`** *(nécessite Chrome ou Edge via l'API File System Access)* : sélectionnez votre dossier DCS local (ex. `Saved Games\DCS` ou `Saved Games\DCS.openbeta`). SimpleKB se place automatiquement dans le sous-dossier `Kneeboard` (ou le crée s'il n'existe pas).
-- **Synchronisation automatique** :
-  - Cochez la case **KB** dans le tableau de droite (ou cliquez sur **Enregistrer** / `Ctrl+S`) pour générer le PNG et l'écrire directement dans le bon sous-dossier DCS.
-  - Décochez **KB** pour retirer le fichier PNG correspondant du dossier DCS.
+### 1. Liaison directe avec vos dossiers DCS World
+- **Bouton `Dossier DCS`** *(nécessite Chrome ou Edge via l'API File System Access)* : sélectionnez votre dossier utilisateur DCS local (ex. `Saved Games\DCS` ou `Saved Games\DCS.openbeta`). SimpleKB se place automatiquement dans le sous-dossier `Kneeboard` (ou le crée s'il n'existe pas).
+- **Synchronisation automatique (Appareils & Global)** :
+  - Cochez la case **KB** dans le tableau de droite (ou cliquez sur **Enregistrer** / `Ctrl+S`) pour générer le PNG et l'écrire directement dans `Saved Games\...\Kneeboard`.
+  - Décochez **KB** pour retirer le fichier PNG correspondant du dossier `Saved Games`.
+- **Export `Maps .zip` *(OvGME — Maps)*** : pour les planchettes spécifiques à une map (`map:Syria`, `map:Caucasus`, etc.), cochez leur case **ZIP** et cliquez sur **`Maps .zip`** pour générer `SimpleKB-Maps.zip` compatible **OvGME** — voir le guide dédié **[OVGME.md](OVGME.md)**.
 - **Dossiers cibles (`Target Folder`)** :
   - Laissez vide pour une planchette **Global** (visible dans tous les appareils).
-  - Choisissez ou saisissez librement un dossier d'appareil DCS. Dossiers proposés par défaut :
-    `A-10C_2`, `A-10C`, `AH-64D_BLK_II`, `AV8BNA`, `CH-47Fbl1`, `F-104G`, `F-14B`, `F-15ESE`, `F-16C_50`, `F-4E-45MC`, `FA-18C_hornet`, `JF-17`, `Ka-50_3`, `M-2000C`, `Mi-24P`, `Mirage-F1CE`, `OH58D`, `UH-1H`.
+  - Choisissez un **appareil** (`A-10C_2`, `A-10C`, `AH-64D_BLK_II`, `AV8BNA`, `CH-47Fbl1`, `F-104G`, `F-14B`, `F-15ESE`, `F-16C_50`, `F-4E-45MC`, `FA-18C_hornet`, `JF-17`, `Ka-50_3`, `M-2000C`, `Mi-24P`, `Mirage-F1CE`, `OH58D`, `UH-1H`), une **map** (`map:Afghanistan`, `map:Caucasus`, `map:Falklands`, `map:GermanyCW`, `map:Iraq`, `map:Kola`, `map:MarianaIslands`, `map:MarianaIslandsWWII`, `map:Nevada`, `map:Normandy`, `map:PersianGulf`, `map:Sinai`, `map:Syria`, `map:TheChannel`), ou saisissez un dossier personnalisé en bas de liste.
 
 ---
 

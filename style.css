@@ -250,6 +250,23 @@ body {
   max-width: 240px;
 }
 
+.dcs-install-notice {
+  background: var(--primary-soft);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: var(--accent);
+}
+
+.dcs-install-notice .dcs-sync-link-btn {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.16);
+  color: var(--accent);
+}
+
+.dcs-install-notice .dcs-sync-link-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 .status-dot {
   width: 8px;
   height: 8px;
@@ -298,6 +315,13 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.dcs-notice-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .dcs-sync-link-btn {
@@ -1433,7 +1457,7 @@ body {
 
 .kb-table th.col-kb,
 .kb-table td.col-kb {
-  width: 48px;
+  width: 56px;
   text-align: center;
 }
 
@@ -1598,6 +1622,20 @@ body {
 
 .folder-dropdown-item.is-custom {
   color: var(--accent);
+}
+
+.folder-dropdown-section {
+  padding: 5px 8px 3px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.folder-dropdown-item.is-map .folder-dropdown-code {
+  color: var(--accent);
+}
   font-weight: 600;
 }
 
@@ -1606,6 +1644,27 @@ body {
   height: 17px;
   accent-color: var(--success);
   cursor: pointer;
+}
+
+.kb-checkbox.is-zip-mode {
+  accent-color: var(--accent);
+}
+
+.kb-check-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1;
+}
+
+.kb-zip-tag {
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  opacity: 0.9;
 }
 
 .list-footer {
@@ -1786,7 +1845,8 @@ body {
   margin-bottom: 8px;
 }
 
-.help-section ul {
+.help-section ul,
+.help-section ol {
   padding-left: 18px;
   display: flex;
   flex-direction: column;
@@ -1795,8 +1855,20 @@ body {
   font-size: 0.84rem;
 }
 
-.help-section ul ul {
+.help-section ul ul,
+.help-section ol ul {
   margin-top: 4px;
+}
+
+.help-section a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.help-section a:hover {
+  color: var(--primary);
 }
 
 .help-section code {
@@ -1840,6 +1912,59 @@ body {
 
 .modal-dialog-sm {
   max-width: 560px;
+}
+
+.modal-dialog-md {
+  max-width: 640px;
+}
+
+.ovgme-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+}
+
+.ovgme-links-bar a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ovgme-links-bar a:hover {
+  color: var(--primary);
+}
+
+.ovgme-tip {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.help-inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.help-inline-link-btn:hover {
+  color: var(--primary);
 }
 
 .trash-header-actions {

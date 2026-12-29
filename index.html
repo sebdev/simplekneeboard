@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=43" />
+  <link rel="stylesheet" href="style.css?v=50" />
 </head>
 <body>
   <div class="app-shell">
@@ -300,6 +300,13 @@
             <span class="dcs-sync-notice-text" data-i18n="dcsSyncNoticeText">Dossier DCS non fourni — synchro PNG inactive</span>
             <button type="button" id="btnLinkDcsInline" class="dcs-sync-link-btn" data-i18n="btnLinkDcsNow" data-i18n-title="dcsDirTitle" title="Lier votre dossier DCS (ex: Saved Games\DCS) — le dossier Kneeboard est créé/utilisé automatiquement">Lier</button>
           </div>
+          <div class="dcs-sync-notice dcs-install-notice hidden" id="dcsInstallSyncNotice" data-i18n-title="dcsInstallSyncNoticeTitle" title="Pour les Maps, la case KB (ZIP) sélectionne les fiches incluses dans SimpleKB-Maps.zip pour OvGME">
+            <span class="dcs-sync-notice-text" data-i18n="dcsInstallSyncNoticeText">Maps cochées → incluses dans SimpleKB-Maps.zip (OvGME)</span>
+            <div class="dcs-notice-actions">
+              <button type="button" id="btnMapsHelpInline" class="dcs-sync-link-btn" data-i18n="btnMapsTuto" data-i18n-title="mapsTutoTitle" title="Ouvrir le tutoriel OvGME et mise à jour des kneeboards Maps">Tuto</button>
+              <button type="button" id="btnExportMapsZipInline" class="dcs-sync-link-btn" data-i18n="btnMapsZipShort" data-i18n-title="exportMapsZipTitle" title="Télécharger SimpleKB-Maps.zip au format Mod-Archive OvGME (SimpleKB-Maps\Mods\terrains\&lt;Map&gt;\Kneeboard\*.png)">Maps .zip</button>
+            </div>
+          </div>
         </div>
 
         <div class="table-container">
@@ -308,7 +315,7 @@
               <tr>
                 <th data-i18n-title="thNameTitle" title="Nom de la planchette (cliquez sur une ligne pour l'ouvrir)">Kneeboard Name</th>
                 <th data-i18n-title="thFolderTitle" title="Dossier appareil dans DCS\Kneeboard (laisser vide pour Global)">Target Folder</th>
-                <th class="col-kb" data-i18n-title="thKbTitle" title="Cocher pour activer et générer automatiquement le PNG dans le dossier DCS">KB</th>
+                <th class="col-kb" data-i18n-title="thKbTitle" title="Cocher pour synchroniser dans DCS (Appareils/Global) ou inclure dans SimpleKB-Maps.zip (Maps)">KB</th>
               </tr>
             </thead>
             <tbody id="kbTableBody"></tbody>
@@ -320,12 +327,14 @@
             <button type="button" id="btnExportJson" class="link-btn" data-i18n="btnSaveJson" data-i18n-title="saveJsonTitle" title="Télécharger une sauvegarde complète de toutes vos fiches (.json)">Sauvegarder .json</button>
             <span class="footer-sep" aria-hidden="true">•</span>
             <button type="button" id="btnImportJson" class="link-btn" data-i18n="btnLoadJson" data-i18n-title="loadJsonTitle" title="Restaurer vos fiches depuis un fichier .json">Charger .json</button>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <button type="button" id="btnExportMapsZip" class="link-btn" data-i18n="btnMapsZipShort" data-i18n-title="exportMapsZipTitle" title="Télécharger SimpleKB-Maps.zip au format Mod-Archive OvGME (SimpleKB-Maps\Mods\terrains\&lt;Map&gt;\Kneeboard\*.png)">Maps .zip</button>
             <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
           </div>
           <div class="footer-right">
             <button type="button" id="btnResetSamples" class="link-btn muted-link" data-i18n="btnSamples" data-i18n-title="samplesTitle" title="Réinjecter les fiches d'exemple">Exemples</button>
             <span class="footer-sep" aria-hidden="true">•</span>
-            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b17</span>
+            <span class="build-version" data-i18n-title="buildTitle" title="Version et numéro de build">v1.0 · b25</span>
           </div>
         </div>
       </aside>
@@ -345,11 +354,11 @@
 
       <div class="modal-body" id="helpModalBody">
         <section class="help-section">
-          <h3>1. Lier votre dossier DCS</h3>
+          <h3>1. Lier vos dossiers DCS</h3>
           <ul>
-            <li>Cliquez sur <strong>Dossier DCS</strong> dans la barre du haut et sélectionnez votre dossier local (généralement <code>Saved Games\DCS</code> ou <code>Saved Games\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé si besoin.</li>
-            <li>Dans le tableau de droite, renseignez <strong>Target Folder</strong> : laissez <em>vide</em> pour une planchette <strong>Global</strong> (tous appareils), ou choisissez/saisissez un sous-dossier appareil (ex. <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
-            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) : l'image PNG est générée et écrite directement dans le bon sous-dossier de <code>Kneeboard</code>. Décocher <strong>KB</strong> retire le PNG correspondant.</li>
+            <li><strong>Appareils &amp; Global — <code>Dossier DCS</code></strong> : sélectionnez votre dossier utilisateur local (généralement <code>Saved Games\DCS</code> ou <code>Saved Games\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé.</li>
+            <li><strong>Maps — <code>Maps .zip</code> (OvGME)</strong> : pour les planchettes spécifiques à une map (ex. <code>map:Syria</code>, <code>map:Caucasus</code>), cochez leur case <strong>ZIP</strong> et cliquez sur <strong>Maps .zip</strong> (en bas à droite) pour télécharger <code>SimpleKB-Maps.zip</code> au format Mod-Archive <strong>OvGME</strong> (dossier racine <code>SimpleKB-Maps/Mods/terrains/&lt;Map&gt;/Kneeboard/*.png</code> + <code>README.txt</code> + <code>VERSION.txt</code> ; si Windows ajoute <code>(1)</code>, renommez en <code>SimpleKB-Maps.zip</code>).</li>
+            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) pour synchroniser les planchettes Global / Appareils dans <code>Saved Games\...\Kneeboard</code>.</li>
           </ul>
         </section>
 
@@ -397,6 +406,20 @@
     </div>
   </div>
 
+  <!-- Modale Tutoriel OvGME (Maps) -->
+  <div class="modal-backdrop hidden" id="ovgmeModal" role="dialog" aria-modal="true" aria-labelledby="ovgmeModalTitle">
+    <div class="modal-dialog modal-dialog-md">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="ovgmeModalTitle" data-i18n="ovgmeModalTitle">Tutoriel OvGME — Kneeboards Maps</h2>
+          <p data-i18n="ovgmeModalSubtitle">Installer et mettre à jour vos planchettes de terrain dans DCS World</p>
+        </div>
+        <button type="button" id="btnCloseOvgme" class="btn btn-icon" data-i18n-title="closeHelpTitle" aria-label="Fermer le tutoriel" title="Fermer (Échap)">✕</button>
+      </div>
+      <div class="modal-body" id="ovgmeModalBody"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop hidden" id="trashModal" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
     <div class="modal-dialog modal-dialog-sm">
       <div class="modal-header">
@@ -417,6 +440,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=43"></script>
+  <script src="app.js?v=51"></script>
 </body>
 </html>

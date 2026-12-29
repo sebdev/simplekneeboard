@@ -32,6 +32,8 @@
       btnReactivateDcsNow: "Réactiver",
       btnLinkDcsAction: "Lier Dossier DCS",
       btnReactivateDcsAction: "Réactiver Dossier DCS",
+      dcsInstallSyncNoticeText: "Maps cochées → incluses dans SimpleKB-Maps.zip (OvGME)",
+      dcsInstallSyncNoticeTitle: "Pour les Maps, la case KB (ZIP) sélectionne les fiches incluses dans SimpleKB-Maps.zip (OvGME) sans modifier directement le dossier du jeu",
       btnNew: "Nouveau",
       newTitle: "Créer une nouvelle planchette",
       btnSave: "Enregistrer",
@@ -123,10 +125,11 @@
       searchTitle: "Rechercher par nom de planchette ou dossier appareil (ex: F-16, global)",
       thNameTitle: "Nom de la planchette (cliquez sur une ligne pour l'ouvrir)",
       thFolderTitle: "Dossier appareil dans DCS\\Kneeboard (laisser vide pour Global)",
-      thKbTitle: "Cocher pour activer et générer automatiquement le PNG dans le dossier DCS",
+      thKbTitle: "Cocher pour synchroniser dans DCS (Appareils/Global) ou inclure dans SimpleKB-Maps.zip (Maps)",
       badgeTxtTitle: "Planchette Texte / Visuel",
       badgeImgTitle: "Planchette Image",
       kbCheckboxTitle: "Activer / désactiver la génération du PNG dans le dossier DCS",
+      kbMapZipCheckboxTitle: "Inclure / exclure dans SimpleKB-Maps.zip (OvGME) — décocher n'efface pas directement les fichiers dans C:\\Program Files (mettez à jour dans OvGME)",
       btnSaveJson: "Sauvegarder .json",
       saveJsonTitle: "Télécharger une sauvegarde complète de toutes vos fiches (.json)",
       btnLoadJson: "Charger .json",
@@ -142,13 +145,18 @@
       kbCounter: "{active}/{total} actives",
       emptyTable: "Aucune planchette trouvée.",
       folderPlaceholder: "Global (vide)",
-      folderTitle: "Choisir ou filtrer un dossier DCS fixe (vide = Global)",
-      folderDropdownToggleTitle: "Afficher tous les dossiers DCS disponibles",
+      folderTitle: "Choisir ou filtrer un dossier DCS (appareil dans Saved Games ou map dans SimpleKB-Maps.zip)",
+      folderDropdownToggleTitle: "Afficher tous les appareils et maps DCS disponibles",
+      folderSectionAircraft: "Appareils (Saved Games)",
+      folderSectionMaps: "Maps (OvGME .zip)",
       folderGlobalOptionLabel: "Global (racine Kneeboard)",
-      folderCustomOptionLabel: "+ Dossier personnalisé…",
-      folderCustomOptionWithVal: "+ Dossier personnalisé : « {val} »",
-      folderCustomPlaceholder: "Saisir un dossier (ex: Su-25T)...",
-      folderNoMatch: "Aucun appareil prédéfini",
+      folderCustomOptionLabel: "+ Dossier appareil personnalisé…",
+      folderCustomOptionWithVal: "+ Appareil personnalisé : « {val} »",
+      folderCustomMapOptionLabel: "+ Dossier map personnalisé…",
+      folderCustomMapOptionWithVal: "+ Map personnalisée : « {val} »",
+      folderCustomPlaceholder: "Dossier appareil (ex: Su-25T)...",
+      folderCustomMapPlaceholder: "Dossier map (ex: Syria)...",
+      folderNoMatch: "Aucun appareil ou map prédéfini",
       enableAria: "Activer {name}",
       missingInlineImg: "[Image introuvable : {id}]",
       imageMeta: "Source : {srcW} × {srcH} px → Rendu : {fitW} × {fitH} px (page {pageW} × {pageH})",
@@ -186,6 +194,60 @@
       toastKbCreated: "Nouvelle planchette créée.",
       toastSavedWithDcs: "« {name} » enregistrée (local + {file}).",
       toastSavedLocalActiveNoDcs: "« {name} » enregistrée dans le navigateur uniquement (aucun dossier DCS fourni — PNG non écrit dans DCS).",
+      toastMapIncludedZip: "« {name} » incluse dans SimpleKB-Maps.zip (cliquez sur Exporter .zip pour OvGME).",
+      toastMapExcludedZip: "« {name} » exclue de SimpleKB-Maps.zip — désactivez/mettez à jour le mod dans OvGME pour la retirer de DCS.",
+      toastMapSavedZip: "« {name} » enregistrée (incluse dans SimpleKB-Maps.zip pour OvGME).",
+      btnMapsZipShort: "Maps .zip",
+      btnMapsTuto: "Tuto",
+      mapsTutoTitle: "Ouvrir le tutoriel OvGME (lien de téléchargement et mise à jour des Maps)",
+      ovgmeModalTitle: "Tutoriel OvGME — Kneeboards Maps",
+      ovgmeModalSubtitle: "Installer et mettre à jour vos planchettes de terrain dans DCS World",
+      ovgmeModalHtml: `
+        <div class="ovgme-links-bar">
+          <strong>Télécharger OvGME (v1.7.4) :</strong>
+          <a href="https://github.com/Have-Purple/ovgme/releases/tag/1.7.4" target="_blank" rel="noopener noreferrer">GitHub officiel</a>
+          <span>•</span>
+          <a href="https://github.com/jweisner/ovgme/releases/tag/v1.7.4" target="_blank" rel="noopener noreferrer">Miroir</a>
+          <span>•</span>
+          <a href="https://wiki.hoggitworld.com/view/OVGME" target="_blank" rel="noopener noreferrer">Guide Hoggit Wiki</a>
+        </div>
+        <section class="help-section">
+          <h3>1. Configurer OvGME (une seule fois)</h3>
+          <ol>
+            <li>Lancez <strong>OvGME en tant qu'Administrateur</strong> (si DCS est dans <code>C:\\Program Files</code>).</li>
+            <li>Créez une config dédiée (<em>Config → New</em>) :
+              <ul>
+                <li><strong>Configuration title</strong> : ex. <code>DCS Install (Maps)</code></li>
+                <li><strong>Root folder</strong> : votre dossier d'installation DCS (ex. <code>C:\\Program Files\\Eagle Dynamics\\DCS World</code>)</li>
+                <li><strong>Mods folder</strong> : un dossier séparé pour stocker vos mods (ex. <code>C:\\DCS-Mods\\MainFolder</code>)</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+        <section class="help-section">
+          <h3>2. Installer vos kneeboards Maps</h3>
+          <ol>
+            <li>Dans SimpleKB, choisissez une map dans <strong>Target Folder</strong> (ex. <code>map:Syria</code>) et cochez sa case <strong>ZIP</strong>.</li>
+            <li>Cliquez sur <strong>Maps .zip</strong> pour télécharger <code>SimpleKB-Maps.zip</code> (gardez exactement ce nom, sans <code>(1)</code>).</li>
+            <li>Placez <code>SimpleKB-Maps.zip</code> dans votre <em>Mods folder</em> OvGME, cliquez sur <strong>Refresh</strong> puis <strong>Enable</strong>.</li>
+          </ol>
+        </section>
+        <section class="help-section">
+          <h3>3. Mettre à jour, modifier ou retirer des kneeboards</h3>
+          <ol>
+            <li>Dans <strong>OvGME</strong>, cliquez d'abord sur <strong>Disable</strong> sur <code>SimpleKB-Maps</code> (retire les anciens PNG).</li>
+            <li>Dans <strong>SimpleKB</strong>, modifiez vos fiches ou décochez celles à retirer, puis recliquez sur <strong>Maps .zip</strong>.</li>
+            <li>Remplacez l'ancien <code>SimpleKB-Maps.zip</code> dans votre <em>Mods folder</em>, cliquez sur <strong>Refresh</strong> puis <strong>Enable</strong>.</li>
+          </ol>
+        </section>
+        <div class="ovgme-tip">
+          <strong>Rappel :</strong> désactivez toujours <code>SimpleKB-Maps</code> dans OvGME avant une mise à jour ou réparation de DCS World, puis réactivez-le ensuite.
+        </div>
+      `,
+      exportMapsZipTitle: "Télécharger SimpleKB-Maps.zip au format Mod-Archive OvGME (SimpleKB-Maps\\Mods\\terrains\\<Map>\\Kneeboard\\*.png)",
+      btnExportMapsZipAction: "Exporter .zip",
+      toastNoMapKneeboardsToExport: "Aucune planchette Map active à exporter (choisissez une map dans Target Folder).",
+      toastMapsZipExported: "SimpleKB-Maps.zip exporté ({count} planchette(s)) pour OvGME (gardez bien le nom « SimpleKB-Maps.zip »).",
       toastSavedLocal: "« {name} » enregistrée dans le navigateur (aucun dossier DCS lié).",
       toastDeleted: "« {name} » mise dans la corbeille.",
       toastRestoredNoDcs: "« {name} » restaurée en local (aucun dossier DCS fourni : PNG non écrit dans DCS).",
@@ -203,9 +265,9 @@
         <section class="help-section">
           <h3>1. Lier votre dossier DCS</h3>
           <ul>
-            <li>Cliquez sur <strong>Dossier DCS</strong> dans la barre du haut et sélectionnez votre dossier local (généralement <code>Saved Games\\DCS</code> ou <code>Saved Games\\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé si besoin.</li>
-            <li>Dans le tableau de droite, renseignez <strong>Target Folder</strong> : laissez <em>vide</em> pour une planchette <strong>Global</strong> (tous appareils), ou choisissez/saisissez un sous-dossier appareil (ex. <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
-            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) : l'image PNG est générée et écrite directement dans le bon sous-dossier de <code>Kneeboard</code>. Décocher <strong>KB</strong> retire le PNG correspondant.</li>
+            <li><strong>Appareils &amp; Global — <code>Dossier DCS</code></strong> : sélectionnez votre dossier utilisateur local (généralement <code>Saved Games\\DCS</code> ou <code>Saved Games\\DCS.openbeta</code>) — nécessite <strong>Chrome</strong> ou <strong>Edge</strong>. Le sous-dossier <code>Kneeboard</code> est automatiquement utilisé ou créé.</li>
+            <li>Cochez la case <strong>KB</strong> (ou cliquez sur <strong>Enregistrer</strong> / <code>Ctrl+S</code>) pour synchroniser les planchettes Global / Appareils dans <code>Saved Games\\...\\Kneeboard</code>.</li>
+            <li><strong>Maps — <code>Maps .zip</code> (OvGME)</strong> : les planchettes Map (<code>map:Syria</code>, <code>map:Caucasus</code>…) s'exportent via <code>SimpleKB-Maps.zip</code> (<button type="button" class="help-inline-link-btn" data-open-ovgme="1">ouvrir le tutoriel OvGME séparé</button>).</li>
           </ul>
         </section>
         <section class="help-section">
@@ -276,6 +338,8 @@
       btnReactivateDcsNow: "Reconnect",
       btnLinkDcsAction: "Link DCS Folder",
       btnReactivateDcsAction: "Reconnect DCS Folder",
+      dcsInstallSyncNoticeText: "Checked Maps → included in SimpleKB-Maps.zip (OvGME)",
+      dcsInstallSyncNoticeTitle: "For Maps, the KB (ZIP) checkbox selects pages included in SimpleKB-Maps.zip (OvGME) without editing the game folder directly",
       btnNew: "New",
       newTitle: "Create a new kneeboard",
       btnSave: "Save",
@@ -367,10 +431,11 @@
       searchTitle: "Search by kneeboard name or target folder (e.g., F-16, global)",
       thNameTitle: "Kneeboard name (click any row to open it)",
       thFolderTitle: "Aircraft folder inside DCS\\Kneeboard (leave empty for Global)",
-      thKbTitle: "Check to enable and automatically write the PNG to the DCS folder",
+      thKbTitle: "Check to sync to DCS (Aircraft/Global) or include in SimpleKB-Maps.zip (Maps)",
       badgeTxtTitle: "Text / Visual kneeboard",
       badgeImgTitle: "Image kneeboard",
       kbCheckboxTitle: "Enable / disable automatic PNG export to the DCS folder",
+      kbMapZipCheckboxTitle: "Include / exclude in SimpleKB-Maps.zip (OvGME) — unchecking does not delete files directly in C:\\Program Files (update the mod in OvGME)",
       btnSaveJson: "Save .json",
       saveJsonTitle: "Download a full backup of all your kneeboards (.json)",
       btnLoadJson: "Load .json",
@@ -386,13 +451,18 @@
       kbCounter: "{active}/{total} active",
       emptyTable: "No kneeboards found.",
       folderPlaceholder: "Global (empty)",
-      folderTitle: "Pick or filter a fixed DCS folder (empty = Global)",
-      folderDropdownToggleTitle: "Show all available DCS folders",
+      folderTitle: "Pick or filter a DCS folder (aircraft in Saved Games or map in SimpleKB-Maps.zip)",
+      folderDropdownToggleTitle: "Show all available DCS aircraft and maps",
+      folderSectionAircraft: "Aircraft (Saved Games)",
+      folderSectionMaps: "Maps (OvGME .zip)",
       folderGlobalOptionLabel: "Global (Kneeboard root)",
-      folderCustomOptionLabel: "+ Custom folder…",
-      folderCustomOptionWithVal: "+ Custom folder: « {val} »",
-      folderCustomPlaceholder: "Type folder name (e.g., Su-25T)...",
-      folderNoMatch: "No preset aircraft match",
+      folderCustomOptionLabel: "+ Custom aircraft folder…",
+      folderCustomOptionWithVal: "+ Custom aircraft: « {val} »",
+      folderCustomMapOptionLabel: "+ Custom map folder…",
+      folderCustomMapOptionWithVal: "+ Custom map: « {val} »",
+      folderCustomPlaceholder: "Aircraft folder (e.g., Su-25T)...",
+      folderCustomMapPlaceholder: "Map folder (e.g., Syria)...",
+      folderNoMatch: "No preset aircraft or map match",
       enableAria: "Enable {name}",
       missingInlineImg: "[Missing image: {id}]",
       imageMeta: "Source: {srcW} × {srcH} px → Output: {fitW} × {fitH} px ({pageW} × {pageH} page)",
@@ -430,6 +500,60 @@
       toastKbCreated: "New kneeboard created.",
       toastSavedWithDcs: "« {name} » saved (local + {file}).",
       toastSavedLocalActiveNoDcs: "« {name} » saved in browser only (no DCS folder provided — PNG not written to DCS).",
+      toastMapIncludedZip: "« {name} » included in SimpleKB-Maps.zip (click Export .zip for OvGME).",
+      toastMapExcludedZip: "« {name} » excluded from SimpleKB-Maps.zip — disable/update the mod in OvGME to remove it from DCS.",
+      toastMapSavedZip: "« {name} » saved (included in SimpleKB-Maps.zip for OvGME).",
+      btnMapsZipShort: "Maps .zip",
+      btnMapsTuto: "Guide",
+      mapsTutoTitle: "Open the OvGME tutorial (download link & how to update Map kneeboards)",
+      ovgmeModalTitle: "OvGME Tutorial — Map Kneeboards",
+      ovgmeModalSubtitle: "Install and update terrain kneeboards in DCS World",
+      ovgmeModalHtml: `
+        <div class="ovgme-links-bar">
+          <strong>Download OvGME (v1.7.4):</strong>
+          <a href="https://github.com/Have-Purple/ovgme/releases/tag/1.7.4" target="_blank" rel="noopener noreferrer">Official GitHub</a>
+          <span>•</span>
+          <a href="https://github.com/jweisner/ovgme/releases/tag/v1.7.4" target="_blank" rel="noopener noreferrer">Mirror</a>
+          <span>•</span>
+          <a href="https://wiki.hoggitworld.com/view/OVGME" target="_blank" rel="noopener noreferrer">Hoggit Wiki Guide</a>
+        </div>
+        <section class="help-section">
+          <h3>1. One-time OvGME setup</h3>
+          <ol>
+            <li>Run <strong>OvGME as Administrator</strong> (needed when DCS is in <code>C:\\Program Files</code>).</li>
+            <li>Create a dedicated config (<em>Config → New</em>):
+              <ul>
+                <li><strong>Configuration title</strong>: e.g., <code>DCS Install (Maps)</code></li>
+                <li><strong>Root folder</strong>: your DCS install folder (e.g., <code>C:\\Program Files\\Eagle Dynamics\\DCS World</code>)</li>
+                <li><strong>Mods folder</strong>: a separate folder for your mod zips (e.g., <code>C:\\DCS-Mods\\MainFolder</code>)</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+        <section class="help-section">
+          <h3>2. Install Map kneeboards</h3>
+          <ol>
+            <li>In SimpleKB, select a map in <strong>Target Folder</strong> (e.g., <code>map:Syria</code>) and check its <strong>ZIP</strong> box.</li>
+            <li>Click <strong>Maps .zip</strong> to download <code>SimpleKB-Maps.zip</code> (keep exact filename without <code>(1)</code>).</li>
+            <li>Put <code>SimpleKB-Maps.zip</code> in your OvGME <em>Mods folder</em>, click <strong>Refresh</strong>, then <strong>Enable</strong>.</li>
+          </ol>
+        </section>
+        <section class="help-section">
+          <h3>3. Update, edit, or remove kneeboards</h3>
+          <ol>
+            <li>In <strong>OvGME</strong>, click <strong>Disable</strong> on <code>SimpleKB-Maps</code> first (removes old PNGs cleanly).</li>
+            <li>In <strong>SimpleKB</strong>, edit your sheets or uncheck removed ones, then click <strong>Maps .zip</strong> again.</li>
+            <li>Replace the old <code>SimpleKB-Maps.zip</code> in your OvGME <em>Mods folder</em>, click <strong>Refresh</strong>, then <strong>Enable</strong>.</li>
+          </ol>
+        </section>
+        <div class="ovgme-tip">
+          <strong>Tip:</strong> always disable <code>SimpleKB-Maps</code> in OvGME before updating or repairing DCS World, then re-enable afterward.
+        </div>
+      `,
+      exportMapsZipTitle: "Download SimpleKB-Maps.zip as an OvGME Mod-Archive (SimpleKB-Maps\\Mods\\terrains\\<Map>\\Kneeboard\\*.png)",
+      btnExportMapsZipAction: "Export .zip",
+      toastNoMapKneeboardsToExport: "No active Map kneeboard to export (pick a map in Target Folder).",
+      toastMapsZipExported: "SimpleKB-Maps.zip exported ({count} kneeboard(s)) for OvGME (keep exact filename « SimpleKB-Maps.zip »).",
       toastSavedLocal: "« {name} » saved in browser (no DCS folder linked).",
       toastDeleted: "« {name} » moved to trash.",
       toastRestoredNoDcs: "« {name} » restored locally (no DCS folder provided: PNG not written to DCS).",
@@ -447,9 +571,9 @@
         <section class="help-section">
           <h3>1. Link your DCS folder</h3>
           <ul>
-            <li>Click <strong>DCS Folder</strong> in the top bar and select your local folder (typically <code>Saved Games\\DCS</code> or <code>Saved Games\\DCS.openbeta</code>) — requires <strong>Chrome</strong> or <strong>Edge</strong>. The <code>Kneeboard</code> subfolder is automatically used or created if needed.</li>
-            <li>In the right-hand table, set <strong>Target Folder</strong>: leave <em>empty</em> for a <strong>Global</strong> kneeboard (all aircraft), or pick/type an aircraft subfolder (e.g., <code>FA-18C_hornet</code>, <code>F-16C_50</code>, <code>A-10C_2</code>).</li>
-            <li>Check the <strong>KB</strong> box (or click <strong>Save</strong> / <code>Ctrl+S</code>): the PNG is generated and written directly into the matching <code>Kneeboard</code> subfolder. Unchecking <strong>KB</strong> removes that PNG.</li>
+            <li><strong>Aircraft &amp; Global — <code>DCS Folder</code></strong>: select your local user folder (typically <code>Saved Games\\DCS</code> or <code>Saved Games\\DCS.openbeta</code>) — requires <strong>Chrome</strong> or <strong>Edge</strong>. The <code>Kneeboard</code> subfolder is automatically used or created.</li>
+            <li>Check the <strong>KB</strong> box (or click <strong>Save</strong> / <code>Ctrl+S</code>) to sync Global / Aircraft kneeboards into <code>Saved Games\\...\\Kneeboard</code>.</li>
+            <li><strong>Maps — <code>Maps .zip</code> (OvGME)</strong>: Map kneeboards (<code>map:Syria</code>, <code>map:Caucasus</code>…) export via <code>SimpleKB-Maps.zip</code> (<button type="button" class="help-inline-link-btn" data-open-ovgme="1">open dedicated OvGME tutorial</button>).</li>
           </ul>
         </section>
         <section class="help-section">
@@ -685,6 +809,9 @@
     dcsSyncNotice: document.getElementById("dcsSyncNotice"),
     dcsSyncNoticeText: document.querySelector("#dcsSyncNotice .dcs-sync-notice-text"),
     btnLinkDcsInline: document.getElementById("btnLinkDcsInline"),
+    dcsInstallSyncNotice: document.getElementById("dcsInstallSyncNotice"),
+    btnMapsHelpInline: document.getElementById("btnMapsHelpInline"),
+    btnExportMapsZipInline: document.getElementById("btnExportMapsZipInline"),
     btnNew: document.getElementById("btnNew"),
     btnSave: document.getElementById("btnSave"),
     btnDelete: document.getElementById("btnDelete"),
@@ -693,6 +820,9 @@
     helpModal: document.getElementById("helpModal"),
     helpModalBody: document.getElementById("helpModalBody"),
     btnCloseHelp: document.getElementById("btnCloseHelp"),
+    ovgmeModal: document.getElementById("ovgmeModal"),
+    ovgmeModalBody: document.getElementById("ovgmeModalBody"),
+    btnCloseOvgme: document.getElementById("btnCloseOvgme"),
     btnLangToggle: document.getElementById("btnLangToggle"),
     langLabel: document.getElementById("langLabel"),
     btnThemeToggle: document.getElementById("btnThemeToggle"),
@@ -755,6 +885,7 @@
     folderDropdownMenu: document.getElementById("folderDropdownMenu"),
     btnExportJson: document.getElementById("btnExportJson"),
     btnImportJson: document.getElementById("btnImportJson"),
+    btnExportMapsZip: document.getElementById("btnExportMapsZip"),
     jsonFileInput: document.getElementById("jsonFileInput"),
     btnResetSamples: document.getElementById("btnResetSamples"),
     toastContainer: document.getElementById("toastContainer")
@@ -846,6 +977,9 @@
     el.btnFmtBold.innerHTML = `<strong>${t("boldBtnLetter")}</strong>`;
     el.syntaxTags.innerHTML = t("syntaxTagsHtml");
     el.helpModalBody.innerHTML = t("helpModalHtml");
+    if (el.ovgmeModalBody) {
+      el.ovgmeModalBody.innerHTML = t("ovgmeModalHtml");
+    }
     el.previewColLeft.dataset.placeholder = t("visualColPlaceholder");
     el.previewColRight.dataset.placeholder = t("visualColPlaceholder");
     renderSymbolButtons();
@@ -918,6 +1052,37 @@
       .trim()
       .replace(/^[\\/]+|[\\/]+$/g, "")
       .replace(/[<>:"|?*\x00-\x1f]/g, "_");
+  }
+
+  const MAP_TARGET_PREFIX = "map:";
+
+  function isMapTargetFolder(folder) {
+    return typeof folder === "string" && folder.trim().toLowerCase().startsWith(MAP_TARGET_PREFIX);
+  }
+
+  function getMapFolderName(folder) {
+    if (!isMapTargetFolder(folder)) return "";
+    return sanitizeFolderPath(folder.trim().slice(MAP_TARGET_PREFIX.length)).split(/[\\/]+/)[0] || "";
+  }
+
+  function normalizeTargetFolderInput(raw, forceMap = false) {
+    const trimmed = (raw || "").trim();
+    if (!trimmed) return "";
+    if (forceMap || isMapTargetFolder(trimmed)) {
+      const mapName = isMapTargetFolder(trimmed)
+        ? getMapFolderName(trimmed)
+        : sanitizeFolderPath(trimmed).split(/[\\/]+/)[0] || "";
+      return mapName ? `${MAP_TARGET_PREFIX}${mapName}` : "";
+    }
+    return sanitizeFolderPath(trimmed);
+  }
+
+  function formatTargetBadge(folder) {
+    if (isMapTargetFolder(folder)) {
+      const mapName = getMapFolderName(folder);
+      return mapName ? `MAP · ${mapName.toUpperCase()}` : "MAP";
+    }
+    return (folder || "GLOBAL").toUpperCase();
   }
 
   function getSelectedKneeboard() {
@@ -1497,21 +1662,21 @@
     const rects =
       align === "center"
         ? [
-            [0, 1, 14],
-            [2.5, 5, 9],
-            [1, 9, 12]
-          ]
+          [0, 1, 14],
+          [2.5, 5, 9],
+          [1, 9, 12]
+        ]
         : align === "right"
           ? [
-              [0, 1, 14],
-              [5, 5, 9],
-              [2, 9, 12]
-            ]
+            [0, 1, 14],
+            [5, 5, 9],
+            [2, 9, 12]
+          ]
           : [
-              [0, 1, 14],
-              [0, 5, 9],
-              [0, 9, 12]
-            ];
+            [0, 1, 14],
+            [0, 5, 9],
+            [0, 9, 12]
+          ];
     for (const [rx, ry, rw] of rects) {
       const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
       rect.setAttribute("x", String(rx));
@@ -2404,7 +2569,7 @@
       const padTop = 48;
 
       // Badge dossier cible
-      const badgeLabel = (kb.targetFolder || "GLOBAL").toUpperCase();
+      const badgeLabel = formatTargetBadge(kb.targetFolder);
       ctx.font = '700 16px "Segoe UI", Inter, Arial, sans-serif';
       const badgeTextWidth = ctx.measureText(badgeLabel).width;
       const badgeW = badgeTextWidth + 24;
@@ -2496,11 +2661,12 @@
   }
 
   // ==========================================
-  // File System Access API (Dossier DCS local + persistance IndexedDB)
+  // File System Access API (Dossier DCS local + Install DCS Maps + IndexedDB)
   // ==========================================
   const IDB_NAME = "simplekb_handles_v1";
   const IDB_STORE = "dcs_dirs";
   const IDB_KEY = "kneeboard";
+  const IDB_KEY_INSTALL = "dcs_install";
 
   function openHandlesDb() {
     return new Promise((resolve, reject) => {
@@ -2520,12 +2686,12 @@
     });
   }
 
-  async function saveDcsHandleToDb(handle, displayLabel) {
+  async function saveHandleToDb(key, handle, displayLabel) {
     try {
       const db = await openHandlesDb();
       await new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).put({ handle, displayLabel }, IDB_KEY);
+        tx.objectStore(IDB_STORE).put({ handle, displayLabel }, key);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
@@ -2535,12 +2701,12 @@
     }
   }
 
-  async function loadDcsHandleFromDb() {
+  async function loadHandleFromDb(key) {
     try {
       const db = await openHandlesDb();
       const record = await new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, "readonly");
-        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        const req = tx.objectStore(IDB_STORE).get(key);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => reject(req.error);
       });
@@ -2551,12 +2717,12 @@
     }
   }
 
-  async function clearDcsHandleFromDb() {
+  async function clearHandleFromDb(key) {
     try {
       const db = await openHandlesDb();
       await new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+        tx.objectStore(IDB_STORE).delete(key);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
@@ -2577,6 +2743,12 @@
       label: t("btnLinkDcsAction"),
       onClick: () => chooseDcsDirectory()
     };
+  }
+
+  function hasAnyMapNeed() {
+    const selected = getSelectedKneeboard();
+    if (selected && isMapTargetFolder(selected.targetFolder)) return true;
+    return state.kneeboards.some((k) => k.enabled && isMapTargetFolder(k.targetFolder));
   }
 
   function updateDcsStatusUi() {
@@ -2614,29 +2786,31 @@
       }
       el.dcsSyncNotice?.classList.remove("hidden");
     }
+
+    el.dcsInstallSyncNotice?.classList.toggle("hidden", !hasAnyMapNeed());
   }
 
   async function restoreSavedDcsDirectory() {
-    const record = await loadDcsHandleFromDb();
-    if (!record?.handle) return;
+    clearHandleFromDb(IDB_KEY_INSTALL);
+    const record = await loadHandleFromDb(IDB_KEY);
+    if (record?.handle) {
+      state.savedDcsHandle = record.handle;
+      state.dcsDisplayLabel = record.displayLabel || record.handle.name;
 
-    state.savedDcsHandle = record.handle;
-    state.dcsDisplayLabel = record.displayLabel || record.handle.name;
-
-    try {
-      const perm = await record.handle.queryPermission({ mode: "readwrite" });
-      if (perm === "granted") {
-        for await (const _ of record.handle.keys()) {
-          break;
+      try {
+        const perm = await record.handle.queryPermission({ mode: "readwrite" });
+        if (perm === "granted") {
+          for await (const _ of record.handle.keys()) {
+            break;
+          }
+          state.dcsDirHandle = record.handle;
         }
-        state.dcsDirHandle = record.handle;
+      } catch {
+        state.savedDcsHandle = null;
+        state.dcsDirHandle = null;
+        state.dcsDisplayLabel = "";
+        await clearHandleFromDb(IDB_KEY);
       }
-    } catch {
-      // Dossier supprimé/inaccessible sur le disque
-      state.savedDcsHandle = null;
-      state.dcsDirHandle = null;
-      state.dcsDisplayLabel = "";
-      await clearDcsHandleFromDb();
     }
     updateDcsStatusUi();
   }
@@ -2655,7 +2829,6 @@
         return false;
       }
 
-      // Vérifie que le dossier existe toujours sur le disque
       for await (const _ of state.savedDcsHandle.keys()) {
         break;
       }
@@ -2664,9 +2837,9 @@
       updateDcsStatusUi();
 
       if (syncAll) {
-        const activeKbs = state.kneeboards.filter((k) => k.enabled);
+        const activeSavedKbs = state.kneeboards.filter((k) => k.enabled && !isMapTargetFolder(k.targetFolder));
         let syncedCount = 0;
-        for (const kb of activeKbs) {
+        for (const kb of activeSavedKbs) {
           const ok = await syncKneeboardToDcs(kb, true);
           if (ok) syncedCount++;
         }
@@ -2681,7 +2854,7 @@
       state.savedDcsHandle = null;
       state.dcsDirHandle = null;
       state.dcsDisplayLabel = "";
-      await clearDcsHandleFromDb();
+      await clearHandleFromDb(IDB_KEY);
       updateDcsStatusUi();
       showToast(t("errSavedDcsMissing"), "warning", getLinkDcsToastAction());
       return false;
@@ -2709,7 +2882,7 @@
   }
 
   async function removeWrittenFileIfExists(location) {
-    if (!state.dcsDirHandle || !location || !location.fileName) return;
+    if (!state.dcsDirHandle || !location || !location.fileName || location.root === "install") return;
     try {
       const dir = await resolveSubDirectory(state.dcsDirHandle, location.folder, false);
       await dir.removeEntry(location.fileName);
@@ -2719,7 +2892,64 @@
   }
 
   async function syncKneeboardToDcs(kb, silent = false) {
-    if (!state.dcsDirHandle) return false;
+    const isMapKb = isMapTargetFolder(kb.targetFolder);
+    const targetFolder = isMapKb ? "" : sanitizeFolderPath(kb.targetFolder);
+    const fileName = sanitizeFileName(kb.name);
+    const prevLoc = kb.writtenLocation;
+
+    // Nettoie un éventuel ancien PNG dans Saved Games (si renommé, déplacé vers une Map, ou désactivé)
+    if (
+      prevLoc &&
+      (prevLoc.root || "saved") === "saved" &&
+      (isMapKb ||
+        !kb.enabled ||
+        prevLoc.folder !== targetFolder ||
+        prevLoc.fileName !== fileName)
+    ) {
+      if (state.dcsDirHandle && (await ensureDcsPermission())) {
+        await removeWrittenFileIfExists(prevLoc);
+        kb.writtenLocation = null;
+      }
+    }
+
+    // Les planchettes Map ne s'écrivent jamais directement dans le dossier d'installation DCS : flux OvGME uniquement
+    if (isMapKb) {
+      kb.writtenLocation = null;
+      saveState();
+      await writeDcsBackupJson();
+      if (!silent) {
+        showToast(
+          t(kb.enabled ? "toastMapIncludedZip" : "toastMapExcludedZip", { name: kb.name }),
+          "info",
+          {
+            label: t("btnExportMapsZipAction"),
+            onClick: () => exportMapsZip()
+          }
+        );
+      }
+      return true;
+    }
+
+    if (!kb.enabled) {
+      saveState();
+      await writeDcsBackupJson();
+      if (!silent && state.dcsDirHandle) {
+        const pathLabel = targetFolder ? `${targetFolder}/${fileName}` : fileName;
+        showToast(t("toastRemovedFromDcs", { path: pathLabel }), "info");
+      }
+      return Boolean(state.dcsDirHandle);
+    }
+
+    if (!state.dcsDirHandle) {
+      if (!silent) {
+        showToast(
+          t("toastKbEnabledNoDcs", { name: kb.name }),
+          "warning",
+          getLinkDcsToastAction()
+        );
+      }
+      return false;
+    }
 
     const granted = await ensureDcsPermission();
     if (!granted) {
@@ -2727,31 +2957,8 @@
       return false;
     }
 
-    const targetFolder = sanitizeFolderPath(kb.targetFolder);
-    const fileName = sanitizeFileName(kb.name);
-
-    // Nettoie l'ancien fichier si renommé, déplacé ou désactivé
-    if (
-      kb.writtenLocation &&
-      (!kb.enabled ||
-        kb.writtenLocation.folder !== targetFolder ||
-        kb.writtenLocation.fileName !== fileName)
-    ) {
-      await removeWrittenFileIfExists(kb.writtenLocation);
-      kb.writtenLocation = null;
-    }
-
-    if (!kb.enabled) {
-      saveState();
-      await writeDcsBackupJson();
-      if (!silent) {
-        const pathLabel = targetFolder ? `${targetFolder}/${fileName}` : fileName;
-        showToast(t("toastRemovedFromDcs", { path: pathLabel }), "info");
-      }
-      return true;
-    }
-
     try {
+      const nextLoc = { root: "saved", folder: targetFolder, fileName };
       const blob = await renderKneeboardToBlob(kb);
       const targetDir = await resolveSubDirectory(state.dcsDirHandle, targetFolder, true);
       const fileHandle = await targetDir.getFileHandle(fileName, { create: true });
@@ -2759,7 +2966,7 @@
       await writable.write(blob);
       await writable.close();
 
-      kb.writtenLocation = { folder: targetFolder, fileName };
+      kb.writtenLocation = nextLoc;
       saveState();
       await writeDcsBackupJson();
 
@@ -2851,6 +3058,7 @@
     state.trash = Array.isArray(payload.trash) ? payload.trash : [];
     state.selectedId = payload.kneeboards[0]?.id || null;
     saveState();
+    updateDcsStatusUi();
     renderTable();
     renderEditor();
     if (!el.trashModal.classList.contains("hidden")) {
@@ -2891,6 +3099,189 @@
     } catch {
       return false;
     }
+  }
+
+  function buildZipBlob(entries) {
+    const encoder = new TextEncoder();
+    const crcTable = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      crcTable[i] = c >>> 0;
+    }
+    const crc32 = (bytes) => {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    };
+
+    const now = new Date();
+    const dosTime =
+      ((now.getHours() & 0x1f) << 11) |
+      ((now.getMinutes() & 0x3f) << 5) |
+      ((now.getSeconds() >> 1) & 0x1f);
+    const dosDate =
+      (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) |
+      (((now.getMonth() + 1) & 0x0f) << 5) |
+      (now.getDate() & 0x1f);
+
+    const allEntries = [];
+    const seenDirs = new Set();
+
+    for (const entry of entries) {
+      const normalizedPath = entry.path.replace(/\\/g, "/").replace(/^\/+/, "");
+      const parts = normalizedPath.split("/").filter(Boolean);
+      const dirPartsCount = entry.isDir ? parts.length : parts.length - 1;
+      for (let i = 1; i <= dirPartsCount; i++) {
+        const dirPath = parts.slice(0, i).join("/") + "/";
+        if (!seenDirs.has(dirPath)) {
+          seenDirs.add(dirPath);
+          allEntries.push({ path: dirPath, bytes: new Uint8Array(0), isDir: true });
+        }
+      }
+      if (!entry.isDir) {
+        allEntries.push({ path: normalizedPath, bytes: entry.bytes, isDir: false });
+      }
+    }
+
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const entry of allEntries) {
+      const nameBytes = encoder.encode(entry.path);
+      const hasNonAscii = nameBytes.some((b) => b > 127);
+      const bitFlag = hasNonAscii ? 0x0800 : 0;
+      const data = entry.bytes instanceof Uint8Array ? entry.bytes : new Uint8Array(entry.bytes);
+      const crc = entry.isDir ? 0 : crc32(data);
+      const extAttr = entry.isDir ? 0x10 : 0x20;
+
+      const localHeader = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(localHeader.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, bitFlag, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      localHeader.set(nameBytes, 30);
+
+      localParts.push(localHeader, data);
+
+      const cdHeader = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cdHeader.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, bitFlag, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, extAttr, true);
+      cv.setUint32(42, offset, true);
+      cdHeader.set(nameBytes, 46);
+
+      centralParts.push(cdHeader);
+      offset += localHeader.length + data.length;
+    }
+
+    let cdSize = 0;
+    for (const part of centralParts) cdSize += part.length;
+
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, allEntries.length, true);
+    ev.setUint16(10, allEntries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+  }
+
+  async function exportMapsZip() {
+    const activeMapKbs = state.kneeboards.filter((k) => k.enabled && isMapTargetFolder(k.targetFolder));
+    const selected = getSelectedKneeboard();
+    const targetList =
+      activeMapKbs.length > 0
+        ? activeMapKbs
+        : selected && isMapTargetFolder(selected.targetFolder)
+          ? [selected]
+          : [];
+
+    if (targetList.length === 0) {
+      showToast(t("toastNoMapKneeboardsToExport"), "warning");
+      return;
+    }
+
+    const modName = "SimpleKB-Maps";
+    const entryByPath = new Map();
+    const exportedMapNames = new Set();
+    let exportedCount = 0;
+
+    for (const kb of targetList) {
+      const mapName = getMapFolderName(kb.targetFolder);
+      if (!mapName) continue;
+      try {
+        const blob = await renderKneeboardToBlob(kb);
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        const fileName = sanitizeFileName(kb.name);
+        const relPath = `${modName}/Mods/terrains/${mapName}/Kneeboard/${fileName}`;
+        entryByPath.set(relPath, bytes);
+        exportedMapNames.add(mapName);
+        exportedCount++;
+      } catch (err) {
+        showToast(t("errWriteDcs", { name: kb.name, msg: err.message }), "error");
+      }
+    }
+
+    if (exportedCount === 0) return;
+
+    const entries = [];
+    for (const [path, bytes] of entryByPath.entries()) {
+      entries.push({ path, bytes });
+    }
+    const encoder = new TextEncoder();
+    const mapsSummary = Array.from(exportedMapNames).sort().join(", ");
+    entries.push({
+      path: "README.txt",
+      bytes: encoder.encode(`SimpleKB Map Kneeboards (${exportedCount} PNG)\r\nMaps: ${mapsSummary}\r\n`)
+    });
+    entries.push({
+      path: "VERSION.txt",
+      bytes: encoder.encode("1.0.0")
+    });
+
+    const zipBlob = buildZipBlob(entries);
+    const url = URL.createObjectURL(zipBlob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${modName}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(t("toastMapsZipExported", { count: exportedCount }), "success");
   }
 
   function exportBackupJson() {
@@ -2958,14 +3349,14 @@
       state.dcsDisplayLabel = isAlreadyKneeboard
         ? kneeboardHandle.name
         : `${selectedHandle.name}/Kneeboard`;
-      await saveDcsHandleToDb(kneeboardHandle, state.dcsDisplayLabel);
+      await saveHandleToDb(IDB_KEY, kneeboardHandle, state.dcsDisplayLabel);
       updateDcsStatusUi();
 
       const restoredFromDcs = await tryLoadDcsBackupJson(kneeboardHandle);
 
-      const activeKbs = state.kneeboards.filter((k) => k.enabled);
+      const activeSavedKbs = state.kneeboards.filter((k) => k.enabled && !isMapTargetFolder(k.targetFolder));
       let syncedCount = 0;
-      for (const kb of activeKbs) {
+      for (const kb of activeSavedKbs) {
         const ok = await syncKneeboardToDcs(kb, true);
         if (ok) syncedCount++;
       }
@@ -2991,6 +3382,7 @@
   // Rendu de l'interface
   // ==========================================
   function renderEditor() {
+    updateDcsStatusUi();
     const kb = getSelectedKneeboard();
     const disabled = !kb;
 
@@ -3080,7 +3472,7 @@
 
   function renderTextPreview(kb) {
     el.sheetPreviewTitle.textContent = kb.name || t("untitled");
-    el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
+    el.sheetTargetBadge.textContent = formatTargetBadge(kb.targetFolder);
     renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
     renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
   }
@@ -3157,7 +3549,21 @@
     { value: "Mi-24P", label: "Mi-24P Hind" },
     { value: "Mirage-F1CE", label: "Mirage F1" },
     { value: "OH58D", label: "OH-58D Kiowa Warrior" },
-    { value: "UH-1H", label: "UH-1H Huey" }
+    { value: "UH-1H", label: "UH-1H Huey" },
+    { value: "map:Afghanistan", label: "Afghanistan", isMap: true },
+    { value: "map:Caucasus", label: "Caucasus", isMap: true },
+    { value: "map:GermanyCW", label: "Cold War Germany", isMap: true },
+    { value: "map:Iraq", label: "Iraq", isMap: true },
+    { value: "map:Kola", label: "Kola", isMap: true },
+    { value: "map:MarianaIslands", label: "Mariana Islands", isMap: true },
+    { value: "map:MarianaIslandsWWII", label: "Marianas WWII", isMap: true },
+    { value: "map:Nevada", label: "Nevada (NTTR)", isMap: true },
+    { value: "map:Normandy", label: "Normandy", isMap: true },
+    { value: "map:PersianGulf", label: "Persian Gulf", isMap: true },
+    { value: "map:Sinai", label: "Sinai", isMap: true },
+    { value: "map:Falklands", label: "South Atlantic (Falklands)", isMap: true },
+    { value: "map:Syria", label: "Syria", isMap: true },
+    { value: "map:TheChannel", label: "The Channel", isMap: true }
   ];
 
   let activeFolderDropdown = null;
@@ -3171,7 +3577,11 @@
     if (!q) return DCS_TARGET_FOLDERS;
     return DCS_TARGET_FOLDERS.filter((opt) => {
       const label = getFolderOptionLabel(opt).toLowerCase();
-      return opt.value.toLowerCase().includes(q) || label.includes(q);
+      return (
+        opt.value.toLowerCase().includes(q) ||
+        label.includes(q) ||
+        (opt.isMap && "map".includes(q))
+      );
     });
   }
 
@@ -3180,8 +3590,14 @@
     if (!trimmed) return "";
     const lower = trimmed.toLowerCase();
     if (lower === "global") return "";
+    if (isMapTargetFolder(trimmed)) {
+      return normalizeTargetFolderInput(trimmed, true);
+    }
     const exact = DCS_TARGET_FOLDERS.find(
-      (opt) => opt.value.toLowerCase() === lower || getFolderOptionLabel(opt).toLowerCase() === lower
+      (opt) =>
+        opt.value.toLowerCase() === lower ||
+        getFolderOptionLabel(opt).toLowerCase() === lower ||
+        (opt.isMap && getMapFolderName(opt.value).toLowerCase() === lower)
     );
     if (exact) return exact.value;
     const matches = filterFolderOptions(trimmed);
@@ -3196,26 +3612,53 @@
     el.folderDropdownMenu.innerHTML = "";
   }
 
+  function enterCustomFolderInputMode(kb, inputEl, isMapCustom) {
+    const curVal = kb.targetFolder || "";
+    const isKnown = DCS_TARGET_FOLDERS.some((f) => f.value === curVal);
+    inputEl.dataset.customMode = isMapCustom ? "map" : "aircraft";
+    inputEl.placeholder = isMapCustom ? t("folderCustomMapPlaceholder") : t("folderCustomPlaceholder");
+    if (isMapCustom) {
+      inputEl.value = !isKnown && isMapTargetFolder(curVal) ? getMapFolderName(curVal) : "";
+    } else {
+      inputEl.value = !isKnown && !isMapTargetFolder(curVal) ? curVal : "";
+    }
+    inputEl.focus();
+    inputEl.select();
+  }
+
   function renderFolderDropdownItems() {
     if (!activeFolderDropdown) return;
     const { kb, inputEl, query, highlightIndex, commitValue } = activeFolderDropdown;
     const fixedItems = filterFolderOptions(query);
     const trimmedQuery = (query || "").trim();
-    const customPreset = trimmedQuery ? sanitizeFolderPath(trimmedQuery) : "";
+    const customAircraftPreset = trimmedQuery ? normalizeTargetFolderInput(trimmedQuery, false) : "";
+    const customMapPreset = trimmedQuery ? normalizeTargetFolderInput(trimmedQuery, true) : "";
     const exactFixed =
       trimmedQuery &&
       fixedItems.some(
         (opt) =>
           opt.value.toLowerCase() === trimmedQuery.toLowerCase() ||
-          getFolderOptionLabel(opt).toLowerCase() === trimmedQuery.toLowerCase()
+          getFolderOptionLabel(opt).toLowerCase() === trimmedQuery.toLowerCase() ||
+          (opt.isMap && getMapFolderName(opt.value).toLowerCase() === trimmedQuery.toLowerCase())
       );
 
-    const customEntry = {
+    const customAircraftEntry = {
       isCustom: true,
-      customValue: !exactFixed && customPreset ? customPreset : "",
-      hasPresetValue: Boolean(!exactFixed && customPreset)
+      customKind: "aircraft",
+      customValue: !exactFixed && customAircraftPreset && !isMapTargetFolder(trimmedQuery) ? customAircraftPreset : "",
+      hasPresetValue: Boolean(!exactFixed && customAircraftPreset && !isMapTargetFolder(trimmedQuery))
     };
-    const selectable = [...fixedItems.map((opt) => ({ ...opt, isCustom: false })), customEntry];
+    const customMapEntry = {
+      isCustom: true,
+      customKind: "map",
+      customValue: !exactFixed && customMapPreset ? customMapPreset : "",
+      hasPresetValue: Boolean(!exactFixed && customMapPreset)
+    };
+    const selectable = [
+      ...fixedItems.map((opt) => ({ ...opt, isCustom: false })),
+      customAircraftEntry,
+      customMapEntry
+    ];
     activeFolderDropdown.filteredItems = selectable;
 
     el.folderDropdownMenu.innerHTML = "";
@@ -3229,20 +3672,34 @@
     const safeIdx = Math.max(0, Math.min(highlightIndex, selectable.length - 1));
     activeFolderDropdown.highlightIndex = safeIdx;
 
+    let renderedAircraftHeader = false;
+    let renderedMapHeader = false;
+    let renderedCustomDivider = false;
+
     selectable.forEach((opt, i) => {
       if (opt.isCustom) {
-        const div = document.createElement("div");
-        div.className = "folder-dropdown-divider";
-        el.folderDropdownMenu.appendChild(div);
+        if (!renderedCustomDivider) {
+          renderedCustomDivider = true;
+          const div = document.createElement("div");
+          div.className = "folder-dropdown-divider";
+          el.folderDropdownMenu.appendChild(div);
+        }
 
+        const isMapCustom = opt.customKind === "map";
         const customBtn = document.createElement("button");
         customBtn.type = "button";
-        customBtn.className = "folder-dropdown-item is-custom";
+        customBtn.className = `folder-dropdown-item is-custom${isMapCustom ? " is-map" : ""}`;
         if (i === safeIdx) customBtn.classList.add("is-highlighted");
         customBtn.setAttribute("role", "option");
-        customBtn.textContent = opt.hasPresetValue
-          ? t("folderCustomOptionWithVal", { val: opt.customValue })
-          : t("folderCustomOptionLabel");
+        if (opt.hasPresetValue) {
+          customBtn.textContent = isMapCustom
+            ? t("folderCustomMapOptionWithVal", { val: getMapFolderName(opt.customValue) })
+            : t("folderCustomOptionWithVal", { val: opt.customValue });
+        } else {
+          customBtn.textContent = isMapCustom
+            ? t("folderCustomMapOptionLabel")
+            : t("folderCustomOptionLabel");
+        }
         customBtn.addEventListener("mousedown", (e) => {
           e.preventDefault();
           if (opt.hasPresetValue) {
@@ -3251,29 +3708,41 @@
             inputEl.blur();
           } else {
             closeFolderDropdown();
-            const curVal = kb.targetFolder || "";
-            const isKnown = DCS_TARGET_FOLDERS.some((f) => f.value === curVal);
-            inputEl.dataset.customMode = "1";
-            inputEl.placeholder = t("folderCustomPlaceholder");
-            inputEl.value = isKnown ? "" : curVal;
-            inputEl.focus();
-            inputEl.select();
+            enterCustomFolderInputMode(kb, inputEl, isMapCustom);
           }
         });
         el.folderDropdownMenu.appendChild(customBtn);
         return;
       }
 
+      if (!opt.isGlobal && !opt.isMap && !renderedAircraftHeader) {
+        renderedAircraftHeader = true;
+        const sec = document.createElement("div");
+        sec.className = "folder-dropdown-section";
+        sec.textContent = t("folderSectionAircraft");
+        el.folderDropdownMenu.appendChild(sec);
+      } else if (opt.isMap && !renderedMapHeader) {
+        renderedMapHeader = true;
+        const sec = document.createElement("div");
+        sec.className = "folder-dropdown-section";
+        sec.textContent = t("folderSectionMaps");
+        el.folderDropdownMenu.appendChild(sec);
+      }
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "folder-dropdown-item";
+      btn.className = `folder-dropdown-item${opt.isMap ? " is-map" : ""}`;
       if ((kb.targetFolder || "") === opt.value) btn.classList.add("is-selected");
       if (i === safeIdx) btn.classList.add("is-highlighted");
       btn.setAttribute("role", "option");
 
       const codeSpan = document.createElement("span");
       codeSpan.className = "folder-dropdown-code";
-      codeSpan.textContent = opt.isGlobal ? "GLOBAL" : opt.value;
+      codeSpan.textContent = opt.isGlobal
+        ? "GLOBAL"
+        : opt.isMap
+          ? `MAP · ${getMapFolderName(opt.value)}`
+          : opt.value;
 
       const labelSpan = document.createElement("span");
       labelSpan.className = "folder-dropdown-label";
@@ -3427,10 +3896,11 @@
         kb.targetFolder = nextVal;
         kb.updatedAt = Date.now();
         saveState();
+        updateDcsStatusUi();
         if (state.selectedId === kb.id && kb.mode === "text") {
-          el.sheetTargetBadge.textContent = (kb.targetFolder || "GLOBAL").toUpperCase();
+          el.sheetTargetBadge.textContent = formatTargetBadge(kb.targetFolder);
         }
-        if (kb.enabled && state.dcsDirHandle) {
+        if (kb.enabled) {
           await syncKneeboardToDcs(kb);
         }
       };
@@ -3442,26 +3912,31 @@
         commitValue: commitFolderValue
       };
 
+      const commitCustomMode = () => {
+        const isMapCustom = folderInput.dataset.customMode === "map";
+        const customVal = normalizeTargetFolderInput(folderInput.value, isMapCustom);
+        delete folderInput.dataset.customMode;
+        folderInput.placeholder = t("folderPlaceholder");
+        commitFolderValue(customVal);
+      };
+
       folderInput.addEventListener("focus", () => {
         selectRowWithoutRerender();
-        if (folderInput.dataset.customMode === "1") return;
+        if (folderInput.dataset.customMode) return;
         openFolderDropdown(comboCtx, "");
         folderInput.select();
       });
 
       folderInput.addEventListener("input", () => {
-        if (folderInput.dataset.customMode === "1") return;
+        if (folderInput.dataset.customMode) return;
         openFolderDropdown(comboCtx, folderInput.value);
       });
 
       folderInput.addEventListener("keydown", (e) => {
-        if (folderInput.dataset.customMode === "1") {
+        if (folderInput.dataset.customMode) {
           if (e.key === "Enter") {
             e.preventDefault();
-            const customVal = sanitizeFolderPath(folderInput.value);
-            delete folderInput.dataset.customMode;
-            folderInput.placeholder = t("folderPlaceholder");
-            commitFolderValue(customVal);
+            commitCustomMode();
             folderInput.blur();
           } else if (e.key === "Escape") {
             e.preventDefault();
@@ -3505,13 +3980,7 @@
               folderInput.blur();
             } else {
               closeFolderDropdown();
-              const curVal = kb.targetFolder || "";
-              const isKnown = DCS_TARGET_FOLDERS.some((f) => f.value === curVal);
-              folderInput.dataset.customMode = "1";
-              folderInput.placeholder = t("folderCustomPlaceholder");
-              folderInput.value = isKnown ? "" : curVal;
-              folderInput.focus();
-              folderInput.select();
+              enterCustomFolderInputMode(kb, folderInput, chosen.customKind === "map");
             }
             return;
           }
@@ -3531,11 +4000,8 @@
       });
 
       folderInput.addEventListener("blur", () => {
-        if (folderInput.dataset.customMode === "1") {
-          const customVal = sanitizeFolderPath(folderInput.value);
-          delete folderInput.dataset.customMode;
-          folderInput.placeholder = t("folderPlaceholder");
-          commitFolderValue(customVal);
+        if (folderInput.dataset.customMode) {
+          commitCustomMode();
           return;
         }
         if (activeFolderDropdown?.inputEl === folderInput) {
@@ -3569,11 +4035,14 @@
       // Colonne 3 : KB (case à cocher)
       const tdKb = document.createElement("td");
       tdKb.className = "col-kb";
+      const isMapZipMode = isMapTargetFolder(kb.targetFolder);
+      const checkWrap = document.createElement("div");
+      checkWrap.className = "kb-check-wrap";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
-      checkbox.className = "kb-checkbox";
+      checkbox.className = isMapZipMode ? "kb-checkbox is-zip-mode" : "kb-checkbox";
       checkbox.checked = Boolean(kb.enabled);
-      checkbox.title = t("kbCheckboxTitle");
+      checkbox.title = isMapZipMode ? t("kbMapZipCheckboxTitle") : t("kbCheckboxTitle");
       checkbox.setAttribute("aria-label", t("enableAria", { name: kb.name }));
 
       checkbox.addEventListener("change", async () => {
@@ -3581,19 +4050,24 @@
         kb.updatedAt = Date.now();
         saveState();
         renderTable();
+        updateDcsStatusUi();
 
-        if (!state.dcsDirHandle && state.savedDcsHandle) {
+        if (!isMapTargetFolder(kb.targetFolder) && !state.dcsDirHandle && state.savedDcsHandle) {
           await reconnectSavedDcsDirectory(false);
         }
 
-        if (state.dcsDirHandle) {
-          await syncKneeboardToDcs(kb);
-        } else if (kb.enabled) {
-          showToast(t("toastKbEnabledNoDcs", { name: kb.name }), "warning", getLinkDcsToastAction());
-        }
+        await syncKneeboardToDcs(kb);
       });
 
-      tdKb.appendChild(checkbox);
+      checkWrap.appendChild(checkbox);
+      if (isMapZipMode) {
+        const zipTag = document.createElement("span");
+        zipTag.className = "kb-zip-tag";
+        zipTag.textContent = "ZIP";
+        zipTag.title = t("kbMapZipCheckboxTitle");
+        checkWrap.appendChild(zipTag);
+      }
+      tdKb.appendChild(checkWrap);
       tr.append(tdName, tdFolder, tdKb);
       el.kbTableBody.appendChild(tr);
     }
@@ -3636,20 +4110,38 @@
     kb.updatedAt = Date.now();
     saveState();
     renderTable();
+    updateDcsStatusUi();
+
+    if (isMapTargetFolder(kb.targetFolder)) {
+      if (state.dcsDirHandle) {
+        await writeDcsBackupJson();
+      }
+      if (kb.enabled) {
+        showToast(t("toastMapSavedZip", { name: kb.name }), "info", {
+          label: t("btnExportMapsZipAction"),
+          onClick: () => exportMapsZip()
+        });
+      } else {
+        showToast(t("toastSavedLocal", { name: kb.name }), "info");
+      }
+      return;
+    }
 
     if (!state.dcsDirHandle && state.savedDcsHandle) {
       await reconnectSavedDcsDirectory(false);
     }
 
-    if (state.dcsDirHandle && kb.enabled) {
+    if (state.dcsDirHandle && (kb.enabled || kb.writtenLocation)) {
       await syncKneeboardToDcs(kb);
-    } else if (state.dcsDirHandle && !kb.enabled && kb.writtenLocation) {
-      await syncKneeboardToDcs(kb);
+    } else if (kb.enabled) {
+      showToast(
+        t("toastSavedLocalActiveNoDcs", { name: kb.name }),
+        "warning",
+        getLinkDcsToastAction()
+      );
     } else if (state.dcsDirHandle) {
       await writeDcsBackupJson();
       showToast(t("toastSavedWithDcs", { name: kb.name, file: DCS_BACKUP_FILENAME }), "success");
-    } else if (kb.enabled) {
-      showToast(t("toastSavedLocalActiveNoDcs", { name: kb.name }), "warning", getLinkDcsToastAction());
     } else {
       showToast(t("toastSavedLocal", { name: kb.name }), "info");
     }
@@ -3659,13 +4151,11 @@
     const kb = getSelectedKneeboard();
     if (!kb) return;
 
-    if (!state.dcsDirHandle && state.savedDcsHandle && kb.writtenLocation) {
-      await reconnectSavedDcsDirectory(false);
-    }
-
-    if (state.dcsDirHandle && kb.writtenLocation) {
-      const granted = await ensureDcsPermission();
-      if (granted) {
+    if (kb.writtenLocation && (kb.writtenLocation.root || "saved") === "saved") {
+      if (!state.dcsDirHandle && state.savedDcsHandle) {
+        await reconnectSavedDcsDirectory(false);
+      }
+      if (state.dcsDirHandle && (await ensureDcsPermission())) {
         await removeWrittenFileIfExists(kb.writtenLocation);
       }
     }
@@ -3687,6 +4177,7 @@
     if (state.dcsDirHandle) {
       await writeDcsBackupJson();
     }
+    updateDcsStatusUi();
     renderTable();
     renderEditor();
     if (!el.trashModal.classList.contains("hidden")) {
@@ -3715,13 +4206,30 @@
     state.selectedId = restoredKb.id;
 
     saveState();
+    updateDcsStatusUi();
     renderTable();
     renderEditor();
     if (!el.trashModal.classList.contains("hidden")) {
       renderTrashModal();
     }
 
-    if (!state.dcsDirHandle && state.savedDcsHandle && restoredKb.enabled) {
+    const isMapKb = isMapTargetFolder(restoredKb.targetFolder);
+    if (isMapKb) {
+      if (state.dcsDirHandle) {
+        await writeDcsBackupJson();
+      }
+      if (restoredKb.enabled) {
+        showToast(t("toastMapIncludedZip", { name: restoredKb.name }), "info", {
+          label: t("btnExportMapsZipAction"),
+          onClick: () => exportMapsZip()
+        });
+      } else {
+        showToast(t("toastRestoredFromTrash", { name: restoredKb.name }), "success");
+      }
+      return;
+    }
+
+    if (restoredKb.enabled && !state.dcsDirHandle && state.savedDcsHandle) {
       await reconnectSavedDcsDirectory(false);
     }
 
@@ -3730,9 +4238,14 @@
     }
     if (state.dcsDirHandle) {
       await writeDcsBackupJson();
-      showToast(t("toastRestoredFromTrash", { name: restoredKb.name }), "success");
-    } else if (restoredKb.enabled) {
-      showToast(t("toastRestoredNoDcs", { name: restoredKb.name }), "warning", getLinkDcsToastAction());
+    }
+
+    if (restoredKb.enabled && !state.dcsDirHandle) {
+      showToast(
+        t("toastRestoredNoDcs", { name: restoredKb.name }),
+        "warning",
+        getLinkDcsToastAction()
+      );
     } else {
       showToast(t("toastRestoredFromTrash", { name: restoredKb.name }), "success");
     }
@@ -3794,7 +4307,7 @@
 
       const metaEl = document.createElement("div");
       metaEl.className = "trash-item-meta";
-      const folderLabel = item.targetFolder || "Global";
+      const folderLabel = item.targetFolder ? formatTargetBadge(item.targetFolder) : "Global";
       const modeLabel = item.mode === "image" ? t("modeImage") : t("modeText");
       metaEl.textContent = t("trashMetaLine", { folder: folderLabel, mode: modeLabel });
 
@@ -3998,6 +4511,9 @@
       reconnectSavedDcsDirectory(true);
     }
   });
+  el.btnMapsHelpInline?.addEventListener("click", openOvgmeModal);
+  el.btnExportMapsZipInline?.addEventListener("click", exportMapsZip);
+  el.btnExportMapsZip?.addEventListener("click", exportMapsZip);
   el.btnNew.addEventListener("click", createNewKneeboard);
   el.btnSave.addEventListener("click", saveCurrentKneeboard);
   el.btnDelete.addEventListener("click", deleteCurrentKneeboard);
@@ -4975,11 +5491,33 @@
     el.helpModal.classList.add("hidden");
   }
 
+  function openOvgmeModal() {
+    closeHelpModal();
+    el.ovgmeModal?.classList.remove("hidden");
+    el.btnCloseOvgme?.focus();
+  }
+
+  function closeOvgmeModal() {
+    el.ovgmeModal?.classList.add("hidden");
+  }
+
   el.btnHelp.addEventListener("click", openHelpModal);
   el.btnCloseHelp.addEventListener("click", closeHelpModal);
   el.helpModal.addEventListener("click", (e) => {
     if (e.target === el.helpModal) {
       closeHelpModal();
+    }
+  });
+  el.helpModalBody.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-ovgme]")) {
+      openOvgmeModal();
+    }
+  });
+
+  el.btnCloseOvgme?.addEventListener("click", closeOvgmeModal);
+  el.ovgmeModal?.addEventListener("click", (e) => {
+    if (e.target === el.ovgmeModal) {
+      closeOvgmeModal();
     }
   });
 
@@ -5017,6 +5555,11 @@
     }
 
     if (e.key === "Escape") {
+      if (el.ovgmeModal && !el.ovgmeModal.classList.contains("hidden")) {
+        e.preventDefault();
+        closeOvgmeModal();
+        return;
+      }
       if (!el.trashModal.classList.contains("hidden")) {
         e.preventDefault();
         closeTrashModal();

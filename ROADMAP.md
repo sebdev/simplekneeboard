@@ -8,7 +8,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ## À faire — Prioritaire
 
 - [ ] *(Ajoute ici tes prochaines priorités…)*
-
+- [ ] ne pas afficher le détail du chemin utilisé dans les dossiers affiché : ne laisser que le nom du dossier DCS sélection
 ---
 
 ## Idées / Évolutions futures (Backlog)
@@ -38,6 +38,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Bouton cliquable **`# Titre`**, bouton **`✕`** pour retirer une image, barre de symboles spéciaux (`→ ← ↑ ↓...`), alignement gauche/centré/droite et marges réduites (`a3fffcf`, `2d8a299`, `925c13d`)
 
 ### Images, Formats & Appareils DCS
+- [x] Support des kneeboards spécifiques aux **maps DCS** via export **`Maps .zip`** (`SimpleKB-Maps.zip` conforme à `GME_ZipIsValidMod` d'**OvGME** : `SimpleKB-Maps/Mods/terrains/<Map>/Kneeboard/*.png` + `README.txt`/`VERSION.txt`, 14 maps prédéfinies + map personnalisée, tutoriel dédié séparé dans l'app et [OVGME.md](OVGME.md))
 - [x] Passage du rendu global au format `1024 × 1536 px` (`2:3`) pour tous les kneeboards (export PNG et aperçus visuel/image)
 - [x] Liste déroulante `Target Folder` à valeurs fixes avec autocomplétion (`GLOBAL` + 18 appareils DCS) et option **Dossier personnalisé…** en bas de liste
 - [x] Boutons **Importer une image** / **Remplacer l'image** directement dans la zone centrale du mode Image
