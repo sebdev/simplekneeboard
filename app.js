@@ -5,9 +5,6 @@
     KNEEBOARDS: "simplekb_kneeboards_v1",
     SELECTED_ID: "simplekb_selected_id_v1",
     THEME: "simplekb_theme_v1",
-    KEYWORDS: "simplekb_keywords_v1",
-    KEYWORDS_BLUE: "simplekb_keywords_blue_v1",
-    KEYWORDS_GREEN: "simplekb_keywords_green_v1",
     LANG: "simplekb_lang_v1",
     INITIALIZED: "simplekb_initialized_v1"
   };
@@ -38,9 +35,9 @@
       namePlaceholder: "Nom de la planchette...",
       modeText: "Texte",
       modeImage: "Image",
-      viewSplit: "Éditeur + Aperçu",
-      viewEdit: "Éditeur seul",
-      viewPreview: "Aperçu seul",
+      viewSplit: "Mixte",
+      viewEdit: "Texte",
+      viewPreview: "Visuel",
       columnsTitle: "Disposition du texte sur la planchette",
       labelColumns: "Colonnes :",
       opt2Cols: "2 colonnes",
@@ -51,14 +48,6 @@
       themeLight: "Papier clair",
       themeDark: "Tactique sombre",
       themeBlack: "Noir",
-      kwRedTitle: "Mots-clés automatiquement colorés en rouge",
-      labelRed: "Rouge :",
-      kwBlueTitle: "Mots-clés automatiquement colorés en bleu",
-      labelBlue: "Bleu :",
-      kwBluePlaceholder: "ex: TACAN, ILS, TGP",
-      kwGreenTitle: "Mots-clés automatiquement colorés en vert",
-      labelGreen: "Vert :",
-      kwGreenPlaceholder: "ex: ON, READY, SAFE",
       undoTitle: "Annuler (Ctrl+Z)",
       redoTitle: "Rétablir (Ctrl+Y / Ctrl+Maj+Z)",
       fmtHeading: "# Titre",
@@ -78,9 +67,10 @@
       inlineImageTitle: "Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)",
       inlineImgSmaller: "Réduire l'image",
       inlineImgLarger: "Agrandir l'image",
+      inlineImgRemove: "Retirer l'image",
       splitImgLeftTitle: "Placer l'image à gauche du texte",
       splitImgRightTitle: "Placer l'image à droite du texte",
-      labelSymbols: "Symboles :",
+      visualColPlaceholder: "Cliquez ici pour écrire directement sur la planchette...",
       syntaxTagsHtml: "<code># Titre</code><code>**gras**</code><code>[r:rouge]</code><code>[b:bleu]</code><code>[v:vert]</code><code>[c] centré</code><code>[d] droite</code><code>texte | [img:id]</code>",
       colLeft: "Colonne gauche",
       colSingle: "Contenu",
@@ -162,25 +152,25 @@
           </ul>
         </section>
         <section class="help-section">
-          <h3>2. Éditer une planchette Texte (1 ou 2 colonnes)</h3>
+          <h3>2. Éditer une planchette Texte / Visuel (1 ou 2 colonnes)</h3>
           <ul>
-            <li><strong>Colonnes</strong> : choisissez <strong>2 colonnes</strong> (par défaut) ou <strong>1 colonne</strong> pleine largeur pour les fiches plus larges.</li>
-            <li><strong>Feuille</strong> : <em>Papier gris</em> (par défaut, doux pour les yeux), <em>Papier clair</em> ou <em>Tactique sombre</em>.</li>
+            <li><strong>Modes d'affichage</strong> : éditez directement sur la feuille en mode <strong>Visuel</strong> (par défaut), affichez les deux côte à côte en mode <strong>Mixte</strong>, ou passez en mode <strong>Texte</strong> brut à tout moment.</li>
+            <li><strong>Colonnes &amp; Feuille</strong> : choisissez <strong>2 colonnes</strong> ou <strong>1 colonne</strong>, et <em>Papier gris</em>, <em>Papier clair</em> ou <em>Tactique sombre</em>.</li>
             <li><strong>Mise en forme</strong> :
               <ul>
-                <li><code># Titre</code> en début de ligne → titre de section en gras souligné.</li>
-                <li><code>**texte**</code> (ou bouton <strong>G</strong>) → texte en gras.</li>
-                <li><code>[r:texte]</code>, <code>[b:texte]</code>, <code>[v:texte]</code> (ou boutons <strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> sur votre sélection) → coloration ponctuelle.</li>
-                <li><code>[c] </code> / <code>[d] </code> en début de ligne (ou boutons d'alignement gauche / centré / droite) → aligner titres, textes et images.</li>
+                <li><strong># Titre</strong> (ou <code># Titre</code> en début de ligne) → titre de section en gras souligné.</li>
+                <li><strong>G</strong> (ou <code>**texte**</code>) → texte en gras.</li>
+                <li><strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> (ou <code>[r:...]</code>, <code>[b:...]</code>, <code>[v:...]</code>) → coloration ponctuelle.</li>
+                <li>Boutons d'alignement (ou <code>[c] </code> / <code>[d] </code>) → aligner titres, textes et images (gauche, centré, droite).</li>
+                <li><strong>Barre de symboles</strong> : insérez en un clic <code>→ ← ↑ ↓ ↔ — • ✓ ✕ ° ± × ▲ ▼ ★</code>.</li>
               </ul>
             </li>
-            <li><strong>Mots-clés automatiques</strong> : les champs <strong>Rouge</strong>, <strong>Bleu</strong> et <strong>Vert</strong> de la barre d'édition colorent automatiquement les mots entiers correspondants (séparés par des virgules) sur toutes vos fiches.</li>
             <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne :
               <ul>
                 <li><strong>Sur une ligne vide</strong> : image pleine largeur (<code>[img:img-1]</code>).</li>
-                <li><strong>Sur une ligne de texte</strong> : le séparateur <code>|</code> est ajouté automatiquement (<code>Texte | [img:img-1:30%]</code>, ou <code>[img:img-1:30%] | Texte</code> si le curseur est en début de ligne). Toutes les vignettes s'alignent verticalement, et <code>\\</code> permet d'écrire le texte sur plusieurs lignes à côté de la photo.</li>
+                <li><strong>Sur une ligne de texte</strong> : le séparateur <code>|</code> est ajouté automatiquement (<code>Texte | [img:img-1:30%]</code>, ou <code>[img:img-1:30%] | Texte</code> si le curseur est en début de ligne). Toutes les vignettes s'alignent verticalement ; <code>Maj+Entrée</code> (ou <code>\\</code>) ajoute une sous-ligne à côté de la photo, et <code>Entrée</code> crée une nouvelle ligne en dessous.</li>
               </ul>
-              Survolez n'importe quelle image dans l'aperçu pour ajuster sa taille, son alignement ou basculer gauche/droite.
+              Survolez n'importe quelle image sur la feuille pour ajuster sa taille (<code>−</code>/<code>+</code>), son alignement, basculer gauche/droite (<code>◀</code>/<code>▶</code>) ou la retirer (<code>✕</code>).
             </li>
           </ul>
         </section>
@@ -195,8 +185,8 @@
         <section class="help-section">
           <h3>4. Sauvegarde, restauration et raccourcis</h3>
           <ul>
-            <li><strong>Sauvegarde automatique</strong> : vos fiches, images intégrées et listes de mots-clés couleur sont enregistrées dans le navigateur (<code>localStorage</code>) ainsi que dans <code>simplekb-data.json</code> à l'intérieur du dossier <code>Kneeboard</code>.</li>
-            <li><strong>Sauvegarder .json / Charger .json</strong> (en bas à droite) : exportez ou restaurez toutes vos planchettes (textes, images et mots-clés) dans un fichier portable.</li>
+            <li><strong>Sauvegarde automatique</strong> : vos fiches et images intégrées sont enregistrées dans le navigateur (<code>localStorage</code>) ainsi que dans <code>simplekb-data.json</code> à l'intérieur du dossier <code>Kneeboard</code>.</li>
+            <li><strong>Sauvegarder .json / Charger .json</strong> (en bas à droite) : exportez ou restaurez toutes vos planchettes (textes et images) dans un fichier portable.</li>
             <li><strong>Exporter en PNG</strong> : télécharge directement le PNG final de la planchette affichée.</li>
           </ul>
           <div class="shortcuts-grid">
@@ -233,9 +223,9 @@
       namePlaceholder: "Kneeboard name...",
       modeText: "Text",
       modeImage: "Image",
-      viewSplit: "Editor + Preview",
-      viewEdit: "Editor only",
-      viewPreview: "Preview only",
+      viewSplit: "Split",
+      viewEdit: "Text",
+      viewPreview: "Visual",
       columnsTitle: "Text layout on the kneeboard",
       labelColumns: "Columns:",
       opt2Cols: "2 columns",
@@ -246,14 +236,6 @@
       themeLight: "Light paper",
       themeDark: "Tactical dark",
       themeBlack: "Black",
-      kwRedTitle: "Keywords automatically highlighted in red",
-      labelRed: "Red:",
-      kwBlueTitle: "Keywords automatically highlighted in blue",
-      labelBlue: "Blue:",
-      kwBluePlaceholder: "e.g., TACAN, ILS, TGP",
-      kwGreenTitle: "Keywords automatically highlighted in green",
-      labelGreen: "Green:",
-      kwGreenPlaceholder: "e.g., ON, READY, SAFE",
       undoTitle: "Undo (Ctrl+Z)",
       redoTitle: "Redo (Ctrl+Y / Ctrl+Shift+Z)",
       fmtHeading: "# Title",
@@ -273,9 +255,10 @@
       inlineImageTitle: "Insert an image into the active column (or Ctrl+V / drag & drop)",
       inlineImgSmaller: "Smaller image",
       inlineImgLarger: "Larger image",
+      inlineImgRemove: "Remove image",
       splitImgLeftTitle: "Place image on the left of text",
       splitImgRightTitle: "Place image on the right of text",
-      labelSymbols: "Symbols:",
+      visualColPlaceholder: "Click here to type directly on the kneeboard...",
       syntaxTagsHtml: "<code># Title</code><code>**bold**</code><code>[r:red]</code><code>[b:blue]</code><code>[v:green]</code><code>[c] center</code><code>[d] right</code><code>text | [img:id]</code>",
       colLeft: "Left column",
       colSingle: "Content",
@@ -357,25 +340,25 @@
           </ul>
         </section>
         <section class="help-section">
-          <h3>2. Edit a Text Kneeboard (1 or 2 columns)</h3>
+          <h3>2. Edit a Text / Visual Kneeboard (1 or 2 columns)</h3>
           <ul>
-            <li><strong>Columns</strong>: choose <strong>2 columns</strong> (default) or full-width <strong>1 column</strong> for wider sheets.</li>
-            <li><strong>Sheet</strong>: <em>Gray paper</em> (default, easy on the eyes), <em>Light paper</em>, or <em>Tactical dark</em>.</li>
+            <li><strong>View modes</strong>: edit directly on the sheet in <strong>Visual</strong> mode (default), see both side-by-side in <strong>Split</strong> mode, or switch to raw <strong>Text</strong> mode anytime.</li>
+            <li><strong>Columns &amp; Sheet</strong>: choose <strong>2 columns</strong> or <strong>1 column</strong>, and <em>Gray paper</em>, <em>Light paper</em>, or <em>Tactical dark</em>.</li>
             <li><strong>Formatting</strong>:
               <ul>
-                <li><code># Title</code> at the start of a line → bold underlined section heading.</li>
-                <li><code>**text**</code> (or <strong>B</strong> button) → bold text.</li>
-                <li><code>[r:text]</code>, <code>[b:text]</code>, <code>[v:text]</code> (or <strong>Red</strong>, <strong>Blue</strong>, <strong>Green</strong> buttons on your selection) → inline color highlighting.</li>
-                <li><code>[c] </code> / <code>[d] </code> at the start of a line (or left / center / right alignment buttons) → align headings, text, and images.</li>
+                <li><strong># Title</strong> (or <code># Title</code> at line start) → bold underlined section heading.</li>
+                <li><strong>B</strong> (or <code>**text**</code>) → bold text.</li>
+                <li><strong>Red</strong>, <strong>Blue</strong>, <strong>Green</strong> (or <code>[r:...]</code>, <code>[b:...]</code>, <code>[v:...]</code>) → inline color highlighting.</li>
+                <li>Alignment buttons (or <code>[c] </code> / <code>[d] </code>) → align headings, text, and images (left, center, right).</li>
+                <li><strong>Symbol bar</strong>: click to insert <code>→ ← ↑ ↓ ↔ — • ✓ ✕ ° ± × ▲ ▼ ★</code>.</li>
               </ul>
             </li>
-            <li><strong>Automatic keywords</strong>: the <strong>Red</strong>, <strong>Blue</strong>, and <strong>Green</strong> inputs in the editor bar automatically highlight matching whole words (comma-separated) across all your kneeboards.</li>
             <li><strong>Insert images into a column</strong>: click <strong>+ Image</strong>, press <code>Ctrl+V</code> while your cursor is inside a column, or drag &amp; drop an image file onto a column:
               <ul>
                 <li><strong>On an empty line</strong>: standalone image (<code>[img:img-1]</code>).</li>
-                <li><strong>On a text line</strong>: the <code>|</code> separator is added automatically (<code>Text | [img:img-1:30%]</code>, or <code>[img:img-1:30%] | Text</code> if the cursor is at the start of the line). All thumbnails line up cleanly, and <code>\\</code> lets you wrap text onto multiple lines next to the image.</li>
+                <li><strong>On a text line</strong>: the <code>|</code> separator is added automatically (<code>Text | [img:img-1:30%]</code>, or <code>[img:img-1:30%] | Text</code> if the cursor is at the start of the line). All thumbnails line up cleanly; <code>Shift+Enter</code> (or <code>\\</code>) adds a sub-line next to the image, and <code>Enter</code> starts a new line below.</li>
               </ul>
-              Hover over any image in the preview to resize it, align it, or flip left/right.
+              Hover over any image on the sheet to resize it (<code>−</code>/<code>+</code>), align it, flip left/right (<code>◀</code>/<code>▶</code>), or remove it (<code>✕</code>).
             </li>
           </ul>
         </section>
@@ -390,8 +373,8 @@
         <section class="help-section">
           <h3>4. Backup, restore, and shortcuts</h3>
           <ul>
-            <li><strong>Auto-save</strong>: your kneeboards, embedded images, and colored keyword lists are saved in browser storage (<code>localStorage</code>) as well as in <code>simplekb-data.json</code> inside your linked <code>Kneeboard</code> folder.</li>
-            <li><strong>Save .json / Load .json</strong> (bottom right): export or restore all your kneeboards (text, images, and keywords) in a portable file.</li>
+            <li><strong>Auto-save</strong>: your kneeboards and embedded images are saved in browser storage (<code>localStorage</code>) as well as in <code>simplekb-data.json</code> inside your linked <code>Kneeboard</code> folder.</li>
+            <li><strong>Save .json / Load .json</strong> (bottom right): export or restore all your kneeboards (text and images) in a portable file.</li>
             <li><strong>Export PNG</strong>: directly downloads the final PNG of the active kneeboard.</li>
           </ul>
           <div class="shortcuts-grid">
@@ -405,7 +388,6 @@
     }
   };
 
-  const DEFAULT_KEYWORDS = "REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB";
   const CANVAS_WIDTH = 1024;
   const CANVAS_HEIGHT = 1365;
   const DCS_BACKUP_FILENAME = "simplekb-data.json";
@@ -425,45 +407,45 @@
         sheetTheme: "gray",
         imageBg: "black",
         colLeft: `# ATC / TOUR & TERRAIN
-REQ Takeoff — Demander décollage
-REQ Landing — Demander atterrissage
-REQ Taxi to Runway — Roulage piste
-REQ Startup — Mise en route
-SELECT Tune ATC — Régler fréquence ATC
-ABORT Takeoff — Annuler décollage
+[r:REQ] Takeoff — Demander décollage
+[r:REQ] Landing — Demander atterrissage
+[r:REQ] Taxi to Runway — Roulage piste
+[r:REQ] Startup — Mise en route
+[r:SELECT] Tune ATC — Régler fréquence ATC
+[r:ABORT] Takeoff — Annuler décollage
 
 # AWACS / OVERLORD
-REQ Bogey Dope — Cap / distance menace
-REQ Picture — Situation tactique globale
-REQ Declare — Identifier contact verrouillé
-REQ Vector to Homeplate — Cap retour base
-REQ Vector to Tanker — Cap ravitailleur
+[r:REQ] Bogey Dope — Cap / distance menace
+[r:REQ] Picture — Situation tactique globale
+[r:REQ] Declare — Identifier contact verrouillé
+[r:REQ] Vector to Homeplate — Cap retour base
+[r:REQ] Vector to Tanker — Cap ravitailleur
 
 # TANKER (TEXACO / SHELL / ARCO)
-REQ Rejoin — Annoncer approche ravitailleur
-REQ Refuel — Prêt à ravitailler (Precontact)
-GO — Autorisation / Prêt (Clear)
-ABORT — Interrompre ravitaillement`,
+[r:REQ] Rejoin — Annoncer approche ravitailleur
+[r:REQ] Refuel — Prêt à ravitailler (Precontact)
+[r:GO] — Autorisation / Prêt (Clear)
+[r:ABORT] — Interrompre ravitaillement`,
         colRight: `# FLIGHT / AILIERS
-GO Trail / Spread / Echelon — Formation
-ENGAGE Bandits — Engager chasseurs
-ENGAGE Ground Targets — Attaquer sol
-ENGAGE My Target — Engager ma cible
-HOLD Position — Maintenir orbite
-RTB — Retour base (Rejoin & Land)
-GO Weapons Free / Weapons Hold
+[r:GO] Trail / Spread / Echelon — Formation
+[r:ENGAGE] Bandits — Engager chasseurs
+[r:ENGAGE] Ground Targets — Attaquer sol
+[r:ENGAGE] My Target — Engager ma cible
+[r:HOLD] Position — Maintenir orbite
+[r:RTB] — Retour base (Rejoin & Land)
+[r:GO] Weapons Free / Weapons Hold
 
 # JESTER / RIO (F-14)
-SELECT Radar Mode TWS / RWS
-SELECT Range 50 / 100 / 200
-REQ Target — Verrouiller cible
-SHOW Map / Marker — Afficher repère
+[r:SELECT] Radar Mode TWS / RWS
+[r:SELECT] Range 50 / 100 / 200
+[r:REQ] Target — Verrouiller cible
+[r:SHOW] Map / Marker — Afficher repère
 
 # SUPERCARRIER / MARSHALL
-REQ Inbound — Annoncer arrivée (Case I/III)
-REQ Ball / Clara — Visuel miroir appontage
-SELECT Tower / Marshall — Changer canal
-SHOW Kneeboard — Ouvrir/masquer planchette`,
+[r:REQ] Inbound — Annoncer arrivée (Case I/III)
+[r:REQ] Ball / Clara — Visuel miroir appontage
+[r:SELECT] Tower / Marshall — Changer canal
+[r:SHOW] Kneeboard — Ouvrir/masquer planchette`,
         imageDataUrl: null,
         writtenLocation: null,
         updatedAt: now - 3000
@@ -485,8 +467,8 @@ SHOW Kneeboard — Ouvrir/masquer planchette`,
 # 2. MOTEUR GAUCHE & INS
 **ENG CRANK** → L (dès 20% N2 : **THROTTLE L** → IDLE)
 **BLEED AIR** → NORM (cycle si besoin)
-SELECT **INS KNOB** → GND (ou CV sur porte-avions)
-SELECT **STD HDG** sur AMPCD (alignement rapide ~1m30)
+[r:SELECT] **INS KNOB** → GND (ou CV sur porte-avions)
+[r:SELECT] **STD HDG** sur AMPCD (alignement rapide ~1m30)
 **APU SW** → OFF après stabilisation
 
 # 3. AVIONIQUE & COMMANDES
@@ -499,21 +481,21 @@ SELECT **STD HDG** sur AMPCD (alignement rapide ~1m30)
 **INS** → NAV (ou IFA) dès OK
 **EJECTION SEAT** → ARM
 **CANOPY** → CLOSE
-REQ Taxi — Demander roulage
+[r:REQ] Taxi — Demander roulage
 
 # 5. FENCE IN (ENTRÉE ZONE)
 **MASTER ARM** → ARM
-SELECT **A/A** ou **A/G** Master Mode
-SELECT **RWR / DISPENSER** → ON / BYPASS
+[r:SELECT] **A/A** ou **A/G** Master Mode
+[r:SELECT] **RWR / DISPENSER** → ON / BYPASS
 **EXT LIGHTS** → OFF (ou NVG)
 **TGP / FLIR** → ON / STBY → A/G
-SHOW **SA PAGE** sur AMPCD
-SHOW **EW PAGE** ou **STORES** sur DDI G
+[r:SHOW] **SA PAGE** sur AMPCD
+[r:SHOW] **EW PAGE** ou **STORES** sur DDI G
 
 # 6. URGENCES / RAPPEL
-GO **HOOK** → DN (Case I/III uniquement)
-HOLD **BINGO** → Régler carburant mini
-ABORT **Jettison** → SELECT Stores + PUSH`,
+[r:GO] **HOOK** → DN (Case I/III uniquement)
+[r:HOLD] **BINGO** → Régler carburant mini
+[r:ABORT] **Jettison** → [r:SELECT] Stores + PUSH`,
         imageDataUrl: null,
         writtenLocation: null,
         updatedAt: now - 2000
@@ -527,30 +509,30 @@ ABORT **Jettison** → SELECT Stores + PUSH`,
         sheetTheme: "dark",
         imageBg: "black",
         colLeft: `# A-A RADAR & BVR (F-16C)
-SELECT **DOGFIGHT / MRM** (HOTAS)
+[r:SELECT] **DOGFIGHT / MRM** (HOTAS)
 **FCR** → RWS / TWS (TMS Right court = bascule)
 **TMS Up** → Verrouiller cible (STT / BUG)
 **TMS Down** → Déverrouiller / Reset
-REQ **IFF Scan** → TMS Left (Interrogateur)
-ENGAGE **AIM-120C** → Maintenir Pitbull (T-timer)
+[r:REQ] **IFF Scan** → TMS Left (Interrogateur)
+[r:ENGAGE] **AIM-120C** → Maintenir Pitbull (T-timer)
 
 # DATALINK / HSD
 **MIDS LVT** → ON (console droite)
-SHOW **HSD** sur MFD Droit
-SELECT **FCR** sur MFD Gauche`,
+[r:SHOW] **HSD** sur MFD Droit
+[r:SELECT] **FCR** sur MFD Gauche`,
         colRight: `# A-G / TGP LITENING
-SELECT **A-G** Master Mode
+[r:SELECT] **A-G** Master Mode
 **TGP** → A-G / **LASER ARM** → ARM
 **TMS Up** → Point Track / Area Track
 **TMS Right** → Area Track
 **DMS Down** → SOI vers MFD actif
-ENGAGE **GBU-12** → Maintenir Pickle jusqu'au largage
+[r:ENGAGE] **GBU-12** → Maintenir Pickle jusqu'au largage
 
 # CONTRE-MESURES & RWR
 **RWR POWER** → ON / **CMDS** → SEMI ou AUTO
 **CMS Up** → Lancer programme chaff/flare
 **CMS Down** → Consentement AUTO
-RTB **TACAN / ILS** → DED T-ILS (1)`,
+[r:RTB] **TACAN / ILS** → DED T-ILS (1)`,
         imageDataUrl: null,
         writtenLocation: null,
         updatedAt: now - 1000
@@ -565,11 +547,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     kneeboards: [],
     selectedId: null,
     searchQuery: "",
-    textViewMode: "split",
-    keywordsRaw: DEFAULT_KEYWORDS,
-    keywordsBlueRaw: "",
-    keywordsGreenRaw: "",
-    activeColInput: null,
+    textViewMode: "visual",
+    activeColSide: "left",
     historyByKb: new Map(),
     dcsDirHandle: null,
     dcsDisplayLabel: "",
@@ -608,9 +587,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     btnViewPreview: document.getElementById("btnViewPreview"),
     columnsCountSelect: document.getElementById("columnsCountSelect"),
     sheetThemeSelect: document.getElementById("sheetThemeSelect"),
-    keywordsInput: document.getElementById("keywordsInput"),
-    keywordsBlueInput: document.getElementById("keywordsBlueInput"),
-    keywordsGreenInput: document.getElementById("keywordsGreenInput"),
 
     textWorkspace: document.getElementById("textWorkspace"),
     columnsEditor: document.getElementById("columnsEditor"),
@@ -740,6 +716,8 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     el.btnFmtBold.innerHTML = `<strong>${t("boldBtnLetter")}</strong>`;
     el.syntaxTags.innerHTML = t("syntaxTagsHtml");
     el.helpModalBody.innerHTML = t("helpModalHtml");
+    el.previewColLeft.dataset.placeholder = t("visualColPlaceholder");
+    el.previewColRight.dataset.placeholder = t("visualColPlaceholder");
     renderSymbolButtons();
 
     if (rerender) {
@@ -786,36 +764,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       .trim()
       .replace(/^[\\/]+|[\\/]+$/g, "")
       .replace(/[<>:"|?*\x00-\x1f]/g, "_");
-  }
-
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  function buildKeywordMatcher() {
-    const colorMap = new Map();
-    const sources = [
-      { raw: state.keywordsRaw, color: "red" },
-      { raw: state.keywordsBlueRaw, color: "blue" },
-      { raw: state.keywordsGreenRaw, color: "green" }
-    ];
-
-    for (const src of sources) {
-      const words = (src.raw || "").split(",").map((w) => w.trim()).filter(Boolean);
-      for (const word of words) {
-        if (!colorMap.has(word)) {
-          colorMap.set(word, src.color);
-        }
-      }
-    }
-
-    if (colorMap.size === 0) return null;
-    const sorted = Array.from(colorMap.keys()).sort((a, b) => b.length - a.length);
-    const pattern = sorted.map(escapeRegExp).join("|");
-    return {
-      regex: new RegExp(`\\b(${pattern})\\b`, "g"),
-      colorMap
-    };
   }
 
   function getSelectedKneeboard() {
@@ -927,9 +875,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     renderEditor();
 
     let targetInput = null;
-    if (snap.activeField === "colLeft" && kb.mode === "text") targetInput = el.colLeftInput;
-    else if (snap.activeField === "colRight" && kb.mode === "text" && kb.columns !== 1) targetInput = el.colRightInput;
-    else if (snap.activeField === "name") targetInput = el.editorNameInput;
+    if (snap.activeField === "name") {
+      targetInput = el.editorNameInput;
+    } else if (state.textViewMode !== "visual" && kb.mode === "text") {
+      if (snap.activeField === "colLeft") targetInput = el.colLeftInput;
+      else if (snap.activeField === "colRight" && kb.columns !== 1) targetInput = el.colRightInput;
+    }
 
     if (targetInput) {
       targetInput.focus();
@@ -937,6 +888,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const start = Math.min(snap.selStart ?? maxLen, maxLen);
       const end = Math.min(snap.selEnd ?? start, maxLen);
       targetInput.setSelectionRange(start, end);
+    } else if (state.textViewMode === "visual" && kb.mode === "text") {
+      const targetVisual =
+        snap.activeField === "colRight" && kb.columns !== 1 ? el.previewColRight : el.previewColLeft;
+      targetVisual.focus();
     }
   }
 
@@ -985,17 +940,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED);
       const savedKbs = localStorage.getItem(STORAGE_KEYS.KNEEBOARDS);
       const savedSelected = localStorage.getItem(STORAGE_KEYS.SELECTED_ID);
-      const savedKeywords = localStorage.getItem(STORAGE_KEYS.KEYWORDS);
-      const savedKeywordsBlue = localStorage.getItem(STORAGE_KEYS.KEYWORDS_BLUE);
-      const savedKeywordsGreen = localStorage.getItem(STORAGE_KEYS.KEYWORDS_GREEN);
-
-      if (savedKeywords !== null) state.keywordsRaw = savedKeywords;
-      if (savedKeywordsBlue !== null) state.keywordsBlueRaw = savedKeywordsBlue;
-      if (savedKeywordsGreen !== null) state.keywordsGreenRaw = savedKeywordsGreen;
-
-      el.keywordsInput.value = state.keywordsRaw;
-      el.keywordsBlueInput.value = state.keywordsBlueRaw;
-      el.keywordsGreenInput.value = state.keywordsGreenRaw;
 
       if (!initialized) {
         state.kneeboards = [];
@@ -1024,9 +968,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       } else {
         localStorage.removeItem(STORAGE_KEYS.SELECTED_ID);
       }
-      localStorage.setItem(STORAGE_KEYS.KEYWORDS, state.keywordsRaw);
-      localStorage.setItem(STORAGE_KEYS.KEYWORDS_BLUE, state.keywordsBlueRaw);
-      localStorage.setItem(STORAGE_KEYS.KEYWORDS_GREEN, state.keywordsGreenRaw);
     } catch {
       showToast(t("errStorageQuota"), "warning");
     }
@@ -1087,7 +1028,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return Math.max(5, Math.min(100, Number.isFinite(parsed) ? parsed : 100));
   }
 
-  function tokenizeInline(text, kwMatcher) {
+  function tokenizeInline(text) {
     const segments = [];
     const inlineParts = text.split(INLINE_TOKEN_RE);
 
@@ -1105,7 +1046,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       }
 
       if (part.startsWith("**") && part.length > 4 && part.endsWith("**")) {
-        pushKeywordSegments(part.slice(2, -2), true, null, kwMatcher, segments);
+        segments.push({ text: part.slice(2, -2), bold: true, color: null });
         continue;
       }
 
@@ -1116,31 +1057,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         continue;
       }
 
-      pushKeywordSegments(part, false, null, kwMatcher, segments);
+      segments.push({ text: part, bold: false, color: null });
     }
     return segments;
-  }
-
-  function pushKeywordSegments(content, baseBold, baseColor, kwMatcher, out) {
-    if (!kwMatcher) {
-      out.push({ text: content, bold: baseBold, color: baseColor });
-      return;
-    }
-
-    kwMatcher.regex.lastIndex = 0;
-    let lastIdx = 0;
-    let match;
-    while ((match = kwMatcher.regex.exec(content)) !== null) {
-      if (match.index > lastIdx) {
-        out.push({ text: content.slice(lastIdx, match.index), bold: baseBold, color: baseColor });
-      }
-      const matchedColor = kwMatcher.colorMap.get(match[0]) || "red";
-      out.push({ text: match[0], bold: true, color: matchedColor });
-      lastIdx = match.index + match[0].length;
-    }
-    if (lastIdx < content.length) {
-      out.push({ text: content.slice(lastIdx), bold: baseBold, color: baseColor });
-    }
   }
 
   const ALIGN_PREFIX_RE = /^\[(c|center|d|right|g|left)\]\s*(.*)$/i;
@@ -1203,7 +1122,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   function parseColumnLines(rawText) {
-    const kwMatcher = buildKeywordMatcher();
     const lines = (rawText || "").split(/\r?\n/);
     return lines.map((line) => {
       const trimmed = line.trim();
@@ -1240,32 +1158,47 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
           imageSide: splitMatch.imageSide,
           id: splitMatch.imgId,
           scalePct: splitMatch.scalePct,
-          subLines: subLineTexts.map((sub) => tokenizeInline(sub.trim(), kwMatcher))
+          subLines: subLineTexts.map((sub) => tokenizeInline(sub.trim()))
         };
       }
       return {
         type: "line",
         align,
-        segments: tokenizeInline(content, kwMatcher)
+        segments: tokenizeInline(content)
       };
     });
   }
 
-  function updateColumnLineAndRender(kb, colName, lines) {
-    const nextText = lines.join("\n");
-    if (colName === "colRight") {
-      kb.colRight = nextText;
-      el.colRightInput.value = nextText;
-      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
-    } else {
-      kb.colLeft = nextText;
-      el.colLeftInput.value = nextText;
-      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+  function commitColumnText(
+    kb,
+    colSide,
+    nextText,
+    { renderDom = true, renderTextarea = true, typing = false } = {}
+  ) {
+    const colName = colSide === "right" ? "colRight" : "colLeft";
+    kb[colName] = nextText;
+    if (renderTextarea) {
+      const inputEl = colSide === "right" ? el.colRightInput : el.colLeftInput;
+      if (inputEl.value !== nextText) {
+        inputEl.value = nextText;
+      }
+    }
+    if (renderDom) {
+      const previewEl = colSide === "right" ? el.previewColRight : el.previewColLeft;
+      renderColumnToDom(previewEl, nextText, kb.inlineImages);
     }
     kb.updatedAt = Date.now();
     saveState();
-    syncHistoryHead(kb);
-    updateUndoRedoButtons();
+    if (typing) {
+      recordTypingChange(kb, colName);
+    } else {
+      syncHistoryHead(kb);
+      updateUndoRedoButtons();
+    }
+  }
+
+  function updateColumnLineAndRender(kb, colName, lines) {
+    commitColumnText(kb, colName === "colRight" ? "right" : "left", lines.join("\n"));
   }
 
   function getNextScalePct(currentPct, deltaDir, minPct = 5, maxPct = 100) {
@@ -1310,6 +1243,37 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
     recordDiscreteChange(kb);
     lines[lineIndex] = nextLine;
+    updateColumnLineAndRender(kb, colName, lines);
+  }
+
+  function removeInlineImage(colName, lineIndex, imgOccurrence = 0) {
+    const kb = getSelectedKneeboard();
+    if (!kb || kb.mode !== "text") return;
+    const raw = colName === "colRight" ? kb.colRight : kb.colLeft;
+    const lines = (raw || "").split(/\r?\n/);
+    const line = lines[lineIndex];
+    if (typeof line !== "string") return;
+
+    const { align, content } = extractLineAlignment(line.trim());
+    const splitMatch = matchSplitRowContent(content);
+    recordDiscreteChange(kb);
+
+    if (splitMatch) {
+      const subLines = splitMatch.textRaw
+        .split(/\\\\|<br\s*\/?>/i)
+        .map((s) => formatAlignedContent(s.trim(), align));
+      lines.splice(lineIndex, 1, ...subLines);
+    } else if (INLINE_IMG_TAG_RE.test(content)) {
+      lines.splice(lineIndex, 1);
+    } else {
+      let currentOcc = 0;
+      const nextLine = line
+        .replace(INLINE_IMG_GLOBAL_RE, (fullMatch) => (currentOcc++ === imgOccurrence ? "" : fullMatch))
+        .replace(/  +/g, " ")
+        .trim();
+      lines[lineIndex] = nextLine;
+    }
+
     updateColumnLineAndRender(kb, colName, lines);
   }
 
@@ -1400,6 +1364,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const maxPct = controlMode === "split" ? SPLIT_ROW_MAX_PCT : 100;
     const controls = document.createElement("div");
     controls.className = "kb-inline-img-controls";
+    controls.dataset.kbIgnore = "true";
 
     const btnMinus = document.createElement("button");
     btnMinus.type = "button";
@@ -1474,6 +1439,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       }
     }
 
+    const sepRemove = document.createElement("span");
+    sepRemove.className = "kb-img-ctrl-sep";
+    const btnRemove = document.createElement("button");
+    btnRemove.type = "button";
+    btnRemove.className = "kb-img-remove-btn";
+    btnRemove.textContent = "✕";
+    btnRemove.title = t("inlineImgRemove");
+    btnRemove.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeInlineImage(colName, lineIndex, imgOccurrence);
+    });
+    controls.append(sepRemove, btnRemove);
+
     return controls;
   }
 
@@ -1486,6 +1464,9 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         if (src) {
           const chipWrap = document.createElement("span");
           chipWrap.className = "kb-inline-chip-wrap";
+          chipWrap.contentEditable = "false";
+          chipWrap.dataset.imgId = seg.id;
+          chipWrap.dataset.scalePct = String(seg.scalePct);
           chipWrap.style.width = `${seg.scalePct}%`;
 
           const img = document.createElement("img");
@@ -1513,6 +1494,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       } else if (seg.color) {
         const span = document.createElement("span");
         span.className = `kw-${seg.color}`;
+        span.dataset.manualColor = seg.color;
         span.textContent = seg.text;
         targetEl.appendChild(span);
       } else if (seg.bold) {
@@ -1529,17 +1511,25 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     container.innerHTML = "";
     const colName = container === el.previewColRight ? "colRight" : "colLeft";
     const parsed = parseColumnLines(rawText);
+    if (parsed.length === 1 && parsed[0].type === "spacer") {
+      return;
+    }
     for (let idx = 0; idx < parsed.length; idx++) {
       const item = parsed[idx];
       if (item.type === "spacer") {
         const spacer = document.createElement("div");
         spacer.className = "kb-spacer";
+        spacer.appendChild(document.createElement("br"));
         container.appendChild(spacer);
       } else if (item.type === "image") {
         const src = inlineImages && inlineImages[item.id];
         if (src) {
           const wrap = document.createElement("div");
           wrap.className = "kb-inline-img-wrap";
+          wrap.contentEditable = "false";
+          wrap.dataset.imgId = item.id;
+          wrap.dataset.scalePct = String(item.scalePct);
+          wrap.dataset.align = item.align;
 
           const img = document.createElement("img");
           img.className = `kb-inline-img align-${item.align}`;
@@ -1567,18 +1557,26 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       } else if (item.type === "split-row") {
         const row = document.createElement("div");
         row.className = "kb-split-row";
+        row.dataset.side = item.imageSide;
 
         const textCol = document.createElement("div");
         textCol.className = `kb-split-text align-${item.align}`;
         for (const subSegs of item.subLines) {
           const subDiv = document.createElement("div");
           subDiv.className = "kb-split-subline";
-          appendSegmentsToElement(subDiv, subSegs, colName, idx, item.align, inlineImages);
+          if (subSegs.length === 0) {
+            subDiv.appendChild(document.createElement("br"));
+          } else {
+            appendSegmentsToElement(subDiv, subSegs, colName, idx, item.align, inlineImages);
+          }
           textCol.appendChild(subDiv);
         }
 
         const imgCol = document.createElement("div");
         imgCol.className = "kb-split-img-wrap";
+        imgCol.contentEditable = "false";
+        imgCol.dataset.imgId = item.id;
+        imgCol.dataset.scalePct = String(item.scalePct);
         imgCol.style.width = `${item.scalePct}%`;
 
         const src = inlineImages && inlineImages[item.id];
@@ -1624,6 +1622,163 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
         container.appendChild(p);
       }
     }
+  }
+
+  function getElementAlign(node) {
+    if (!node || node.nodeType !== Node.ELEMENT_NODE) return "left";
+    if (node.classList.contains("align-center")) return "center";
+    if (node.classList.contains("align-right")) return "right";
+    return "left";
+  }
+
+  function serializeInlineNodes(node) {
+    let out = "";
+    for (const child of node.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        out += child.nodeValue.replace(/\u200B/g, "");
+        continue;
+      }
+      if (child.nodeType !== Node.ELEMENT_NODE) continue;
+      if (child.dataset?.kbIgnore === "true") continue;
+      if (child.classList.contains("kb-inline-chip-wrap")) {
+        const id = child.dataset.imgId;
+        const pct = clampScalePct(child.dataset.scalePct);
+        if (id) {
+          out += pct === 100 ? `[img:${id}]` : `[img:${id}:${pct}%]`;
+        }
+        continue;
+      }
+      if (child.tagName === "BR") continue;
+
+      const inner = serializeInlineNodes(child);
+      if (
+        child.dataset?.manualColor ||
+        child.classList.contains("kw-red") ||
+        child.classList.contains("kw-blue") ||
+        child.classList.contains("kw-green")
+      ) {
+        if (!inner) continue;
+        const color =
+          child.dataset?.manualColor ||
+          (child.classList.contains("kw-red")
+            ? "red"
+            : child.classList.contains("kw-blue")
+              ? "blue"
+              : "green");
+        const code = color === "red" ? "r" : color === "blue" ? "b" : "v";
+        out += `[${code}:${inner}]`;
+      } else if (child.tagName === "STRONG" || child.tagName === "B") {
+        if (inner) out += `**${inner}**`;
+      } else {
+        out += inner;
+      }
+    }
+    return out;
+  }
+
+  function serializeDomColumnToText(container) {
+    const lines = [];
+    let bareBuffer = "";
+
+    const flushBare = () => {
+      if (bareBuffer) {
+        lines.push(bareBuffer);
+        bareBuffer = "";
+      }
+    };
+
+    for (const child of container.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        bareBuffer += child.nodeValue.replace(/\u200B/g, "");
+        continue;
+      }
+      if (child.nodeType !== Node.ELEMENT_NODE) continue;
+
+      if (child.tagName === "BR") {
+        flushBare();
+        lines.push("");
+        continue;
+      }
+
+      if (
+        child.tagName === "SPAN" ||
+        child.tagName === "STRONG" ||
+        child.tagName === "B" ||
+        child.classList.contains("kb-inline-chip-wrap")
+      ) {
+        const wrapper = document.createDocumentFragment();
+        wrapper.appendChild(child.cloneNode(true));
+        bareBuffer += serializeInlineNodes(wrapper);
+        continue;
+      }
+
+      flushBare();
+
+      if (child.classList.contains("kb-inline-img-wrap")) {
+        const id = child.dataset.imgId;
+        const pct = clampScalePct(child.dataset.scalePct);
+        const align = child.dataset.align || getElementAlign(child);
+        if (id) {
+          lines.push(formatAlignedContent(pct === 100 ? `[img:${id}]` : `[img:${id}:${pct}%]`, align));
+        }
+        continue;
+      }
+
+      if (child.classList.contains("kb-split-row")) {
+        const imgWrap = child.querySelector(".kb-split-img-wrap");
+        const textCol = child.querySelector(".kb-split-text");
+        const side = child.dataset.side || "right";
+        const align = getElementAlign(textCol);
+
+        const subTexts = [];
+        if (textCol) {
+          for (const sub of textCol.childNodes) {
+            if (sub.nodeType === Node.TEXT_NODE) {
+              const tVal = sub.nodeValue.replace(/\u200B/g, "");
+              if (tVal.trim()) subTexts.push(tVal);
+            } else if (sub.nodeType === Node.ELEMENT_NODE) {
+              subTexts.push(serializeInlineNodes(sub).trim());
+            }
+          }
+        }
+        while (subTexts.length > 1 && !subTexts[subTexts.length - 1]) {
+          subTexts.pop();
+        }
+        const joinedText = subTexts.join(" \\\\ ").trim();
+        const imgId = imgWrap?.dataset.imgId;
+        const pct = clampSplitScalePct(imgWrap?.dataset.scalePct);
+
+        if (imgId && joinedText) {
+          const imgTag = `[img:${imgId}:${pct}%]`;
+          const rawSplit = side === "left" ? `${imgTag} | ${joinedText}` : `${joinedText} | ${imgTag}`;
+          lines.push(formatAlignedContent(rawSplit, align));
+        } else if (imgId) {
+          lines.push(formatAlignedContent(`[img:${imgId}:${pct}%]`, align));
+        } else if (joinedText) {
+          lines.push(...subTexts.map((s) => formatAlignedContent(s, align)));
+        }
+        continue;
+      }
+
+      const align = getElementAlign(child);
+      if (child.classList.contains("kb-section-title")) {
+        const hText = child.textContent.replace(/\u200B/g, "").trim();
+        if (hText) {
+          lines.push(formatAlignedContent(`# ${hText}`, align));
+        } else if (child.dataset.keepEmptyHeading === "1") {
+          lines.push(formatAlignedContent("# ", align));
+        } else {
+          lines.push("");
+        }
+        continue;
+      }
+
+      const lineVal = serializeInlineNodes(child).replace(/\u200B/g, "");
+      lines.push(lineVal.trim() ? formatAlignedContent(lineVal, align) : "");
+    }
+
+    flushBare();
+    return lines.join("\n");
   }
 
   // ==========================================
@@ -2272,9 +2427,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     return {
       version: 1,
       exportedAt: new Date().toISOString(),
-      keywordsRaw: state.keywordsRaw,
-      keywordsBlueRaw: state.keywordsBlueRaw,
-      keywordsGreenRaw: state.keywordsGreenRaw,
       kneeboards: state.kneeboards.map((kb) => ({
         ...kb,
         writtenLocation: null
@@ -2316,37 +2468,12 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       };
     });
 
-    const keywordsRaw =
-      !Array.isArray(rawData) && typeof rawData?.keywordsRaw === "string"
-        ? rawData.keywordsRaw
-        : null;
-    const keywordsBlueRaw =
-      !Array.isArray(rawData) && typeof rawData?.keywordsBlueRaw === "string"
-        ? rawData.keywordsBlueRaw
-        : null;
-    const keywordsGreenRaw =
-      !Array.isArray(rawData) && typeof rawData?.keywordsGreenRaw === "string"
-        ? rawData.keywordsGreenRaw
-        : null;
-
-    return { kneeboards: normalized, keywordsRaw, keywordsBlueRaw, keywordsGreenRaw };
+    return { kneeboards: normalized };
   }
 
   function applyBackupPayload(payload) {
     state.kneeboards = payload.kneeboards;
     state.selectedId = payload.kneeboards[0]?.id || null;
-    if (payload.keywordsRaw !== null) {
-      state.keywordsRaw = payload.keywordsRaw;
-      el.keywordsInput.value = state.keywordsRaw;
-    }
-    if (payload.keywordsBlueRaw !== null) {
-      state.keywordsBlueRaw = payload.keywordsBlueRaw;
-      el.keywordsBlueInput.value = state.keywordsBlueRaw;
-    }
-    if (payload.keywordsGreenRaw !== null) {
-      state.keywordsGreenRaw = payload.keywordsGreenRaw;
-      el.keywordsGreenInput.value = state.keywordsGreenRaw;
-    }
     saveState();
     renderTable();
     renderEditor();
@@ -2504,6 +2631,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.colRightInput.value = "";
       el.previewColLeft.innerHTML = "";
       el.previewColRight.innerHTML = "";
+      el.previewColLeft.contentEditable = "false";
+      el.previewColRight.contentEditable = "false";
+      el.previewColLeft.classList.remove("is-visual-editable");
+      el.previewColRight.classList.remove("is-visual-editable");
       el.sheetPreviewTitle.textContent = t("noKneeboard");
       el.sheetTargetBadge.textContent = "-";
       el.textToolbar.classList.remove("hidden");
@@ -2541,8 +2672,17 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       el.kneeboardSheet.classList.remove("sheet-light", "sheet-gray", "sheet-dark");
       el.kneeboardSheet.classList.add(`sheet-${sheetTheme}`);
 
+      el.previewColLeft.contentEditable = "true";
+      el.previewColRight.contentEditable = isSingleCol ? "false" : "true";
+      el.previewColLeft.classList.add("is-visual-editable");
+      el.previewColRight.classList.toggle("is-visual-editable", !isSingleCol);
+
       renderTextPreview(kb);
     } else {
+      el.previewColLeft.contentEditable = "false";
+      el.previewColRight.contentEditable = "false";
+      el.previewColLeft.classList.remove("is-visual-editable");
+      el.previewColRight.classList.remove("is-visual-editable");
       renderImagePreview(kb);
     }
   }
@@ -2586,12 +2726,19 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   }
 
   function setTextViewMode(view) {
-    state.textViewMode = view;
-    el.textWorkspace.classList.remove("view-split", "view-edit", "view-preview");
-    el.textWorkspace.classList.add(`view-${view}`);
-    el.btnViewSplit.classList.toggle("active", view === "split");
-    el.btnViewEdit.classList.toggle("active", view === "edit");
-    el.btnViewPreview.classList.toggle("active", view === "preview");
+    const normalized = view === "preview" ? "visual" : view;
+    state.textViewMode =
+      normalized === "split" || normalized === "edit" ? normalized : "visual";
+    el.textWorkspace.classList.remove("view-visual", "view-split", "view-edit");
+    el.textWorkspace.classList.add(`view-${state.textViewMode}`);
+    el.btnViewPreview.classList.toggle("active", state.textViewMode === "visual");
+    el.btnViewSplit.classList.toggle("active", state.textViewMode === "split");
+    el.btnViewEdit.classList.toggle("active", state.textViewMode === "edit");
+
+    const kb = getSelectedKneeboard();
+    if (kb && kb.mode === "text" && state.textViewMode !== "edit") {
+      renderTextPreview(kb);
+    }
   }
 
   function renderTable() {
@@ -3003,15 +3150,15 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
 
   el.btnViewSplit.addEventListener("click", () => setTextViewMode("split"));
   el.btnViewEdit.addEventListener("click", () => setTextViewMode("edit"));
-  el.btnViewPreview.addEventListener("click", () => setTextViewMode("preview"));
+  el.btnViewPreview.addEventListener("click", () => setTextViewMode("visual"));
 
   el.columnsCountSelect.addEventListener("change", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
     recordDiscreteChange(kb);
     kb.columns = e.target.value === "1" ? 1 : 2;
-    if (kb.columns === 1 && state.activeColInput === el.colRightInput) {
-      state.activeColInput = el.colLeftInput;
+    if (kb.columns === 1 && state.activeColSide === "right") {
+      state.activeColSide = "left";
     }
     kb.updatedAt = Date.now();
     syncHistoryHead(kb);
@@ -3039,51 +3186,216 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     renderImagePreview(kb);
   });
 
-  function bindKeywordInput(inputEl, stateKey) {
-    inputEl.addEventListener("input", (e) => {
-      state[stateKey] = e.target.value;
-      saveState();
-      const kb = getSelectedKneeboard();
-      if (kb && kb.mode === "text") {
-        renderTextPreview(kb);
-      }
-    });
+  function getActiveColSide(kb) {
+    const isSingleCol = kb?.columns === 1;
+    return !isSingleCol && state.activeColSide === "right" ? "right" : "left";
   }
 
-  bindKeywordInput(el.keywordsInput, "keywordsRaw");
-  bindKeywordInput(el.keywordsBlueInput, "keywordsBlueRaw");
-  bindKeywordInput(el.keywordsGreenInput, "keywordsGreenRaw");
+  function getActiveVisualCol(kb) {
+    return getActiveColSide(kb) === "right" ? el.previewColRight : el.previewColLeft;
+  }
+
+  function getActiveTextTextarea(kb) {
+    return getActiveColSide(kb) === "right" ? el.colRightInput : el.colLeftInput;
+  }
+
+  function isVisualEditorActive(kb) {
+    if (!kb || kb.mode !== "text") return false;
+    const active = document.activeElement;
+    if (active === el.previewColLeft || active === el.previewColRight) return true;
+    if (active === el.colLeftInput || active === el.colRightInput) return false;
+    return state.textViewMode === "visual";
+  }
+
+  function getVisualRangeInCol(colEl) {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return null;
+    const range = sel.getRangeAt(0);
+    if (!colEl.contains(range.commonAncestorContainer)) return null;
+    return { sel, range };
+  }
+
+  function findTopLevelChild(colEl, node) {
+    let cur = node;
+    while (cur && cur.parentNode !== colEl) {
+      cur = cur.parentNode;
+    }
+    return cur && cur.parentNode === colEl ? cur : null;
+  }
+
+  function getVisualSelectedLineIndices(colEl) {
+    const children = Array.from(colEl.childNodes);
+    if (children.length === 0) return [0];
+    const selInfo = getVisualRangeInCol(colEl);
+    if (!selInfo) {
+      return [Math.max(0, children.length - 1)];
+    }
+    const { range } = selInfo;
+    const startEl = findTopLevelChild(colEl, range.startContainer);
+    const endEl = findTopLevelChild(colEl, range.endContainer);
+    const i1 = startEl ? children.indexOf(startEl) : 0;
+    const i2 = endEl ? children.indexOf(endEl) : i1;
+    const lo = Math.max(0, Math.min(i1, i2));
+    const hi = Math.max(lo, Math.max(i1, i2));
+    const out = [];
+    for (let i = lo; i <= hi; i++) out.push(i);
+    return out;
+  }
+
+  function placeCaretInVisualLine(colEl, lineIndex, atEnd = true) {
+    colEl.focus();
+    const sel = window.getSelection();
+    if (!sel) return;
+    const range = document.createRange();
+    const target = colEl.childNodes[lineIndex];
+    if (!target) {
+      range.selectNodeContents(colEl);
+      range.collapse(false);
+    } else if (target.nodeType === Node.ELEMENT_NODE && target.classList.contains("kb-split-row")) {
+      const textCol = target.querySelector(".kb-split-text");
+      const subTarget = textCol?.lastElementChild || textCol || target;
+      range.selectNodeContents(subTarget);
+      range.collapse(!atEnd);
+    } else {
+      range.selectNodeContents(target);
+      range.collapse(!atEnd);
+    }
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function getVisualCaretSplitContext(colEl) {
+    const selInfo = getVisualRangeInCol(colEl);
+    if (!selInfo || colEl.childNodes.length === 0) {
+      return { lineIndex: Math.max(0, colEl.childNodes.length - 1), atStart: false, isEmptyLine: colEl.textContent.trim() === "" };
+    }
+    const { range } = selInfo;
+    const lineNode = findTopLevelChild(colEl, range.startContainer);
+    const children = Array.from(colEl.childNodes);
+    const lineIndex = lineNode ? Math.max(0, children.indexOf(lineNode)) : Math.max(0, children.length - 1);
+    if (!lineNode) {
+      return { lineIndex, atStart: false, isEmptyLine: true };
+    }
+    const lineText = lineNode.textContent.replace(/\u200B/g, "").trim();
+    const isEmptyLine =
+      lineText.length === 0 &&
+      !(lineNode.nodeType === Node.ELEMENT_NODE && lineNode.querySelector("img"));
+    const preRange = document.createRange();
+    preRange.selectNodeContents(lineNode);
+    preRange.setEnd(range.startContainer, range.startOffset);
+    const atStart = preRange.toString().replace(/\u200B/g, "").trim().length === 0;
+    return { lineIndex, atStart, isEmptyLine };
+  }
 
   function wrapSelectionInEditor(wrapStart, wrapEnd) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
+
+    if (isVisualEditorActive(kb)) {
+      applyVisualInlineFormat(kb, wrapStart);
+      return;
+    }
+
     recordDiscreteChange(kb);
-    const isSingleCol = kb.columns === 1;
-    const textarea = !isSingleCol && state.activeColInput === el.colRightInput
-      ? el.colRightInput
-      : el.colLeftInput;
+    const colSide = getActiveColSide(kb);
+    const textarea = getActiveTextTextarea(kb);
     const start = textarea.selectionStart ?? 0;
     const end = textarea.selectionEnd ?? 0;
     const selected = textarea.value.slice(start, end) || t("defaultSelectionWord");
     const before = textarea.value.slice(0, start);
     const after = textarea.value.slice(end);
-    textarea.value = before + wrapStart + selected + wrapEnd + after;
+    const nextText = before + wrapStart + selected + wrapEnd + after;
 
-    if (textarea === el.colRightInput) {
-      kb.colRight = textarea.value;
-      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
-    } else {
-      kb.colLeft = textarea.value;
-      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
-    }
-    kb.updatedAt = Date.now();
-    saveState();
-
+    commitColumnText(kb, colSide, nextText, { typing: false });
     textarea.focus();
     const selStart = start + wrapStart.length;
     textarea.setSelectionRange(selStart, selStart + selected.length);
-    syncHistoryHead(kb);
-    updateUndoRedoButtons();
+  }
+
+  function applyVisualInlineFormat(kb, wrapStart) {
+    const colSide = getActiveColSide(kb);
+    const colEl = getActiveVisualCol(kb);
+    colEl.focus();
+
+    let selInfo = getVisualRangeInCol(colEl);
+    if (!selInfo) {
+      placeCaretInVisualLine(colEl, Math.max(0, colEl.childNodes.length - 1), true);
+      selInfo = getVisualRangeInCol(colEl);
+      if (!selInfo) return;
+    }
+
+    const { sel, range } = selInfo;
+    const formatKind =
+      wrapStart === "**"
+        ? "bold"
+        : wrapStart === "[r:"
+          ? "red"
+          : wrapStart === "[b:"
+            ? "blue"
+            : "green";
+
+    const ancestorEl =
+      range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+        ? range.commonAncestorContainer
+        : range.commonAncestorContainer.parentElement;
+
+    const existingTag =
+      formatKind === "bold"
+        ? ancestorEl?.closest("strong, b")
+        : ancestorEl?.closest(`[data-manual-color="${formatKind}"], .kw-${formatKind}`);
+
+    if (existingTag && colEl.contains(existingTag)) {
+      recordDiscreteChange(kb);
+      const unwrappedRange = document.createRange();
+      const firstChild = existingTag.firstChild;
+      const lastChild = existingTag.lastChild;
+      const parent = existingTag.parentNode;
+      while (existingTag.firstChild) {
+        parent.insertBefore(existingTag.firstChild, existingTag);
+      }
+      parent.removeChild(existingTag);
+      if (firstChild && lastChild) {
+        unwrappedRange.setStartBefore(firstChild);
+        unwrappedRange.setEndAfter(lastChild);
+        sel.removeAllRanges();
+        sel.addRange(unwrappedRange);
+      }
+      commitColumnText(kb, colSide, serializeDomColumnToText(colEl), { renderDom: false });
+      return;
+    }
+
+    // Assure qu'il y ait un conteneur de ligne valide si la colonne est vide
+    if (colEl.childNodes.length === 0) {
+      const lineDiv = document.createElement("div");
+      lineDiv.className = "kb-line align-left";
+      colEl.appendChild(lineDiv);
+      range.selectNodeContents(lineDiv);
+    }
+
+    recordDiscreteChange(kb);
+    const node =
+      formatKind === "bold" ? document.createElement("strong") : document.createElement("span");
+    if (formatKind !== "bold") {
+      node.className = `kw-${formatKind}`;
+      node.dataset.manualColor = formatKind;
+    }
+
+    if (range.collapsed) {
+      node.textContent = t("defaultSelectionWord");
+      range.insertNode(node);
+    } else {
+      const extractedText = range.toString().replace(/\u200B/g, "");
+      range.deleteContents();
+      node.textContent = extractedText || t("defaultSelectionWord");
+      range.insertNode(node);
+    }
+
+    const newRange = document.createRange();
+    newRange.selectNodeContents(node);
+    sel.removeAllRanges();
+    sel.addRange(newRange);
+
+    commitColumnText(kb, colSide, serializeDomColumnToText(colEl), { renderDom: false });
   }
 
   function getSelectedLineBounds(textarea) {
@@ -3121,6 +3433,36 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function alignSelectedLines(align) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
+    const colSide = getActiveColSide(kb);
+
+    if (isVisualEditorActive(kb)) {
+      const colEl = getActiveVisualCol(kb);
+      const colName = colSide === "right" ? "colRight" : "colLeft";
+      const lines = (kb[colName] || "").split(/\r?\n/);
+      const indices = getVisualSelectedLineIndices(colEl);
+      let changed = false;
+
+      for (const idx of indices) {
+        if (idx >= lines.length) continue;
+        const trimmed = (lines[idx] || "").trim();
+        if (!trimmed) continue;
+        const { content } = extractLineAlignment(trimmed);
+        const nextLine = content ? formatAlignedContent(content, align) : "";
+        if (nextLine !== lines[idx]) {
+          lines[idx] = nextLine;
+          changed = true;
+        }
+      }
+      if (!changed) {
+        colEl.focus();
+        return;
+      }
+      recordDiscreteChange(kb);
+      commitColumnText(kb, colSide, lines.join("\n"));
+      placeCaretInVisualLine(colEl, indices[0], true);
+      return;
+    }
+
     const textarea = getActiveTextTextarea(kb);
     const { lineStart, lineEnd, block } = getSelectedLineBounds(textarea);
     const rawLines = block.split("\n");
@@ -3153,6 +3495,55 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function toggleHeadingOnSelectedLines() {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
+    const colSide = getActiveColSide(kb);
+
+    if (isVisualEditorActive(kb)) {
+      const colEl = getActiveVisualCol(kb);
+      const colName = colSide === "right" ? "colRight" : "colLeft";
+      const lines = (kb[colName] || "").split(/\r?\n/);
+      const indices = getVisualSelectedLineIndices(colEl);
+      const touched = indices.filter((i) => i < lines.length);
+      const nonEmpty = touched.filter((i) => lines[i].trim().length > 0);
+
+      if (nonEmpty.length === 0) {
+        const idx = touched[0] ?? 0;
+        const { align } = extractLineAlignment((lines[idx] || "").trim());
+        recordDiscreteChange(kb);
+        lines[idx] = formatAlignedContent("# ", align);
+        commitColumnText(kb, colSide, lines.join("\n"));
+        const titleEl = document.createElement("div");
+        titleEl.className = `kb-section-title align-${align}`;
+        titleEl.dataset.keepEmptyHeading = "1";
+        titleEl.appendChild(document.createElement("br"));
+        if (colEl.childNodes[idx]) {
+          colEl.replaceChild(titleEl, colEl.childNodes[idx]);
+        } else {
+          colEl.appendChild(titleEl);
+        }
+        placeCaretInVisualLine(colEl, idx, false);
+        return;
+      }
+
+      const allAreHeadings = nonEmpty.every((i) => {
+        const { content } = extractLineAlignment(lines[i].trim());
+        return /^#{1,3}\s+/.test(content);
+      });
+
+      for (const i of nonEmpty) {
+        const { align, content } = extractLineAlignment(lines[i].trim());
+        const nextContent = allAreHeadings
+          ? content.replace(/^#{1,3}\s+/, "")
+          : /^#{1,3}\s+/.test(content)
+            ? content
+            : `# ${content}`;
+        lines[i] = formatAlignedContent(nextContent, align);
+      }
+      recordDiscreteChange(kb);
+      commitColumnText(kb, colSide, lines.join("\n"));
+      placeCaretInVisualLine(colEl, touched[0] ?? 0, true);
+      return;
+    }
+
     const textarea = getActiveTextTextarea(kb);
     const { lineStart, lineEnd, block } = getSelectedLineBounds(textarea);
     const rawLines = block.split("\n");
@@ -3195,45 +3586,62 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   function insertTextInEditor(text) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
+    const colSide = getActiveColSide(kb);
+
+    if (isVisualEditorActive(kb)) {
+      const colEl = getActiveVisualCol(kb);
+      colEl.focus();
+      let selInfo = getVisualRangeInCol(colEl);
+      if (!selInfo) {
+        placeCaretInVisualLine(colEl, Math.max(0, colEl.childNodes.length - 1), true);
+        selInfo = getVisualRangeInCol(colEl);
+        if (!selInfo) return;
+      }
+      const { sel, range } = selInfo;
+      recordDiscreteChange(kb);
+      range.deleteContents();
+      const textNode = document.createTextNode(text);
+      range.insertNode(textNode);
+      const afterRange = document.createRange();
+      afterRange.setStartAfter(textNode);
+      afterRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(afterRange);
+      commitColumnText(kb, colSide, serializeDomColumnToText(colEl), { renderDom: false });
+      return;
+    }
+
     recordDiscreteChange(kb);
     const textarea = getActiveTextTextarea(kb);
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? textarea.value.length;
     const before = textarea.value.slice(0, start);
     const after = textarea.value.slice(end);
-    textarea.value = before + text + after;
-
-    if (textarea === el.colRightInput) {
-      kb.colRight = textarea.value;
-      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
-    } else {
-      kb.colLeft = textarea.value;
-      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
-    }
-    kb.updatedAt = Date.now();
-    saveState();
+    commitColumnText(kb, colSide, before + text + after);
 
     textarea.focus();
     const caret = start + text.length;
     textarea.setSelectionRange(caret, caret);
-    syncHistoryHead(kb);
-    updateUndoRedoButtons();
   }
 
-  function getActiveTextTextarea(kb) {
-    const isSingleCol = kb?.columns === 1;
-    return !isSingleCol && state.activeColInput === el.colRightInput
-      ? el.colRightInput
-      : el.colLeftInput;
-  }
-
-  async function insertInlineImageIntoColumn(blobOrFile, targetTextarea) {
+  async function insertInlineImageIntoColumn(blobOrFile, targetOverride) {
     const kb = getSelectedKneeboard();
     if (!kb || kb.mode !== "text") return;
 
-    const textarea = targetTextarea || getActiveTextTextarea(kb);
-    const dataUrl = await readBlobAsDataUrl(blobOrFile);
+    let colSide = getActiveColSide(kb);
+    let forceVisual = false;
+    if (targetOverride === el.colRightInput || targetOverride === el.previewColRight) {
+      colSide = "right";
+      forceVisual = targetOverride === el.previewColRight;
+    } else if (targetOverride === el.colLeftInput || targetOverride === el.previewColLeft) {
+      colSide = "left";
+      forceVisual = targetOverride === el.previewColLeft;
+    } else {
+      forceVisual = isVisualEditorActive(kb);
+    }
+    if (kb.columns === 1) colSide = "left";
 
+    const dataUrl = await readBlobAsDataUrl(blobOrFile);
     recordDiscreteChange(kb);
     if (!kb.inlineImages || typeof kb.inlineImages !== "object") {
       kb.inlineImages = {};
@@ -3245,7 +3653,35 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     }
     const imgId = `img-${idx}`;
     kb.inlineImages[imgId] = dataUrl;
+    const tag = `[img:${imgId}]`;
 
+    if (forceVisual) {
+      const colEl = colSide === "right" ? el.previewColRight : el.previewColLeft;
+      const colName = colSide === "right" ? "colRight" : "colLeft";
+      const lines = (kb[colName] || "").split(/\r?\n/);
+      const ctxInfo = getVisualCaretSplitContext(colEl);
+      const lineIdx = Math.min(ctxInfo.lineIndex, Math.max(0, lines.length - 1));
+      const rawLine = lines[lineIdx] || "";
+      const { align, content } = extractLineAlignment(rawLine.trim());
+
+      if (!content) {
+        lines[lineIdx] = formatAlignedContent(`[img:${imgId}]`, align);
+      } else if (matchSplitRowContent(content)) {
+        lines.splice(lineIdx + 1, 0, `[img:${imgId}]`);
+      } else if (ctxInfo.atStart) {
+        lines[lineIdx] = formatAlignedContent(`[img:${imgId}:${SPLIT_ROW_DEFAULT_PCT}%] | ${content}`, align);
+      } else {
+        lines[lineIdx] = formatAlignedContent(`${content} | [img:${imgId}:${SPLIT_ROW_DEFAULT_PCT}%]`, align);
+      }
+
+      commitColumnText(kb, colSide, lines.join("\n"));
+      const targetIdx = !content || !matchSplitRowContent(content) ? lineIdx : lineIdx + 1;
+      placeCaretInVisualLine(colEl, targetIdx, true);
+      showToast(t("pastedInlineImgToast", { tag }), "success");
+      return;
+    }
+
+    const textarea = colSide === "right" ? el.colRightInput : el.colLeftInput;
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? textarea.value.length;
     const before = textarea.value.slice(0, start);
@@ -3256,7 +3692,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const afterOnLine = nextNlAfter === -1 ? after : after.slice(0, nextNlAfter);
     const hasBefore = beforeOnLine.trim().length > 0;
     const hasAfter = afterOnLine.trim().length > 0;
-    const tag = `[img:${imgId}]`;
 
     let nextValue;
     let caret;
@@ -3288,23 +3723,18 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       caret = lineStart + fullLine.length + splitTag.length;
     }
 
-    textarea.value = nextValue;
-    if (textarea === el.colRightInput) {
-      kb.colRight = textarea.value;
-      renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
-    } else {
-      kb.colLeft = textarea.value;
-      renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
-    }
-
-    kb.updatedAt = Date.now();
-    saveState();
+    commitColumnText(kb, colSide, nextValue);
     textarea.focus();
     textarea.setSelectionRange(caret, caret);
-    syncHistoryHead(kb);
-    updateUndoRedoButtons();
     showToast(t("pastedInlineImgToast", { tag }), "success");
   }
+
+  // Empêche les boutons d'outils de voler le focus / perdre la sélection dans l'éditeur Visuel ou Texte
+  document.getElementById("textFormatDock")?.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".fmt-btn, .sym-btn")) {
+      e.preventDefault();
+    }
+  });
 
   el.btnUndo.addEventListener("click", undoCurrentKneeboard);
   el.btnRedo.addEventListener("click", redoCurrentKneeboard);
@@ -3332,39 +3762,34 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   el.inlineImageInput.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (file && file.type.startsWith("image/")) {
-      await insertInlineImageIntoColumn(file, getActiveTextTextarea(getSelectedKneeboard()));
+      await insertInlineImageIntoColumn(file);
     }
   });
 
   el.colLeftInput.addEventListener("focus", () => {
-    state.activeColInput = el.colLeftInput;
+    state.activeColSide = "left";
   });
 
   el.colRightInput.addEventListener("focus", () => {
-    state.activeColInput = el.colRightInput;
+    state.activeColSide = "right";
   });
 
   el.colLeftInput.addEventListener("input", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
-    kb.colLeft = e.target.value;
-    kb.updatedAt = Date.now();
-    recordTypingChange(kb, "colLeft");
-    saveState();
-    renderColumnToDom(el.previewColLeft, kb.colLeft, kb.inlineImages);
+    commitColumnText(kb, "left", e.target.value, { renderTextarea: false, typing: true });
   });
 
   el.colRightInput.addEventListener("input", (e) => {
     const kb = getSelectedKneeboard();
     if (!kb) return;
-    kb.colRight = e.target.value;
-    kb.updatedAt = Date.now();
-    recordTypingChange(kb, "colRight");
-    saveState();
-    renderColumnToDom(el.previewColRight, kb.colRight, kb.inlineImages);
+    commitColumnText(kb, "right", e.target.value, { renderTextarea: false, typing: true });
   });
 
-  [el.colLeftInput, el.colRightInput].forEach((textarea) => {
+  [
+    { el: el.colLeftInput, side: "left" },
+    { el: el.colRightInput, side: "right" }
+  ].forEach(({ el: textarea, side }) => {
     ["dragenter", "dragover"].forEach((evtName) => {
       textarea.addEventListener(evtName, (e) => {
         if (e.dataTransfer?.types?.includes("Files")) {
@@ -3384,11 +3809,174 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
       const file = Array.from(e.dataTransfer?.files || []).find((f) => f.type.startsWith("image/"));
       if (file) {
         e.preventDefault();
-        state.activeColInput = textarea;
+        state.activeColSide = side;
         await insertInlineImageIntoColumn(file, textarea);
       }
     });
   });
+
+  function bindVisualColumnEvents(colEl, colSide) {
+    colEl.addEventListener("focus", () => {
+      state.activeColSide = colSide;
+    });
+
+    colEl.addEventListener("input", () => {
+      const kb = getSelectedKneeboard();
+      if (!kb || kb.mode !== "text") return;
+      commitColumnText(kb, colSide, serializeDomColumnToText(colEl), {
+        renderDom: false,
+        typing: true
+      });
+    });
+
+    colEl.addEventListener("blur", () => {
+      const kb = getSelectedKneeboard();
+      if (!kb || kb.mode !== "text") return;
+      const colName = colSide === "right" ? "colRight" : "colLeft";
+      renderColumnToDom(colEl, kb[colName], kb.inlineImages);
+    });
+
+    colEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const kb = getSelectedKneeboard();
+      if (!kb || kb.mode !== "text") return;
+      const selInfo = getVisualRangeInCol(colEl);
+      if (!selInfo) return;
+      const { sel, range } = selInfo;
+      const lineNode = findTopLevelChild(colEl, range.startContainer);
+      if (!lineNode || lineNode.nodeType !== Node.ELEMENT_NODE) return;
+
+      if (lineNode.classList.contains("kb-split-row")) {
+        e.preventDefault();
+        if (e.shiftKey) {
+          const textCol = lineNode.querySelector(".kb-split-text");
+          if (!textCol) return;
+          const subLine =
+            (range.startContainer.nodeType === Node.ELEMENT_NODE
+              ? range.startContainer
+              : range.startContainer.parentElement
+            )?.closest(".kb-split-subline") || textCol.lastElementChild;
+          const newSub = document.createElement("div");
+          newSub.className = "kb-split-subline";
+          newSub.appendChild(document.createElement("br"));
+          if (subLine && subLine.parentNode === textCol) {
+            textCol.insertBefore(newSub, subLine.nextSibling);
+          } else {
+            textCol.appendChild(newSub);
+          }
+          const r = document.createRange();
+          r.selectNodeContents(newSub);
+          r.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        } else {
+          const newLine = document.createElement("div");
+          newLine.className = "kb-line align-left";
+          newLine.appendChild(document.createElement("br"));
+          colEl.insertBefore(newLine, lineNode.nextSibling);
+          const r = document.createRange();
+          r.selectNodeContents(newLine);
+          r.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+        commitColumnText(kb, colSide, serializeDomColumnToText(colEl), {
+          renderDom: false,
+          typing: true
+        });
+        return;
+      }
+
+      if (lineNode.classList.contains("kb-section-title")) {
+        e.preventDefault();
+        const afterRange = document.createRange();
+        afterRange.setStart(range.endContainer, range.endOffset);
+        afterRange.setEnd(lineNode, lineNode.childNodes.length);
+        const trailingFrag = afterRange.extractContents();
+        const newLine = document.createElement("div");
+        newLine.className = "kb-line align-left";
+        if (trailingFrag.textContent.trim()) {
+          newLine.appendChild(trailingFrag);
+        } else {
+          newLine.appendChild(document.createElement("br"));
+        }
+        colEl.insertBefore(newLine, lineNode.nextSibling);
+        const r = document.createRange();
+        r.selectNodeContents(newLine);
+        r.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(r);
+        commitColumnText(kb, colSide, serializeDomColumnToText(colEl), {
+          renderDom: false,
+          typing: true
+        });
+      }
+    });
+
+    colEl.addEventListener("paste", (e) => {
+      const hasImage = Array.from(e.clipboardData?.items || []).some((it) =>
+        it.type.startsWith("image/")
+      );
+      if (hasImage) return;
+
+      const plain = e.clipboardData?.getData("text/plain");
+      if (typeof plain !== "string") return;
+      e.preventDefault();
+
+      const kb = getSelectedKneeboard();
+      if (!kb || kb.mode !== "text") return;
+      const selInfo = getVisualRangeInCol(colEl);
+      if (!selInfo) return;
+      const { sel, range } = selInfo;
+      recordDiscreteChange(kb);
+      range.deleteContents();
+
+      const linesToPaste = plain.split(/\r?\n/);
+      if (linesToPaste.length === 1) {
+        const tn = document.createTextNode(linesToPaste[0]);
+        range.insertNode(tn);
+        const r = document.createRange();
+        r.setStartAfter(tn);
+        r.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(r);
+        commitColumnText(kb, colSide, serializeDomColumnToText(colEl), { renderDom: false });
+      } else {
+        const textVal = linesToPaste.join("\n");
+        const tn = document.createTextNode(textVal);
+        range.insertNode(tn);
+        const nextText = serializeDomColumnToText(colEl);
+        commitColumnText(kb, colSide, nextText);
+      }
+    });
+
+    ["dragenter", "dragover"].forEach((evtName) => {
+      colEl.addEventListener(evtName, (e) => {
+        if (e.dataTransfer?.types?.includes("Files")) {
+          e.preventDefault();
+          colEl.classList.add("dragover");
+        }
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evtName) => {
+      colEl.addEventListener(evtName, () => {
+        colEl.classList.remove("dragover");
+      });
+    });
+
+    colEl.addEventListener("drop", async (e) => {
+      const file = Array.from(e.dataTransfer?.files || []).find((f) => f.type.startsWith("image/"));
+      if (file) {
+        e.preventDefault();
+        state.activeColSide = colSide;
+        await insertInlineImageIntoColumn(file, colEl);
+      }
+    });
+  }
+
+  bindVisualColumnEvents(el.previewColLeft, "left");
+  bindVisualColumnEvents(el.previewColRight, "right");
 
   el.searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
@@ -3440,7 +4028,10 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
           const isEditingColumn =
             kb &&
             kb.mode === "text" &&
-            (activeEl === el.colLeftInput || activeEl === el.colRightInput);
+            (activeEl === el.colLeftInput ||
+              activeEl === el.colRightInput ||
+              activeEl === el.previewColLeft ||
+              activeEl === el.previewColRight);
 
           if (isEditingColumn) {
             await insertInlineImageIntoColumn(blob, activeEl);
@@ -3501,9 +4092,6 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
     const activeEl = document.activeElement;
     const isUtilityInput =
       activeEl === el.searchInput ||
-      activeEl === el.keywordsInput ||
-      activeEl === el.keywordsBlueInput ||
-      activeEl === el.keywordsGreenInput ||
       activeEl?.classList?.contains("target-folder-input");
     if (isUtilityInput) return;
 
@@ -3543,6 +4131,7 @@ RTB **TACAN / ILS** → DED T-ILS (1)`,
   initTheme();
   initLanguage();
   loadState();
+  setTextViewMode(state.textViewMode);
   updateDcsStatusUi();
   renderTable();
   renderEditor();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 <body>
   <div class="app-shell">
@@ -132,10 +132,10 @@
           </div>
 
           <div class="editor-subbar" id="textToolbar">
-            <div class="segmented-control compact" role="group" aria-label="Vue éditeur texte">
-              <button type="button" class="seg-btn active" data-view="split" id="btnViewSplit" data-i18n="viewSplit">Éditeur + Aperçu</button>
-              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit" data-i18n="viewEdit">Éditeur seul</button>
-              <button type="button" class="seg-btn" data-view="preview" id="btnViewPreview" data-i18n="viewPreview">Aperçu seul</button>
+            <div class="segmented-control compact" role="group" aria-label="Mode d'édition">
+              <button type="button" class="seg-btn active" data-view="visual" id="btnViewPreview" data-i18n="viewPreview">Visuel</button>
+              <button type="button" class="seg-btn" data-view="split" id="btnViewSplit" data-i18n="viewSplit">Mixte</button>
+              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit" data-i18n="viewEdit">Texte</button>
             </div>
 
             <div class="subbar-options">
@@ -155,53 +155,15 @@
                   <option value="dark" data-i18n="themeDark">Tactique sombre</option>
                 </select>
               </label>
-
-              <label class="inline-option keywords-option" data-i18n-title="kwRedTitle" title="Mots-clés automatiquement colorés en rouge">
-                <span class="kw-dot kw-dot-red" aria-hidden="true"></span>
-                <span data-i18n="labelRed">Rouge :</span>
-                <input
-                  type="text"
-                  id="keywordsInput"
-                  class="keywords-input"
-                  value="REQ, SELECT, GO, ENGAGE, SHOW, ABORT, HOLD, RTB"
-                  aria-label="Mots-clés mis en rouge"
-                />
-              </label>
-
-              <label class="inline-option keywords-option" data-i18n-title="kwBlueTitle" title="Mots-clés automatiquement colorés en bleu">
-                <span class="kw-dot kw-dot-blue" aria-hidden="true"></span>
-                <span data-i18n="labelBlue">Bleu :</span>
-                <input
-                  type="text"
-                  id="keywordsBlueInput"
-                  class="keywords-input keywords-input-sm"
-                  data-i18n-placeholder="kwBluePlaceholder"
-                  placeholder="ex: TACAN, ILS, TGP"
-                  aria-label="Mots-clés mis en bleu"
-                />
-              </label>
-
-              <label class="inline-option keywords-option" data-i18n-title="kwGreenTitle" title="Mots-clés automatiquement colorés en vert">
-                <span class="kw-dot kw-dot-green" aria-hidden="true"></span>
-                <span data-i18n="labelGreen">Vert :</span>
-                <input
-                  type="text"
-                  id="keywordsGreenInput"
-                  class="keywords-input keywords-input-sm"
-                  data-i18n-placeholder="kwGreenPlaceholder"
-                  placeholder="ex: ON, READY, SAFE"
-                  aria-label="Mots-clés mis en vert"
-                />
-              </label>
             </div>
           </div>
         </div>
 
         <!-- Corps de l'éditeur / aperçu -->
         <div class="editor-body" id="editorBody">
-          <!-- Mode Texte 2 colonnes -->
-          <div class="text-workspace view-split" id="textWorkspace">
-            <div class="text-inputs-pane" id="textInputsPane">
+          <!-- Mode Texte / Visuel -->
+          <div class="text-workspace view-visual" id="textWorkspace">
+            <div class="text-format-dock" id="textFormatDock">
               <div class="syntax-hint">
                 <div class="format-buttons" role="group" aria-label="Mise en forme sur la sélection">
                   <button type="button" class="fmt-btn fmt-history" id="btnUndo" data-i18n-title="undoTitle" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled>↶</button>
@@ -226,6 +188,8 @@
                   <button type="button" class="fmt-btn fmt-img" id="btnInsertInlineImage" data-i18n="btnInlineImage" data-i18n-title="inlineImageTitle" title="Insérer une image dans la colonne active (ou Ctrl+V / glisser-déposer)">+ Image</button>
                   <input type="file" id="inlineImageInput" accept="image/*" hidden />
                 </div>
+                <span class="fmt-sep" aria-hidden="true"></span>
+                <div class="symbol-buttons" id="symbolButtons" role="group" aria-label="Caractères spéciaux"></div>
                 <span class="syntax-tags" id="syntaxTags">
                   <code># Titre</code>
                   <code>**gras**</code>
@@ -235,32 +199,33 @@
                   <code>[img:id]</code>
                 </span>
               </div>
-              <div class="symbol-bar" id="symbolBar" role="group" aria-label="Caractères spéciaux">
-                <span class="symbol-bar-label" data-i18n="labelSymbols">Symboles :</span>
-                <div class="symbol-buttons" id="symbolButtons"></div>
-              </div>
-              <div class="columns-editor" id="columnsEditor">
-                <div class="col-editor">
-                  <label for="colLeftInput" id="colLeftLabel">Colonne gauche</label>
-                  <textarea id="colLeftInput" spellcheck="false" placeholder="# SECTION 1&#10;REQ Status&#10;SELECT Mode..."></textarea>
-                </div>
-                <div class="col-editor" id="colRightWrap">
-                  <label for="colRightInput" data-i18n="colRight">Colonne droite</label>
-                  <textarea id="colRightInput" spellcheck="false" placeholder="# SECTION 2&#10;ENGAGE Target&#10;SHOW Map..."></textarea>
-                </div>
-              </div>
             </div>
 
-            <div class="preview-pane" id="textPreviewPane">
-              <div class="kneeboard-sheet sheet-gray" id="kneeboardSheet">
-                <div class="sheet-header">
-                  <h2 class="sheet-title" id="sheetPreviewTitle">Kneeboard</h2>
-                  <span class="sheet-target-badge" id="sheetTargetBadge">GLOBAL</span>
+            <div class="text-panes-grid" id="textPanesGrid">
+              <div class="text-inputs-pane" id="textInputsPane">
+                <div class="columns-editor" id="columnsEditor">
+                  <div class="col-editor">
+                    <label for="colLeftInput" id="colLeftLabel">Colonne gauche</label>
+                    <textarea id="colLeftInput" spellcheck="false" placeholder="# SECTION 1&#10;REQ Status&#10;SELECT Mode..."></textarea>
+                  </div>
+                  <div class="col-editor" id="colRightWrap">
+                    <label for="colRightInput" data-i18n="colRight">Colonne droite</label>
+                    <textarea id="colRightInput" spellcheck="false" placeholder="# SECTION 2&#10;ENGAGE Target&#10;SHOW Map..."></textarea>
+                  </div>
                 </div>
-                <div class="sheet-columns" id="sheetColumns">
-                  <div class="sheet-col" id="previewColLeft"></div>
-                  <div class="sheet-divider" id="sheetDivider" aria-hidden="true"></div>
-                  <div class="sheet-col" id="previewColRight"></div>
+              </div>
+
+              <div class="preview-pane" id="textPreviewPane">
+                <div class="kneeboard-sheet sheet-gray" id="kneeboardSheet">
+                  <div class="sheet-header">
+                    <h2 class="sheet-title" id="sheetPreviewTitle">Kneeboard</h2>
+                    <span class="sheet-target-badge" id="sheetTargetBadge">GLOBAL</span>
+                  </div>
+                  <div class="sheet-columns" id="sheetColumns">
+                    <div class="sheet-col" id="previewColLeft" spellcheck="false"></div>
+                    <div class="sheet-divider" id="sheetDivider" aria-hidden="true"></div>
+                    <div class="sheet-col" id="previewColRight" spellcheck="false"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -403,7 +368,6 @@
                 <li><code>[r:texte]</code>, <code>[b:texte]</code>, <code>[v:texte]</code> (ou boutons <strong>Rouge</strong>, <strong>Bleu</strong>, <strong>Vert</strong> sur votre sélection) → coloration ponctuelle.</li>
               </ul>
             </li>
-            <li><strong>Mots-clés automatiques</strong> : les champs <strong>Rouge</strong>, <strong>Bleu</strong> et <strong>Vert</strong> de la barre d'édition colorent automatiquement les mots entiers correspondants (séparés par des virgules) sur toutes vos fiches.</li>
             <li><strong>Insérer des images dans une colonne</strong> : cliquez sur <strong>+ Image</strong>, collez avec <code>Ctrl+V</code> quand votre curseur est dans une colonne, ou glissez-déposez un fichier image sur la colonne. Une balise courte <code>[img:img-1]</code> est insérée et l'image reste confinée dans la largeur de la colonne avec une légère marge latérale.</li>
           </ul>
         </section>
@@ -438,6 +402,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>

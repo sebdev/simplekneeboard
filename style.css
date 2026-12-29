@@ -300,31 +300,35 @@ body {
    Panneau gauche : Éditeur / Aperçu
    =========================== */
 .editor-header {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   background: var(--bg-surface);
 }
 
 .editor-title-row {
+  flex: 1 1 240px;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .editor-name-input {
   flex: 1;
-  min-width: 0;
-  height: 36px;
-  padding: 0 12px;
+  min-width: 130px;
+  height: 32px;
+  padding: 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg-input);
   color: var(--text-primary);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 650;
   outline: none;
   transition: border-color var(--transition);
@@ -369,16 +373,15 @@ body {
 .editor-subbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .subbar-options {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .inline-option {
@@ -389,8 +392,7 @@ body {
   color: var(--text-secondary);
 }
 
-.mini-select,
-.keywords-input {
+.mini-select {
   height: 28px;
   padding: 0 8px;
   border-radius: 6px;
@@ -401,36 +403,7 @@ body {
   outline: none;
 }
 
-.keywords-input {
-  width: 210px;
-}
-
-.keywords-input-sm {
-  width: 145px;
-}
-
-.kw-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.kw-dot-red {
-  background: #ef4444;
-}
-
-.kw-dot-blue {
-  background: #3b82f6;
-}
-
-.kw-dot-green {
-  background: #22c55e;
-}
-
-.mini-select:focus,
-.keywords-input:focus {
+.mini-select:focus {
   border-color: var(--border-focus);
 }
 
@@ -442,8 +415,25 @@ body {
   overflow: hidden;
 }
 
-/* Workspace Texte (2 colonnes) */
+/* Workspace Texte / Visuel */
 .text-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.text-format-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}
+
+.text-panes-grid {
   flex: 1;
   min-height: 0;
   display: grid;
@@ -451,7 +441,7 @@ body {
   gap: 0;
 }
 
-.text-workspace.view-edit {
+.text-workspace.view-edit .text-panes-grid {
   grid-template-columns: 1fr;
 }
 
@@ -459,12 +449,20 @@ body {
   display: none;
 }
 
-.text-workspace.view-preview {
+.text-workspace.view-visual .text-panes-grid {
   grid-template-columns: 1fr;
 }
 
-.text-workspace.view-preview .text-inputs-pane {
+.text-workspace.view-visual .text-inputs-pane {
   display: none;
+}
+
+.text-workspace.view-visual .syntax-tags {
+  display: none;
+}
+
+.text-workspace.view-visual .kneeboard-sheet {
+  max-width: 650px;
 }
 
 .text-inputs-pane {
@@ -479,9 +477,9 @@ body {
 .syntax-hint {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   font-size: 0.74rem;
   color: var(--text-secondary);
   padding: 6px 10px;
@@ -581,6 +579,7 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-left: auto;
 }
 
 .syntax-hint code {
@@ -590,41 +589,23 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.symbol-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-}
-
-.symbol-bar-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-right: 2px;
-}
-
 .symbol-buttons {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3px;
 }
 
 .sym-btn {
-  min-width: 24px;
-  height: 22px;
-  padding: 0 5px;
+  min-width: 22px;
+  height: 24px;
+  padding: 0 4px;
   border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--bg-input);
   color: var(--text-primary);
   font-family: "Segoe UI", Inter, sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -823,6 +804,31 @@ body {
   line-height: 1.38;
   overflow-y: auto;
   word-break: break-word;
+  padding: 2px 3px;
+  border-radius: 4px;
+  outline: none;
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+.sheet-col.is-visual-editable {
+  cursor: text;
+  min-height: 100%;
+}
+
+.sheet-col.is-visual-editable:focus {
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+.sheet-col.is-visual-editable.dragover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.sheet-col.is-visual-editable:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.48;
+  font-style: italic;
+  pointer-events: none;
 }
 
 .kb-section-title {
@@ -1061,6 +1067,27 @@ body {
 .kb-img-size-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+.kb-img-remove-btn {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.28);
+  color: #fecaca;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kb-img-remove-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
 }
 
 .kb-img-size-label {
