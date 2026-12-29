@@ -26,6 +26,8 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ## Archivé — Terminé
 
 ### Édition Visuelle, Mise en page & Documentation
+- [x] Maintien fixe de la position du sélecteur `Texte | Image` lors du passage entre les deux modes
+- [x] Suppression du badge redondant `TXT` dans la liste des planchettes (seul le badge `IMG` reste affiché pour les fiches Image)
 - [x] Aligner les rappels de tag en mode texte à gauche
 - [x] Mode **Visuel** éditable directement sur la feuille avec bascule **Visuel / Mixte / Texte** (`925c13d`)
 - [x] Barre d'outils unifiée sur une ligne (mise en forme + symboles spéciaux) et en-tête compact sur une ligne (`925c13d`)
@@ -42,6 +44,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Export des planchettes Image au format exact `1024 × 1365 px` mis à l'échelle proportionnellement sans déformation (`71e6d5b`)
 
 ### Persistance, Interface & Distribution
+- [x] Mémorisation locale du dossier DCS (`IndexedDB` `FileSystemDirectoryHandle`) avec reconnexion automatique ou réactivation en 1 clic après redémarrage
 - [x] Clarification explicite lorsque le dossier DCS n'est pas fourni (statut `DCS non lié`, bandeau d'alerte au-dessus de la liste + bouton **Lier**, et notifications d'avertissement avec action directe à l'enregistrement/activation/restauration)
 - [x] Tooltips détaillés (FR / EN) sur l'ensemble des boutons, sélecteurs, en-têtes du tableau, badges, cases à cocher, corbeille et rappels de syntaxe
 - [x] Suppression réversible des planchettes : corbeille persistante (`localStorage` + `.json`), bouton **Annuler** sur notification et re-synchronisation auto du PNG vers DCS à la restauration

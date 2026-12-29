@@ -21,12 +21,17 @@
       dcsDirTitle: "Lier votre dossier DCS (ex: Saved Games\\DCS) — le dossier Kneeboard est créé/utilisé automatiquement",
       dcsStatusTitle: "Statut du dossier DCS lié",
       dcsStatusUnlinkedTitle: "Aucun dossier DCS fourni : sauvegarde dans le navigateur uniquement (cliquez sur « Dossier DCS » pour activer l'écriture PNG)",
+      dcsStatusSavedTitle: "Dossier DCS mémorisé ({label}) : cliquez pour réautoriser l'écriture PNG en 1 clic",
       dcsStatusConnectedTitle: "Dossier DCS lié : {label} — PNG et simplekb-data.json synchronisés",
       noFolderLinked: "DCS non lié (local)",
+      savedFolderWaiting: "DCS mémorisé : {label}",
       dcsSyncNoticeText: "Dossier DCS non fourni — synchro PNG inactive",
+      dcsSyncNoticeSavedText: "Dossier DCS mémorisé ({label}) — réautorisation requise",
       dcsSyncNoticeTitle: "Sans dossier DCS fourni, vos fiches restent enregistrées dans le navigateur mais aucun PNG n'est écrit dans DCS",
       btnLinkDcsNow: "Lier",
+      btnReactivateDcsNow: "Réactiver",
       btnLinkDcsAction: "Lier Dossier DCS",
+      btnReactivateDcsAction: "Réactiver Dossier DCS",
       btnNew: "Nouveau",
       newTitle: "Créer une nouvelle planchette",
       btnSave: "Enregistrer",
@@ -115,7 +120,6 @@
       thNameTitle: "Nom de la planchette (cliquez sur une ligne pour l'ouvrir)",
       thFolderTitle: "Dossier appareil dans DCS\\Kneeboard (laisser vide pour Global)",
       thKbTitle: "Cocher pour activer et générer automatiquement le PNG dans le dossier DCS",
-      badgeTxtTitle: "Planchette Texte / Visuel",
       badgeImgTitle: "Planchette Image",
       kbCheckboxTitle: "Activer / désactiver la génération du PNG dans le dossier DCS",
       btnSaveJson: "Sauvegarder .json",
@@ -164,6 +168,8 @@
       toastDcsLinkedRestored: "Dossier « {label} » lié — sauvegarde restaurée et {count} PNG synchronisé(s).",
       toastDcsLinkedSynced: "Dossier « {label} » lié — {count} planchette(s) active(s) et {file} synchronisés.",
       toastDcsLinkedOnly: "Dossier « {label} » lié ({file} sauvegardé).",
+      toastDcsReconnected: "Dossier « {label} » réactivé — {count} PNG synchronisé(s).",
+      errSavedDcsMissing: "Le dossier DCS mémorisé est introuvable ou inaccessible. Veuillez le sélectionner à nouveau.",
       errOpenDir: "Impossible d'ouvrir le dossier : {msg}",
       toastKbEnabledNoDcs: "« {name} » activée en local, mais aucun dossier DCS fourni : aucun PNG écrit dans DCS.",
       toastKbCreated: "Nouvelle planchette créée.",
@@ -248,12 +254,17 @@
       dcsDirTitle: "Link your DCS folder (e.g., Saved Games\\DCS) — the Kneeboard subfolder is created/used automatically",
       dcsStatusTitle: "Linked DCS folder status",
       dcsStatusUnlinkedTitle: "No DCS folder provided: saved in browser only (click « DCS Folder » to enable PNG sync)",
+      dcsStatusSavedTitle: "Remembered DCS folder ({label}): click to re-authorize PNG write in 1 click",
       dcsStatusConnectedTitle: "Linked DCS folder: {label} — PNG and simplekb-data.json synced",
       noFolderLinked: "DCS not linked (local)",
+      savedFolderWaiting: "DCS remembered: {label}",
       dcsSyncNoticeText: "No DCS folder provided — PNG sync inactive",
+      dcsSyncNoticeSavedText: "Remembered DCS folder ({label}) — permission needed",
       dcsSyncNoticeTitle: "Without a linked DCS folder, kneeboards are saved in your browser only and no PNG is written to DCS",
       btnLinkDcsNow: "Link",
+      btnReactivateDcsNow: "Reconnect",
       btnLinkDcsAction: "Link DCS Folder",
+      btnReactivateDcsAction: "Reconnect DCS Folder",
       btnNew: "New",
       newTitle: "Create a new kneeboard",
       btnSave: "Save",
@@ -342,7 +353,6 @@
       thNameTitle: "Kneeboard name (click any row to open it)",
       thFolderTitle: "Aircraft folder inside DCS\\Kneeboard (leave empty for Global)",
       thKbTitle: "Check to enable and automatically write the PNG to the DCS folder",
-      badgeTxtTitle: "Text / Visual kneeboard",
       badgeImgTitle: "Image kneeboard",
       kbCheckboxTitle: "Enable / disable automatic PNG export to the DCS folder",
       btnSaveJson: "Save .json",
@@ -391,6 +401,8 @@
       toastDcsLinkedRestored: "Folder « {label} » linked — backup restored and {count} PNG(s) synced.",
       toastDcsLinkedSynced: "Folder « {label} » linked — {count} active kneeboard(s) and {file} synced.",
       toastDcsLinkedOnly: "Folder « {label} » linked ({file} saved).",
+      toastDcsReconnected: "Folder « {label} » reconnected — {count} PNG(s) synced.",
+      errSavedDcsMissing: "Remembered DCS folder is missing or inaccessible. Please pick it again.",
       errOpenDir: "Unable to open folder: {msg}",
       toastKbEnabledNoDcs: "« {name} » enabled locally, but no DCS folder provided: no PNG written to DCS.",
       toastKbCreated: "New kneeboard created.",
@@ -633,6 +645,7 @@
     activeColSide: "left",
     historyByKb: new Map(),
     dcsDirHandle: null,
+    savedDcsHandle: null,
     dcsDisplayLabel: "",
     lang: "fr"
   };
@@ -648,6 +661,7 @@
     dcsStatus: document.getElementById("dcsStatus"),
     dcsFolderName: document.getElementById("dcsFolderName"),
     dcsSyncNotice: document.getElementById("dcsSyncNotice"),
+    dcsSyncNoticeText: document.querySelector("#dcsSyncNotice .dcs-sync-notice-text"),
     btnLinkDcsInline: document.getElementById("btnLinkDcsInline"),
     btnNew: document.getElementById("btnNew"),
     btnSave: document.getElementById("btnSave"),
@@ -2456,9 +2470,83 @@
   }
 
   // ==========================================
-  // File System Access API (Dossier DCS local)
+  // File System Access API (Dossier DCS local + persistance IndexedDB)
   // ==========================================
+  const IDB_NAME = "simplekb_handles_v1";
+  const IDB_STORE = "dcs_dirs";
+  const IDB_KEY = "kneeboard";
+
+  function openHandlesDb() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") {
+        reject(new Error("IndexedDB unavailable"));
+        return;
+      }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveDcsHandleToDb(handle, displayLabel) {
+    try {
+      const db = await openHandlesDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put({ handle, displayLabel }, IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch {
+      // Ignore si IndexedDB indisponible
+    }
+  }
+
+  async function loadDcsHandleFromDb() {
+    try {
+      const db = await openHandlesDb();
+      const record = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return record;
+    } catch {
+      return null;
+    }
+  }
+
+  async function clearDcsHandleFromDb() {
+    try {
+      const db = await openHandlesDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch {
+      // Ignore
+    }
+  }
+
   function getLinkDcsToastAction() {
+    if (state.savedDcsHandle && !state.dcsDirHandle) {
+      return {
+        label: t("btnReactivateDcsAction"),
+        onClick: () => reconnectSavedDcsDirectory(true)
+      };
+    }
     return {
       label: t("btnLinkDcsAction"),
       onClick: () => chooseDcsDirectory()
@@ -2469,14 +2557,108 @@
     if (state.dcsDirHandle) {
       const label = state.dcsDisplayLabel || state.dcsDirHandle.name;
       el.dcsStatus.classList.add("connected");
+      el.dcsStatus.classList.remove("saved");
       el.dcsFolderName.textContent = label;
       el.dcsStatus.title = t("dcsStatusConnectedTitle", { label });
       el.dcsSyncNotice?.classList.add("hidden");
-    } else {
+    } else if (state.savedDcsHandle) {
+      const label = state.dcsDisplayLabel || state.savedDcsHandle.name;
       el.dcsStatus.classList.remove("connected");
+      el.dcsStatus.classList.add("saved");
+      el.dcsFolderName.textContent = t("savedFolderWaiting", { label });
+      el.dcsStatus.title = t("dcsStatusSavedTitle", { label });
+      if (el.dcsSyncNoticeText) {
+        el.dcsSyncNoticeText.textContent = t("dcsSyncNoticeSavedText", { label });
+      }
+      if (el.btnLinkDcsInline) {
+        el.btnLinkDcsInline.textContent = t("btnReactivateDcsNow");
+        el.btnLinkDcsInline.title = t("dcsStatusSavedTitle", { label });
+      }
+      el.dcsSyncNotice?.classList.remove("hidden");
+    } else {
+      el.dcsStatus.classList.remove("connected", "saved");
       el.dcsFolderName.textContent = t("noFolderLinked");
       el.dcsStatus.title = t("dcsStatusUnlinkedTitle");
+      if (el.dcsSyncNoticeText) {
+        el.dcsSyncNoticeText.textContent = t("dcsSyncNoticeText");
+      }
+      if (el.btnLinkDcsInline) {
+        el.btnLinkDcsInline.textContent = t("btnLinkDcsNow");
+        el.btnLinkDcsInline.title = t("dcsDirTitle");
+      }
       el.dcsSyncNotice?.classList.remove("hidden");
+    }
+  }
+
+  async function restoreSavedDcsDirectory() {
+    const record = await loadDcsHandleFromDb();
+    if (!record?.handle) return;
+
+    state.savedDcsHandle = record.handle;
+    state.dcsDisplayLabel = record.displayLabel || record.handle.name;
+
+    try {
+      const perm = await record.handle.queryPermission({ mode: "readwrite" });
+      if (perm === "granted") {
+        for await (const _ of record.handle.keys()) {
+          break;
+        }
+        state.dcsDirHandle = record.handle;
+      }
+    } catch {
+      // Dossier supprimé/inaccessible sur le disque
+      state.savedDcsHandle = null;
+      state.dcsDirHandle = null;
+      state.dcsDisplayLabel = "";
+      await clearDcsHandleFromDb();
+    }
+    updateDcsStatusUi();
+  }
+
+  async function reconnectSavedDcsDirectory(syncAll = true) {
+    if (state.dcsDirHandle) return true;
+    if (!state.savedDcsHandle) {
+      await chooseDcsDirectory();
+      return Boolean(state.dcsDirHandle);
+    }
+
+    try {
+      const perm = await state.savedDcsHandle.requestPermission({ mode: "readwrite" });
+      if (perm !== "granted") {
+        showToast(t("errDcsPerm"), "warning");
+        return false;
+      }
+
+      // Vérifie que le dossier existe toujours sur le disque
+      for await (const _ of state.savedDcsHandle.keys()) {
+        break;
+      }
+
+      state.dcsDirHandle = state.savedDcsHandle;
+      updateDcsStatusUi();
+
+      if (syncAll) {
+        const activeKbs = state.kneeboards.filter((k) => k.enabled);
+        let syncedCount = 0;
+        for (const kb of activeKbs) {
+          const ok = await syncKneeboardToDcs(kb, true);
+          if (ok) syncedCount++;
+        }
+        await writeDcsBackupJson();
+        showToast(
+          t("toastDcsReconnected", { label: state.dcsDisplayLabel, count: syncedCount }),
+          "success"
+        );
+      }
+      return true;
+    } catch {
+      state.savedDcsHandle = null;
+      state.dcsDirHandle = null;
+      state.dcsDisplayLabel = "";
+      await clearDcsHandleFromDb();
+      updateDcsStatusUi();
+      showToast(t("errSavedDcsMissing"), "warning", getLinkDcsToastAction());
+      return false;
     }
   }
 
@@ -2746,9 +2928,11 @@
         : await selectedHandle.getDirectoryHandle("Kneeboard", { create: true });
 
       state.dcsDirHandle = kneeboardHandle;
+      state.savedDcsHandle = kneeboardHandle;
       state.dcsDisplayLabel = isAlreadyKneeboard
         ? kneeboardHandle.name
         : `${selectedHandle.name}/Kneeboard`;
+      await saveDcsHandleToDb(kneeboardHandle, state.dcsDisplayLabel);
       updateDcsStatusUi();
 
       const restoredFromDcs = await tryLoadDcsBackupJson(kneeboardHandle);
@@ -2816,7 +3000,8 @@
       el.previewColRight.classList.remove("is-visual-editable");
       el.sheetPreviewTitle.textContent = t("noKneeboard");
       el.sheetTargetBadge.textContent = "-";
-      el.textToolbar.classList.remove("hidden");
+      el.textToolbar.classList.remove("is-placeholder-hidden");
+      el.textToolbar.inert = false;
       el.textWorkspace.classList.remove("hidden");
       el.imageWorkspace.classList.add("hidden");
       updateUndoRedoButtons();
@@ -2831,7 +3016,8 @@
 
     el.btnModeText.classList.toggle("active", !isImageMode);
     el.btnModeImage.classList.toggle("active", isImageMode);
-    el.textToolbar.classList.toggle("hidden", isImageMode);
+    el.textToolbar.classList.toggle("is-placeholder-hidden", isImageMode);
+    el.textToolbar.inert = isImageMode;
     el.textWorkspace.classList.toggle("hidden", isImageMode);
     el.imageWorkspace.classList.toggle("hidden", !isImageMode);
 
@@ -2974,17 +3160,20 @@
       const nameWrap = document.createElement("div");
       nameWrap.className = "kb-name-cell";
 
-      const badge = document.createElement("span");
-      badge.className = "kb-type-badge";
-      badge.textContent = kb.mode === "image" ? "IMG" : "TXT";
-      badge.title = kb.mode === "image" ? t("badgeImgTitle") : t("badgeTxtTitle");
-
       const nameSpan = document.createElement("span");
       nameSpan.className = "kb-name-text";
       nameSpan.textContent = kb.name || t("untitled");
       nameSpan.title = kb.name || t("untitled");
 
-      nameWrap.append(badge, nameSpan);
+      if (kb.mode === "image") {
+        const badge = document.createElement("span");
+        badge.className = "kb-type-badge";
+        badge.textContent = "IMG";
+        badge.title = t("badgeImgTitle");
+        nameWrap.append(badge, nameSpan);
+      } else {
+        nameWrap.append(nameSpan);
+      }
       tdName.appendChild(nameWrap);
 
       // Colonne 2 : Target Folder (menu déroulant + texte libre)
@@ -3038,6 +3227,10 @@
         saveState();
         renderTable();
 
+        if (!state.dcsDirHandle && state.savedDcsHandle) {
+          await reconnectSavedDcsDirectory(false);
+        }
+
         if (state.dcsDirHandle) {
           await syncKneeboardToDcs(kb);
         } else if (kb.enabled) {
@@ -3089,6 +3282,10 @@
     saveState();
     renderTable();
 
+    if (!state.dcsDirHandle && state.savedDcsHandle) {
+      await reconnectSavedDcsDirectory(false);
+    }
+
     if (state.dcsDirHandle && kb.enabled) {
       await syncKneeboardToDcs(kb);
     } else if (state.dcsDirHandle && !kb.enabled && kb.writtenLocation) {
@@ -3106,6 +3303,10 @@
   async function deleteCurrentKneeboard() {
     const kb = getSelectedKneeboard();
     if (!kb) return;
+
+    if (!state.dcsDirHandle && state.savedDcsHandle && kb.writtenLocation) {
+      await reconnectSavedDcsDirectory(false);
+    }
 
     if (state.dcsDirHandle && kb.writtenLocation) {
       const granted = await ensureDcsPermission();
@@ -3163,6 +3364,10 @@
     renderEditor();
     if (!el.trashModal.classList.contains("hidden")) {
       renderTrashModal();
+    }
+
+    if (!state.dcsDirHandle && state.savedDcsHandle && restoredKb.enabled) {
+      await reconnectSavedDcsDirectory(false);
     }
 
     if (state.dcsDirHandle && restoredKb.enabled) {
@@ -3426,7 +3631,18 @@
   // Écouteurs d'événements
   // ==========================================
   el.btnChooseDcsDir.addEventListener("click", chooseDcsDirectory);
-  el.btnLinkDcsInline.addEventListener("click", chooseDcsDirectory);
+  el.btnLinkDcsInline.addEventListener("click", () => {
+    if (state.savedDcsHandle && !state.dcsDirHandle) {
+      reconnectSavedDcsDirectory(true);
+    } else {
+      chooseDcsDirectory();
+    }
+  });
+  el.dcsStatus.addEventListener("click", () => {
+    if (state.savedDcsHandle && !state.dcsDirHandle) {
+      reconnectSavedDcsDirectory(true);
+    }
+  });
   el.btnNew.addEventListener("click", createNewKneeboard);
   el.btnSave.addEventListener("click", saveCurrentKneeboard);
   el.btnDelete.addEventListener("click", deleteCurrentKneeboard);
@@ -4485,6 +4701,7 @@
   loadState();
   setTextViewMode(state.textViewMode);
   updateDcsStatusUi();
+  restoreSavedDcsDirectory();
   renderTable();
   renderEditor();
 })();

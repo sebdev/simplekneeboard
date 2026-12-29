@@ -270,6 +270,16 @@ body {
   box-shadow: 0 0 8px var(--success);
 }
 
+.dcs-status.saved {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--dcs-color);
+  cursor: pointer;
+}
+
+.dcs-status.saved:hover {
+  background: var(--dcs-soft);
+}
+
 .dcs-sync-notice {
   display: flex;
   align-items: center;
@@ -416,6 +426,11 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.editor-subbar.is-placeholder-hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .subbar-options {
