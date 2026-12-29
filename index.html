@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SimpleKB — Gestionnaire de Kneeboards DCS World</title>
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=35" />
 </head>
 <body>
   <div class="app-shell">
@@ -53,7 +53,7 @@
         </button>
         <div class="dcs-status" id="dcsStatus" data-i18n-title="dcsStatusTitle" title="Statut du dossier DCS lié">
           <span class="status-dot" id="dcsStatusDot"></span>
-          <span class="status-text" id="dcsFolderName">Aucun dossier lié</span>
+          <span class="status-text" id="dcsFolderName">DCS non lié (local)</span>
         </div>
       </div>
 
@@ -122,20 +122,22 @@
               id="editorNameInput"
               class="editor-name-input"
               data-i18n-placeholder="namePlaceholder"
+              data-i18n-title="nameTitle"
               placeholder="Nom de la planchette..."
+              title="Nom de la planchette (utilisé aussi pour le fichier PNG exporté)"
               aria-label="Nom de la planchette"
             />
             <div class="segmented-control" role="group" aria-label="Type de contenu">
-              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText" data-i18n="modeText">Texte</button>
-              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage" data-i18n="modeImage">Image</button>
+              <button type="button" class="seg-btn active" data-mode="text" id="btnModeText" data-i18n="modeText" data-i18n-title="modeTextTitle" title="Planchette texte / visuelle (1 ou 2 colonnes avec mise en forme et images)">Texte</button>
+              <button type="button" class="seg-btn" data-mode="image" id="btnModeImage" data-i18n="modeImage" data-i18n-title="modeImageTitle" title="Planchette image plein format (1024 × 1365 px)">Image</button>
             </div>
           </div>
 
           <div class="editor-subbar" id="textToolbar">
             <div class="segmented-control compact" role="group" aria-label="Mode d'édition">
-              <button type="button" class="seg-btn active" data-view="visual" id="btnViewPreview" data-i18n="viewPreview">Visuel</button>
-              <button type="button" class="seg-btn" data-view="split" id="btnViewSplit" data-i18n="viewSplit">Mixte</button>
-              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit" data-i18n="viewEdit">Texte</button>
+              <button type="button" class="seg-btn active" data-view="visual" id="btnViewPreview" data-i18n="viewPreview" data-i18n-title="viewPreviewTitle" title="Éditer directement sur la feuille grand format">Visuel</button>
+              <button type="button" class="seg-btn" data-view="split" id="btnViewSplit" data-i18n="viewSplit" data-i18n-title="viewSplitTitle" title="Afficher le texte brut à gauche et la feuille éditable à droite">Mixte</button>
+              <button type="button" class="seg-btn" data-view="edit" id="btnViewEdit" data-i18n="viewEdit" data-i18n-title="viewEditTitle" title="Afficher uniquement l'éditeur en syntaxe brute">Texte</button>
             </div>
 
             <div class="subbar-options">
@@ -219,7 +221,7 @@
                 <div class="kneeboard-sheet sheet-gray" id="kneeboardSheet">
                   <div class="sheet-header">
                     <h2 class="sheet-title" id="sheetPreviewTitle">Kneeboard</h2>
-                    <span class="sheet-target-badge" id="sheetTargetBadge">GLOBAL</span>
+                    <span class="sheet-target-badge" id="sheetTargetBadge" data-i18n-title="sheetTargetBadgeTitle" title="Dossier DCS cible où sera enregistré le PNG (GLOBAL = tous appareils)">GLOBAL</span>
                   </div>
                   <div class="sheet-columns" id="sheetColumns">
                     <div class="sheet-col" id="previewColLeft" spellcheck="false"></div>
@@ -254,7 +256,7 @@
                       <option value="dark" data-i18n="themeDark">Tactique sombre</option>
                     </select>
                   </label>
-                  <div class="image-meta" id="imageMeta"></div>
+                  <div class="image-meta" id="imageMeta" data-i18n-title="imageMetaTitle" title="Dimensions source et taille rendue sur la page PNG 1024 × 1365"></div>
                 </div>
                 <div class="image-sheet-frame sheet-black" id="imageSheetFrame">
                   <img id="imagePreview" alt="Aperçu de la planchette" />
@@ -270,25 +272,40 @@
         <div class="list-header">
           <div class="list-title-wrap">
             <h2>Kneeboards</h2>
-            <span class="kb-counter" id="kbCounter">0/0 actives</span>
+            <div class="list-header-badges">
+              <button type="button" id="btnOpenTrash" class="trash-pill" data-i18n-title="trashBtnTitle" title="Ouvrir la corbeille des planchettes supprimées">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span id="trashCount">0</span>
+              </button>
+              <span class="kb-counter" id="kbCounter" data-i18n-title="kbCounterTitle" title="Nombre de planchettes activées (KB coché) sur le total">0/0 actives</span>
+            </div>
           </div>
           <input
             type="search"
             id="searchInput"
             class="search-input"
             data-i18n-placeholder="searchPlaceholder"
+            data-i18n-title="searchTitle"
             placeholder="Filtrer par nom ou dossier..."
+            title="Rechercher par nom de planchette ou dossier appareil (ex: F-16, global)"
             aria-label="Filtrer les kneeboards"
           />
+          <div class="dcs-sync-notice" id="dcsSyncNotice" data-i18n-title="dcsSyncNoticeTitle" title="Sans dossier DCS fourni, vos fiches restent enregistrées dans le navigateur mais aucun PNG n'est écrit dans DCS">
+            <span class="dcs-sync-notice-text" data-i18n="dcsSyncNoticeText">Dossier DCS non fourni — synchro PNG inactive</span>
+            <button type="button" id="btnLinkDcsInline" class="dcs-sync-link-btn" data-i18n="btnLinkDcsNow" data-i18n-title="dcsDirTitle" title="Lier votre dossier DCS (ex: Saved Games\DCS) — le dossier Kneeboard est créé/utilisé automatiquement">Lier</button>
+          </div>
         </div>
 
         <div class="table-container">
           <table class="kb-table">
             <thead>
               <tr>
-                <th>Kneeboard Name</th>
-                <th>Target Folder</th>
-                <th class="col-kb">KB</th>
+                <th data-i18n-title="thNameTitle" title="Nom de la planchette (cliquez sur une ligne pour l'ouvrir)">Kneeboard Name</th>
+                <th data-i18n-title="thFolderTitle" title="Dossier appareil dans DCS\Kneeboard (laisser vide pour Global)">Target Folder</th>
+                <th class="col-kb" data-i18n-title="thKbTitle" title="Cocher pour activer et générer automatiquement le PNG dans le dossier DCS">KB</th>
               </tr>
             </thead>
             <tbody id="kbTableBody"></tbody>
@@ -400,8 +417,24 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="trashModal" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="trashModalTitle" data-i18n="trashModalTitle">Corbeille — Planchettes supprimées</h2>
+          <p data-i18n="trashModalSubtitle">Restaurez une planchette ou supprimez-la définitivement</p>
+        </div>
+        <div class="trash-header-actions">
+          <button type="button" id="btnEmptyTrash" class="btn btn-danger-outline btn-compact" data-i18n="btnEmptyTrash" data-i18n-title="emptyTrashTitle" title="Supprimer définitivement toutes les planchettes de la corbeille">Vider</button>
+          <button type="button" id="btnCloseTrash" class="btn btn-icon" data-i18n-title="closeHelpTitle" aria-label="Fermer la corbeille" title="Fermer (Échap)">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="trashListBody"></div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>

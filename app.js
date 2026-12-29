@@ -3,6 +3,7 @@
 
   const STORAGE_KEYS = {
     KNEEBOARDS: "simplekb_kneeboards_v1",
+    TRASH: "simplekb_trash_v1",
     SELECTED_ID: "simplekb_selected_id_v1",
     THEME: "simplekb_theme_v1",
     LANG: "simplekb_lang_v1",
@@ -19,13 +20,34 @@
       btnDcsDir: "Dossier DCS",
       dcsDirTitle: "Lier votre dossier DCS (ex: Saved Games\\DCS) — le dossier Kneeboard est créé/utilisé automatiquement",
       dcsStatusTitle: "Statut du dossier DCS lié",
-      noFolderLinked: "Aucun dossier lié",
+      dcsStatusUnlinkedTitle: "Aucun dossier DCS fourni : sauvegarde dans le navigateur uniquement (cliquez sur « Dossier DCS » pour activer l'écriture PNG)",
+      dcsStatusConnectedTitle: "Dossier DCS lié : {label} — PNG et simplekb-data.json synchronisés",
+      noFolderLinked: "DCS non lié (local)",
+      dcsSyncNoticeText: "Dossier DCS non fourni — synchro PNG inactive",
+      dcsSyncNoticeTitle: "Sans dossier DCS fourni, vos fiches restent enregistrées dans le navigateur mais aucun PNG n'est écrit dans DCS",
+      btnLinkDcsNow: "Lier",
+      btnLinkDcsAction: "Lier Dossier DCS",
       btnNew: "Nouveau",
       newTitle: "Créer une nouvelle planchette",
       btnSave: "Enregistrer",
       saveTitle: "Enregistrer localement et écrire le PNG dans DCS si KB est coché",
       btnDelete: "Supprimer",
-      deleteTitle: "Supprimer la planchette sélectionnée",
+      deleteTitle: "Déplacer la planchette sélectionnée dans la corbeille (réversible)",
+      trashBtnTitle: "Ouvrir la corbeille des planchettes supprimées",
+      trashModalTitle: "Corbeille — Planchettes supprimées",
+      trashModalSubtitle: "Restaurez une planchette ou supprimez-la définitivement",
+      btnEmptyTrash: "Vider",
+      emptyTrashTitle: "Supprimer définitivement toutes les planchettes de la corbeille",
+      btnRestore: "Restaurer",
+      btnRestoreTitle: "Restaurer cette planchette dans la liste (et dans DCS si KB était actif)",
+      btnDeleteForeverTitle: "Supprimer définitivement",
+      trashEmptyMsg: "La corbeille est vide.",
+      trashMetaLine: "{folder} • {mode}",
+      btnUndoAction: "Annuler",
+      confirmEmptyTrash: "Supprimer définitivement {count} planchette(s) de la corbeille ?",
+      toastTrashEmptied: "Corbeille vidée.",
+      toastDeletedForever: "« {name} » supprimée définitivement.",
+      toastRestoredFromTrash: "« {name} » restaurée.",
       btnExportPng: "Exporter en PNG",
       exportPngTitle: "Télécharger la planchette en image PNG",
       btnHelp: "Aide",
@@ -33,11 +55,17 @@
       themeTitle: "Basculer mode sombre / mode clair",
       langToggleTitle: "Switch to English",
       namePlaceholder: "Nom de la planchette...",
+      nameTitle: "Nom de la planchette (utilisé aussi pour le fichier PNG exporté)",
       modeText: "Texte",
+      modeTextTitle: "Planchette texte / visuelle (1 ou 2 colonnes avec mise en forme et images)",
       modeImage: "Image",
+      modeImageTitle: "Planchette image plein format (1024 × 1365 px)",
       viewSplit: "Mixte",
+      viewSplitTitle: "Afficher le texte brut à gauche et la feuille éditable à droite",
       viewEdit: "Texte",
+      viewEditTitle: "Afficher uniquement l'éditeur en syntaxe brute",
       viewPreview: "Visuel",
+      viewPreviewTitle: "Éditer directement sur la feuille grand format",
       columnsTitle: "Disposition du texte sur la planchette",
       labelColumns: "Colonnes :",
       opt2Cols: "2 colonnes",
@@ -71,15 +99,25 @@
       splitImgLeftTitle: "Placer l'image à gauche du texte",
       splitImgRightTitle: "Placer l'image à droite du texte",
       visualColPlaceholder: "Cliquez ici pour écrire directement sur la planchette...",
-      syntaxTagsHtml: "<code># Titre</code><code>**gras**</code><code>[r:rouge]</code><code>[b:bleu]</code><code>[v:vert]</code><code>[c] centré</code><code>[d] droite</code><code>texte | [img:id]</code>",
+      syntaxTagsHtml: "<code title=\"Titre de section en début de ligne\"># Titre</code><code title=\"Mettre un mot ou passage en gras\">**gras**</code><code title=\"Colorer en rouge\">[r:rouge]</code><code title=\"Colorer en bleu\">[b:bleu]</code><code title=\"Colorer en vert\">[v:vert]</code><code title=\"Centrer la ligne ou l'image\">[c] centré</code><code title=\"Aligner à droite\">[d] droite</code><code title=\"Texte et image côte à côte sur 2 blocs\">texte | [img:id]</code>",
+      sheetTargetBadgeTitle: "Dossier DCS cible où sera enregistré le PNG (GLOBAL = tous appareils)",
       colLeft: "Colonne gauche",
       colSingle: "Contenu",
       colRight: "Colonne droite",
       noImageTitle: "Aucune image chargée pour cette planchette",
       noImageHint: "Faites <strong>Ctrl+V</strong> pour coller une capture, glissez-déposez un fichier ici ou cliquez sur <strong>Importer image(s)</strong>.",
       imageBgTitle: "Couleur de fond des marges pour l'export 1024 × 1365",
+      imageMetaTitle: "Dimensions source et taille rendue sur la page PNG 1024 × 1365",
       labelBg: "Fond :",
+      kbCounterTitle: "Nombre de planchettes activées (KB coché) sur le total",
       searchPlaceholder: "Filtrer par nom ou dossier...",
+      searchTitle: "Rechercher par nom de planchette ou dossier appareil (ex: F-16, global)",
+      thNameTitle: "Nom de la planchette (cliquez sur une ligne pour l'ouvrir)",
+      thFolderTitle: "Dossier appareil dans DCS\\Kneeboard (laisser vide pour Global)",
+      thKbTitle: "Cocher pour activer et générer automatiquement le PNG dans le dossier DCS",
+      badgeTxtTitle: "Planchette Texte / Visuel",
+      badgeImgTitle: "Planchette Image",
+      kbCheckboxTitle: "Activer / désactiver la génération du PNG dans le dossier DCS",
       btnSaveJson: "Sauvegarder .json",
       saveJsonTitle: "Télécharger une sauvegarde complète de toutes vos fiches (.json)",
       btnLoadJson: "Charger .json",
@@ -120,18 +158,20 @@
       toastBackupExported: "Sauvegarde exportée ({count} planchette(s)).",
       confirmLoadJson: "Charger {count} planchette(s) depuis « {file} » ?\n\nCela remplacera la liste actuelle dans l'éditeur.",
       toastJsonRestored: "{count} planchette(s) restaurée(s) depuis le JSON.",
+      toastJsonRestoredNoDcs: "{count} planchette(s) restaurée(s) en local (aucun dossier DCS fourni : PNG non écrits dans DCS).",
       errLoadJson: "Impossible de charger le fichier JSON : {msg}",
       errNoDirPicker: "Votre navigateur ne supporte pas showDirectoryPicker. Utilisez Chrome ou Edge (HTTPS / localhost).",
       toastDcsLinkedRestored: "Dossier « {label} » lié — sauvegarde restaurée et {count} PNG synchronisé(s).",
       toastDcsLinkedSynced: "Dossier « {label} » lié — {count} planchette(s) active(s) et {file} synchronisés.",
       toastDcsLinkedOnly: "Dossier « {label} » lié ({file} sauvegardé).",
       errOpenDir: "Impossible d'ouvrir le dossier : {msg}",
-      toastKbEnabledNoDcs: "« {name} » activée. Liez un dossier DCS pour générer le PNG automatiquement.",
+      toastKbEnabledNoDcs: "« {name} » activée en local, mais aucun dossier DCS fourni : aucun PNG écrit dans DCS.",
       toastKbCreated: "Nouvelle planchette créée.",
       toastSavedWithDcs: "« {name} » enregistrée (local + {file}).",
-      toastSavedLocal: "« {name} » enregistrée en local.",
-      confirmDelete: "Supprimer la planchette « {name} » ?",
-      toastDeleted: "Planchette « {name} » supprimée.",
+      toastSavedLocalActiveNoDcs: "« {name} » enregistrée dans le navigateur uniquement (aucun dossier DCS fourni — PNG non écrit dans DCS).",
+      toastSavedLocal: "« {name} » enregistrée dans le navigateur (aucun dossier DCS lié).",
+      toastDeleted: "« {name} » mise dans la corbeille.",
+      toastRestoredNoDcs: "« {name} » restaurée en local (aucun dossier DCS fourni : PNG non écrit dans DCS).",
       toastPngExported: "PNG exporté : {file}",
       toastImageLoaded: "Image chargée dans « {name} ».",
       warnInvalidImageFile: "Veuillez sélectionner un fichier image valide (PNG, JPG, WebP...).",
@@ -207,13 +247,34 @@
       btnDcsDir: "DCS Folder",
       dcsDirTitle: "Link your DCS folder (e.g., Saved Games\\DCS) — the Kneeboard subfolder is created/used automatically",
       dcsStatusTitle: "Linked DCS folder status",
-      noFolderLinked: "No folder linked",
+      dcsStatusUnlinkedTitle: "No DCS folder provided: saved in browser only (click « DCS Folder » to enable PNG sync)",
+      dcsStatusConnectedTitle: "Linked DCS folder: {label} — PNG and simplekb-data.json synced",
+      noFolderLinked: "DCS not linked (local)",
+      dcsSyncNoticeText: "No DCS folder provided — PNG sync inactive",
+      dcsSyncNoticeTitle: "Without a linked DCS folder, kneeboards are saved in your browser only and no PNG is written to DCS",
+      btnLinkDcsNow: "Link",
+      btnLinkDcsAction: "Link DCS Folder",
       btnNew: "New",
       newTitle: "Create a new kneeboard",
       btnSave: "Save",
       saveTitle: "Save locally and write PNG to DCS if KB is checked",
       btnDelete: "Delete",
-      deleteTitle: "Delete selected kneeboard",
+      deleteTitle: "Move selected kneeboard to trash (reversible)",
+      trashBtnTitle: "Open deleted kneeboards trash",
+      trashModalTitle: "Trash — Deleted kneeboards",
+      trashModalSubtitle: "Restore a kneeboard or delete it permanently",
+      btnEmptyTrash: "Empty",
+      emptyTrashTitle: "Permanently delete all kneeboards in trash",
+      btnRestore: "Restore",
+      btnRestoreTitle: "Restore this kneeboard to the list (and to DCS if KB was active)",
+      btnDeleteForeverTitle: "Delete permanently",
+      trashEmptyMsg: "Trash is empty.",
+      trashMetaLine: "{folder} • {mode}",
+      btnUndoAction: "Undo",
+      confirmEmptyTrash: "Permanently delete {count} kneeboard(s) from trash?",
+      toastTrashEmptied: "Trash emptied.",
+      toastDeletedForever: "« {name} » permanently deleted.",
+      toastRestoredFromTrash: "« {name} » restored.",
       btnExportPng: "Export PNG",
       exportPngTitle: "Download kneeboard as a PNG image",
       btnHelp: "Help",
@@ -221,11 +282,17 @@
       themeTitle: "Toggle dark / light mode",
       langToggleTitle: "Passer en français",
       namePlaceholder: "Kneeboard name...",
+      nameTitle: "Kneeboard name (also used for the exported PNG filename)",
       modeText: "Text",
+      modeTextTitle: "Text / visual kneeboard (1 or 2 columns with formatting and images)",
       modeImage: "Image",
+      modeImageTitle: "Full-page image kneeboard (1024 × 1365 px)",
       viewSplit: "Split",
+      viewSplitTitle: "Show raw text on the left and editable sheet on the right",
       viewEdit: "Text",
+      viewEditTitle: "Show raw syntax editor only",
       viewPreview: "Visual",
+      viewPreviewTitle: "Edit directly on the full-size sheet",
       columnsTitle: "Text layout on the kneeboard",
       labelColumns: "Columns:",
       opt2Cols: "2 columns",
@@ -259,15 +326,25 @@
       splitImgLeftTitle: "Place image on the left of text",
       splitImgRightTitle: "Place image on the right of text",
       visualColPlaceholder: "Click here to type directly on the kneeboard...",
-      syntaxTagsHtml: "<code># Title</code><code>**bold**</code><code>[r:red]</code><code>[b:blue]</code><code>[v:green]</code><code>[c] center</code><code>[d] right</code><code>text | [img:id]</code>",
+      syntaxTagsHtml: "<code title=\"Section heading at line start\"># Title</code><code title=\"Make text bold\">**bold**</code><code title=\"Color text red\">[r:red]</code><code title=\"Color text blue\">[b:blue]</code><code title=\"Color text green\">[v:green]</code><code title=\"Center line or image\">[c] center</code><code title=\"Align right\">[d] right</code><code title=\"Text and image side by side in 2 blocks\">text | [img:id]</code>",
+      sheetTargetBadgeTitle: "Target DCS folder where the PNG will be saved (GLOBAL = all aircraft)",
       colLeft: "Left column",
       colSingle: "Content",
       colRight: "Right column",
       noImageTitle: "No image loaded for this kneeboard",
       noImageHint: "Press <strong>Ctrl+V</strong> to paste a screenshot, drag & drop a file here, or click <strong>Import image(s)</strong>.",
       imageBgTitle: "Margin background color for 1024 × 1365 export",
+      imageMetaTitle: "Source dimensions and rendered fit inside the 1024 × 1365 PNG page",
       labelBg: "Background:",
+      kbCounterTitle: "Number of enabled kneeboards (KB checked) out of total",
       searchPlaceholder: "Filter by name or folder...",
+      searchTitle: "Search by kneeboard name or target folder (e.g., F-16, global)",
+      thNameTitle: "Kneeboard name (click any row to open it)",
+      thFolderTitle: "Aircraft folder inside DCS\\Kneeboard (leave empty for Global)",
+      thKbTitle: "Check to enable and automatically write the PNG to the DCS folder",
+      badgeTxtTitle: "Text / Visual kneeboard",
+      badgeImgTitle: "Image kneeboard",
+      kbCheckboxTitle: "Enable / disable automatic PNG export to the DCS folder",
       btnSaveJson: "Save .json",
       saveJsonTitle: "Download a full backup of all your kneeboards (.json)",
       btnLoadJson: "Load .json",
@@ -308,18 +385,20 @@
       toastBackupExported: "Backup exported ({count} kneeboard(s)).",
       confirmLoadJson: "Load {count} kneeboard(s) from « {file} »?\n\nThis will replace the current list in the editor.",
       toastJsonRestored: "{count} kneeboard(s) restored from JSON.",
+      toastJsonRestoredNoDcs: "{count} kneeboard(s) restored locally (no DCS folder provided: PNGs not written to DCS).",
       errLoadJson: "Unable to load JSON file: {msg}",
       errNoDirPicker: "Your browser does not support showDirectoryPicker. Use Chrome or Edge (HTTPS / localhost).",
       toastDcsLinkedRestored: "Folder « {label} » linked — backup restored and {count} PNG(s) synced.",
       toastDcsLinkedSynced: "Folder « {label} » linked — {count} active kneeboard(s) and {file} synced.",
       toastDcsLinkedOnly: "Folder « {label} » linked ({file} saved).",
       errOpenDir: "Unable to open folder: {msg}",
-      toastKbEnabledNoDcs: "« {name} » enabled. Link a DCS folder to generate the PNG automatically.",
+      toastKbEnabledNoDcs: "« {name} » enabled locally, but no DCS folder provided: no PNG written to DCS.",
       toastKbCreated: "New kneeboard created.",
       toastSavedWithDcs: "« {name} » saved (local + {file}).",
-      toastSavedLocal: "« {name} » saved locally.",
-      confirmDelete: "Delete kneeboard « {name} »?",
-      toastDeleted: "Kneeboard « {name} » deleted.",
+      toastSavedLocalActiveNoDcs: "« {name} » saved in browser only (no DCS folder provided — PNG not written to DCS).",
+      toastSavedLocal: "« {name} » saved in browser (no DCS folder linked).",
+      toastDeleted: "« {name} » moved to trash.",
+      toastRestoredNoDcs: "« {name} » restored locally (no DCS folder provided: PNG not written to DCS).",
       toastPngExported: "PNG exported: {file}",
       toastImageLoaded: "Image loaded into « {name} ».",
       warnInvalidImageFile: "Please select a valid image file (PNG, JPG, WebP...).",
@@ -543,8 +622,11 @@
   // ==========================================
   // État applicatif
   // ==========================================
+  const MAX_TRASH = 25;
+
   const state = {
     kneeboards: [],
+    trash: [],
     selectedId: null,
     searchQuery: "",
     textViewMode: "visual",
@@ -565,6 +647,8 @@
     btnChooseDcsDir: document.getElementById("btnChooseDcsDir"),
     dcsStatus: document.getElementById("dcsStatus"),
     dcsFolderName: document.getElementById("dcsFolderName"),
+    dcsSyncNotice: document.getElementById("dcsSyncNotice"),
+    btnLinkDcsInline: document.getElementById("btnLinkDcsInline"),
     btnNew: document.getElementById("btnNew"),
     btnSave: document.getElementById("btnSave"),
     btnDelete: document.getElementById("btnDelete"),
@@ -621,6 +705,12 @@
     imageMeta: document.getElementById("imageMeta"),
 
     kbCounter: document.getElementById("kbCounter"),
+    btnOpenTrash: document.getElementById("btnOpenTrash"),
+    trashCount: document.getElementById("trashCount"),
+    trashModal: document.getElementById("trashModal"),
+    trashListBody: document.getElementById("trashListBody"),
+    btnEmptyTrash: document.getElementById("btnEmptyTrash"),
+    btnCloseTrash: document.getElementById("btnCloseTrash"),
     searchInput: document.getElementById("searchInput"),
     kbTableBody: document.getElementById("kbTableBody"),
     btnExportJson: document.getElementById("btnExportJson"),
@@ -724,6 +814,9 @@
       updateDcsStatusUi();
       renderTable();
       renderEditor();
+      if (!el.trashModal.classList.contains("hidden")) {
+        renderTrashModal();
+      }
     }
   }
 
@@ -737,17 +830,38 @@
     return "kb-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
   }
 
-  function showToast(message, type = "info") {
+  function showToast(message, type = "info", action = null) {
     const toast = document.createElement("div");
     toast.className = `toast ${type}`;
-    toast.textContent = message;
-    el.toastContainer.appendChild(toast);
-    setTimeout(() => {
+
+    const textSpan = document.createElement("span");
+    textSpan.textContent = message;
+    toast.appendChild(textSpan);
+
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
       toast.style.opacity = "0";
       toast.style.transform = "translateY(6px)";
       toast.style.transition = "opacity 0.2s ease, transform 0.2s ease";
       setTimeout(() => toast.remove(), 220);
-    }, 3200);
+    };
+
+    if (action && typeof action.onClick === "function") {
+      const actionBtn = document.createElement("button");
+      actionBtn.type = "button";
+      actionBtn.className = "toast-action-btn";
+      actionBtn.textContent = action.label || t("btnUndoAction");
+      actionBtn.addEventListener("click", () => {
+        dismiss();
+        action.onClick();
+      });
+      toast.appendChild(actionBtn);
+    }
+
+    el.toastContainer.appendChild(toast);
+    setTimeout(dismiss, action ? 6000 : 3200);
   }
 
   function sanitizeFileName(name) {
@@ -939,15 +1053,19 @@
     try {
       const initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED);
       const savedKbs = localStorage.getItem(STORAGE_KEYS.KNEEBOARDS);
+      const savedTrash = localStorage.getItem(STORAGE_KEYS.TRASH);
       const savedSelected = localStorage.getItem(STORAGE_KEYS.SELECTED_ID);
 
       if (!initialized) {
         state.kneeboards = [];
+        state.trash = [];
         state.selectedId = null;
         localStorage.setItem(STORAGE_KEYS.INITIALIZED, "1");
         saveState();
       } else {
         state.kneeboards = savedKbs ? JSON.parse(savedKbs) : [];
+        state.trash = savedTrash ? JSON.parse(savedTrash) : [];
+        if (!Array.isArray(state.trash)) state.trash = [];
         if (savedSelected && state.kneeboards.some((k) => k.id === savedSelected)) {
           state.selectedId = savedSelected;
         } else {
@@ -956,6 +1074,7 @@
       }
     } catch {
       state.kneeboards = [];
+      state.trash = [];
       state.selectedId = null;
     }
   }
@@ -970,6 +1089,21 @@
       }
     } catch {
       showToast(t("errStorageQuota"), "warning");
+      return;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(state.trash.slice(0, MAX_TRASH)));
+    } catch {
+      // Si localStorage manque de place, on réduit l'historique de corbeille
+      while (state.trash.length > 0) {
+        state.trash.pop();
+        try {
+          localStorage.setItem(STORAGE_KEYS.TRASH, JSON.stringify(state.trash));
+          break;
+        } catch {
+          // Continue à purger la plus ancienne entrée
+        }
+      }
     }
   }
 
@@ -2324,13 +2458,25 @@
   // ==========================================
   // File System Access API (Dossier DCS local)
   // ==========================================
+  function getLinkDcsToastAction() {
+    return {
+      label: t("btnLinkDcsAction"),
+      onClick: () => chooseDcsDirectory()
+    };
+  }
+
   function updateDcsStatusUi() {
     if (state.dcsDirHandle) {
+      const label = state.dcsDisplayLabel || state.dcsDirHandle.name;
       el.dcsStatus.classList.add("connected");
-      el.dcsFolderName.textContent = state.dcsDisplayLabel || state.dcsDirHandle.name;
+      el.dcsFolderName.textContent = label;
+      el.dcsStatus.title = t("dcsStatusConnectedTitle", { label });
+      el.dcsSyncNotice?.classList.add("hidden");
     } else {
       el.dcsStatus.classList.remove("connected");
       el.dcsFolderName.textContent = t("noFolderLinked");
+      el.dcsStatus.title = t("dcsStatusUnlinkedTitle");
+      el.dcsSyncNotice?.classList.remove("hidden");
     }
   }
 
@@ -2430,7 +2576,39 @@
       kneeboards: state.kneeboards.map((kb) => ({
         ...kb,
         writtenLocation: null
+      })),
+      trash: state.trash.map((kb) => ({
+        ...kb,
+        writtenLocation: null
       }))
+    };
+  }
+
+  function normalizeKneeboardRecord(item, fallbackIdx) {
+    return {
+      id: typeof item.id === "string" && item.id ? item.id : createId(),
+      name:
+        typeof item.name === "string" && item.name.trim()
+          ? item.name
+          : t("newKbName", { n: fallbackIdx + 1 }),
+      targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
+      enabled: Boolean(item.enabled),
+      mode: item.mode === "image" ? "image" : "text",
+      columns: item.columns === 1 ? 1 : 2,
+      sheetTheme: SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "gray",
+      imageBg:
+        item.imageBg === "black" || SHEET_PALETTES[item.imageBg] ? item.imageBg : "black",
+      colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
+      colRight: typeof item.colRight === "string" ? item.colRight : "",
+      imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
+      inlineImages:
+        item.inlineImages && typeof item.inlineImages === "object" && !Array.isArray(item.inlineImages)
+          ? Object.fromEntries(
+            Object.entries(item.inlineImages).filter(([, v]) => typeof v === "string")
+          )
+          : {},
+      writtenLocation: null,
+      updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
     };
   }
 
@@ -2444,39 +2622,32 @@
       if (!item || typeof item !== "object") {
         throw new Error(t("errJsonEntry", { idx: idx + 1 }));
       }
-      return {
-        id: typeof item.id === "string" && item.id ? item.id : createId(),
-        name: typeof item.name === "string" && item.name.trim() ? item.name : t("newKbName", { n: idx + 1 }),
-        targetFolder: typeof item.targetFolder === "string" ? item.targetFolder : "",
-        enabled: Boolean(item.enabled),
-        mode: item.mode === "image" ? "image" : "text",
-        columns: item.columns === 1 ? 1 : 2,
-        sheetTheme: SHEET_PALETTES[item.sheetTheme] ? item.sheetTheme : "gray",
-        imageBg:
-          item.imageBg === "black" || SHEET_PALETTES[item.imageBg] ? item.imageBg : "black",
-        colLeft: typeof item.colLeft === "string" ? item.colLeft : "",
-        colRight: typeof item.colRight === "string" ? item.colRight : "",
-        imageDataUrl: typeof item.imageDataUrl === "string" ? item.imageDataUrl : null,
-        inlineImages:
-          item.inlineImages && typeof item.inlineImages === "object" && !Array.isArray(item.inlineImages)
-            ? Object.fromEntries(
-              Object.entries(item.inlineImages).filter(([, v]) => typeof v === "string")
-            )
-            : {},
-        writtenLocation: null,
-        updatedAt: typeof item.updatedAt === "number" ? item.updatedAt : Date.now()
-      };
+      return normalizeKneeboardRecord(item, idx);
     });
 
-    return { kneeboards: normalized };
+    const rawTrash = !Array.isArray(rawData) && Array.isArray(rawData?.trash) ? rawData.trash : [];
+    const normalizedTrash = rawTrash
+      .filter((item) => item && typeof item === "object")
+      .map((item, idx) => ({
+        ...normalizeKneeboardRecord(item, idx),
+        originalIndex: typeof item.originalIndex === "number" ? item.originalIndex : 0,
+        deletedAt: typeof item.deletedAt === "number" ? item.deletedAt : Date.now()
+      }))
+      .slice(0, MAX_TRASH);
+
+    return { kneeboards: normalized, trash: normalizedTrash };
   }
 
   function applyBackupPayload(payload) {
     state.kneeboards = payload.kneeboards;
+    state.trash = Array.isArray(payload.trash) ? payload.trash : [];
     state.selectedId = payload.kneeboards[0]?.id || null;
     saveState();
     renderTable();
     renderEditor();
+    if (!el.trashModal.classList.contains("hidden")) {
+      renderTrashModal();
+    }
   }
 
   async function writeDcsBackupJson() {
@@ -2546,8 +2717,16 @@
       applyBackupPayload(parsed);
       if (state.dcsDirHandle) {
         await writeDcsBackupJson();
+        showToast(t("toastJsonRestored", { count: parsed.kneeboards.length }), "success");
+      } else if (parsed.kneeboards.some((k) => k.enabled)) {
+        showToast(
+          t("toastJsonRestoredNoDcs", { count: parsed.kneeboards.length }),
+          "warning",
+          getLinkDcsToastAction()
+        );
+      } else {
+        showToast(t("toastJsonRestored", { count: parsed.kneeboards.length }), "success");
       }
-      showToast(t("toastJsonRestored", { count: parsed.kneeboards.length }), "success");
     } catch (err) {
       showToast(t("errLoadJson", { msg: err.message }), "error");
     }
@@ -2741,10 +2920,17 @@
     }
   }
 
+  function updateTrashBadge() {
+    const count = state.trash.length;
+    el.trashCount.textContent = String(count);
+    el.btnOpenTrash.classList.toggle("has-items", count > 0);
+  }
+
   function renderTable() {
     const query = state.searchQuery.trim().toLowerCase();
     const activeCount = state.kneeboards.filter((k) => k.enabled).length;
     el.kbCounter.textContent = t("kbCounter", { active: activeCount, total: state.kneeboards.length });
+    updateTrashBadge();
 
     const visible = state.kneeboards.filter((kb) => {
       if (!query) return true;
@@ -2791,6 +2977,7 @@
       const badge = document.createElement("span");
       badge.className = "kb-type-badge";
       badge.textContent = kb.mode === "image" ? "IMG" : "TXT";
+      badge.title = kb.mode === "image" ? t("badgeImgTitle") : t("badgeTxtTitle");
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "kb-name-text";
@@ -2842,6 +3029,7 @@
       checkbox.type = "checkbox";
       checkbox.className = "kb-checkbox";
       checkbox.checked = Boolean(kb.enabled);
+      checkbox.title = t("kbCheckboxTitle");
       checkbox.setAttribute("aria-label", t("enableAria", { name: kb.name }));
 
       checkbox.addEventListener("change", async () => {
@@ -2853,7 +3041,7 @@
         if (state.dcsDirHandle) {
           await syncKneeboardToDcs(kb);
         } else if (kb.enabled) {
-          showToast(t("toastKbEnabledNoDcs", { name: kb.name }), "info");
+          showToast(t("toastKbEnabledNoDcs", { name: kb.name }), "warning", getLinkDcsToastAction());
         }
       });
 
@@ -2908,18 +3096,16 @@
     } else if (state.dcsDirHandle) {
       await writeDcsBackupJson();
       showToast(t("toastSavedWithDcs", { name: kb.name, file: DCS_BACKUP_FILENAME }), "success");
+    } else if (kb.enabled) {
+      showToast(t("toastSavedLocalActiveNoDcs", { name: kb.name }), "warning", getLinkDcsToastAction());
     } else {
-      showToast(t("toastSavedLocal", { name: kb.name }), "success");
+      showToast(t("toastSavedLocal", { name: kb.name }), "info");
     }
   }
 
   async function deleteCurrentKneeboard() {
     const kb = getSelectedKneeboard();
     if (!kb) return;
-
-    if (!window.confirm(t("confirmDelete", { name: kb.name }))) {
-      return;
-    }
 
     if (state.dcsDirHandle && kb.writtenLocation) {
       const granted = await ensureDcsPermission();
@@ -2929,6 +3115,15 @@
     }
 
     const idx = state.kneeboards.findIndex((k) => k.id === kb.id);
+    const trashEntry = {
+      ...kb,
+      inlineImages: kb.inlineImages ? { ...kb.inlineImages } : {},
+      writtenLocation: null,
+      originalIndex: idx,
+      deletedAt: Date.now()
+    };
+
+    state.trash = [trashEntry, ...state.trash.filter((item) => item.id !== kb.id)].slice(0, MAX_TRASH);
     state.kneeboards.splice(idx, 1);
     state.selectedId = state.kneeboards[Math.min(idx, state.kneeboards.length - 1)]?.id || null;
 
@@ -2938,7 +3133,147 @@
     }
     renderTable();
     renderEditor();
-    showToast(t("toastDeleted", { name: kb.name }), "info");
+    if (!el.trashModal.classList.contains("hidden")) {
+      renderTrashModal();
+    }
+    showToast(t("toastDeleted", { name: kb.name }), "info", {
+      label: t("btnUndoAction"),
+      onClick: () => restoreKneeboardFromTrash(trashEntry.id)
+    });
+  }
+
+  async function restoreKneeboardFromTrash(trashId) {
+    const tIdx = state.trash.findIndex((item) => item.id === trashId);
+    if (tIdx === -1) return;
+
+    const [entry] = state.trash.splice(tIdx, 1);
+    const { originalIndex, deletedAt, ...restoredFields } = entry;
+    const restoredKb = {
+      ...restoredFields,
+      writtenLocation: null,
+      updatedAt: Date.now()
+    };
+
+    const insertIdx = Math.max(0, Math.min(originalIndex ?? 0, state.kneeboards.length));
+    state.kneeboards.splice(insertIdx, 0, restoredKb);
+    state.selectedId = restoredKb.id;
+
+    saveState();
+    renderTable();
+    renderEditor();
+    if (!el.trashModal.classList.contains("hidden")) {
+      renderTrashModal();
+    }
+
+    if (state.dcsDirHandle && restoredKb.enabled) {
+      await syncKneeboardToDcs(restoredKb, true);
+    }
+    if (state.dcsDirHandle) {
+      await writeDcsBackupJson();
+      showToast(t("toastRestoredFromTrash", { name: restoredKb.name }), "success");
+    } else if (restoredKb.enabled) {
+      showToast(t("toastRestoredNoDcs", { name: restoredKb.name }), "warning", getLinkDcsToastAction());
+    } else {
+      showToast(t("toastRestoredFromTrash", { name: restoredKb.name }), "success");
+    }
+  }
+
+  async function deleteForeverFromTrash(trashId) {
+    const tIdx = state.trash.findIndex((item) => item.id === trashId);
+    if (tIdx === -1) return;
+    const [removed] = state.trash.splice(tIdx, 1);
+    saveState();
+    if (state.dcsDirHandle) {
+      await writeDcsBackupJson();
+    }
+    updateTrashBadge();
+    renderTrashModal();
+    showToast(t("toastDeletedForever", { name: removed.name }), "info");
+  }
+
+  async function emptyTrash() {
+    if (state.trash.length === 0) return;
+    if (!window.confirm(t("confirmEmptyTrash", { count: state.trash.length }))) {
+      return;
+    }
+    state.trash = [];
+    saveState();
+    if (state.dcsDirHandle) {
+      await writeDcsBackupJson();
+    }
+    updateTrashBadge();
+    renderTrashModal();
+    showToast(t("toastTrashEmptied"), "info");
+  }
+
+  function renderTrashModal() {
+    el.trashListBody.innerHTML = "";
+    el.btnEmptyTrash.disabled = state.trash.length === 0;
+
+    if (state.trash.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "trash-empty";
+      empty.textContent = t("trashEmptyMsg");
+      el.trashListBody.appendChild(empty);
+      return;
+    }
+
+    const list = document.createElement("div");
+    list.className = "trash-list";
+
+    for (const item of state.trash) {
+      const row = document.createElement("div");
+      row.className = "trash-item";
+
+      const info = document.createElement("div");
+      info.className = "trash-item-info";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "trash-item-name";
+      nameEl.textContent = item.name || t("untitled");
+
+      const metaEl = document.createElement("div");
+      metaEl.className = "trash-item-meta";
+      const folderLabel = item.targetFolder || "Global";
+      const modeLabel = item.mode === "image" ? t("modeImage") : t("modeText");
+      metaEl.textContent = t("trashMetaLine", { folder: folderLabel, mode: modeLabel });
+
+      info.append(nameEl, metaEl);
+
+      const actions = document.createElement("div");
+      actions.className = "trash-item-actions";
+
+      const btnRestore = document.createElement("button");
+      btnRestore.type = "button";
+      btnRestore.className = "btn btn-primary btn-compact";
+      btnRestore.textContent = t("btnRestore");
+      btnRestore.title = t("btnRestoreTitle");
+      btnRestore.addEventListener("click", () => restoreKneeboardFromTrash(item.id));
+
+      const btnPurge = document.createElement("button");
+      btnPurge.type = "button";
+      btnPurge.className = "btn btn-danger-outline btn-compact";
+      btnPurge.textContent = "✕";
+      btnPurge.title = t("btnDeleteForeverTitle");
+      btnPurge.setAttribute("aria-label", t("btnDeleteForeverTitle"));
+      btnPurge.addEventListener("click", () => deleteForeverFromTrash(item.id));
+
+      actions.append(btnRestore, btnPurge);
+      row.append(info, actions);
+      list.appendChild(row);
+    }
+
+    el.trashListBody.appendChild(list);
+  }
+
+  function openTrashModal() {
+    renderTrashModal();
+    el.trashModal.classList.remove("hidden");
+    el.btnCloseTrash.focus();
+  }
+
+  function closeTrashModal() {
+    el.trashModal.classList.add("hidden");
   }
 
   async function exportCurrentPng() {
@@ -3091,6 +3426,7 @@
   // Écouteurs d'événements
   // ==========================================
   el.btnChooseDcsDir.addEventListener("click", chooseDcsDirectory);
+  el.btnLinkDcsInline.addEventListener("click", chooseDcsDirectory);
   el.btnNew.addEventListener("click", createNewKneeboard);
   el.btnSave.addEventListener("click", saveCurrentKneeboard);
   el.btnDelete.addEventListener("click", deleteCurrentKneeboard);
@@ -4062,7 +4398,16 @@
     }
   });
 
-  // Raccourcis clavier (F1 aide, Échap fermer aide, Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
+  el.btnOpenTrash.addEventListener("click", openTrashModal);
+  el.btnCloseTrash.addEventListener("click", closeTrashModal);
+  el.btnEmptyTrash.addEventListener("click", emptyTrash);
+  el.trashModal.addEventListener("click", (e) => {
+    if (e.target === el.trashModal) {
+      closeTrashModal();
+    }
+  });
+
+  // Raccourcis clavier (F1 aide, Échap fermer aide/corbeille, Ctrl+S enregistrer, Ctrl+Z annuler, Ctrl+Y / Ctrl+Maj+Z rétablir)
   document.addEventListener("keydown", (e) => {
     if (e.key === "F1") {
       e.preventDefault();
@@ -4074,10 +4419,17 @@
       return;
     }
 
-    if (e.key === "Escape" && !el.helpModal.classList.contains("hidden")) {
-      e.preventDefault();
-      closeHelpModal();
-      return;
+    if (e.key === "Escape") {
+      if (!el.trashModal.classList.contains("hidden")) {
+        e.preventDefault();
+        closeTrashModal();
+        return;
+      }
+      if (!el.helpModal.classList.contains("hidden")) {
+        e.preventDefault();
+        closeHelpModal();
+        return;
+      }
     }
 
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;

@@ -4,6 +4,7 @@ Application web 100 % HTML / CSS / JavaScript pur (sans compilation ni serveur r
 
 - **Application en ligne (GitHub Pages)** : https://sebdev.github.io/simplekneeboard/
 - **Dépôt GitHub** : https://github.com/sebdev/simplekneeboard
+- **Feuille de route** : [ROADMAP.md](ROADMAP.md)
 - **Licence** : [MIT](LICENSE)
 
 ---
@@ -67,7 +68,7 @@ Vous pouvez ajouter des images via **`+ Image`**, **`Ctrl+V`** (lorsque le curse
 ---
 
 ### 4. Gestion, sauvegarde et interface
-- **Tableau de gestion (à droite)** : filtre de recherche par nom ou dossier cible, compteur de fiches actives, édition directe du nom / Target Folder / case **KB**.
+- **Tableau de gestion (à droite)** : filtre de recherche par nom ou dossier cible, compteur de fiches actives, édition directe du nom / Target Folder / case **KB**, et **Corbeille** pour restaurer à tout moment les planchettes supprimées (avec bouton **Annuler** immédiat sur la notification).
 - **Sauvegarde automatique** :
   - Toutes vos planchettes et leurs images intégrées sont enregistrées localement dans le navigateur (`localStorage`).
   - Lorsqu'un dossier DCS est lié, un fichier portable `simplekb-data.json` est également maintenu à jour dans le dossier `Kneeboard`, avec proposition de restauration automatique à la reconnexion du dossier.

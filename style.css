@@ -254,7 +254,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--text-muted);
+  background: var(--dcs-color);
+  opacity: 0.85;
   flex-shrink: 0;
 }
 
@@ -265,7 +266,47 @@ body {
 
 .dcs-status.connected .status-dot {
   background: var(--success);
+  opacity: 1;
   box-shadow: 0 0 8px var(--success);
+}
+
+.dcs-sync-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--dcs-soft);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: var(--dcs-color);
+  font-size: 0.74rem;
+  font-weight: 550;
+}
+
+.dcs-sync-notice-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dcs-sync-link-btn {
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--dcs-color);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition);
+}
+
+.dcs-sync-link-btn:hover {
+  background: var(--dcs-color);
+  color: #0f172a;
 }
 
 .status-text {
@@ -579,7 +620,6 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-left: auto;
 }
 
 .syntax-hint code {
@@ -1279,11 +1319,45 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .list-title-wrap h2 {
   font-size: 0.96rem;
   font-weight: 700;
+}
+
+.list-header-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.trash-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.trash-pill.has-items {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--dcs-color);
 }
 
 .kb-counter {
@@ -1478,6 +1552,10 @@ body {
 }
 
 .toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--bg-panel);
@@ -1488,7 +1566,28 @@ body {
   font-weight: 500;
   box-shadow: var(--shadow-sheet);
   animation: toastIn 0.2s ease;
-  max-width: 360px;
+  max-width: 400px;
+  pointer-events: auto;
+}
+
+.toast-action-btn {
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.16);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition);
+}
+
+.toast-action-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
 }
 
 .toast.success {
@@ -1618,6 +1717,74 @@ body {
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   white-space: nowrap;
+}
+
+.modal-dialog-sm {
+  max-width: 560px;
+}
+
+.trash-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-compact {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.76rem;
+}
+
+.trash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trash-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.trash-item-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.trash-item-name {
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trash-item-meta {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.trash-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.trash-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  padding: 26px 12px;
 }
 
 @keyframes toastIn {

@@ -1,0 +1,54 @@
+# Feuille de route — SimpleKB
+
+Ce fichier sert à suivre les idées, évolutions et corrections du projet.
+Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` terminées), et je le tiendrai à jour au fil des développements avant chaque envoi sur GitHub.
+
+---
+
+## À faire — Prioritaire
+
+- [ ] *(Ajoute ici tes prochaines priorités…)*
+
+---
+
+## Idées / Évolutions futures (Backlog)
+
+- [ ] *(Ajoute ici tes idées à garder sous le coude…)*
+
+---
+
+## Bugs ou points à surveiller
+
+- [ ] *(Aucun bug connu signalé pour le moment)*
+
+---
+
+## Archivé — Terminé
+
+### Édition Visuelle, Mise en page & Documentation
+- [x] Aligner les rappels de tag en mode texte à gauche
+- [x] Mode **Visuel** éditable directement sur la feuille avec bascule **Visuel / Mixte / Texte** (`925c13d`)
+- [x] Barre d'outils unifiée sur une ligne (mise en forme + symboles spéciaux) et en-tête compact sur une ligne (`925c13d`)
+- [x] Suppression des champs de mots-clés globaux redondants au profit des boutons directs **Rouge / Bleu / Vert** (`925c13d`)
+- [x] Création du guide complet des fonctionnalités dans [README.md](README.md) et mise à jour de l'aide intégrée `F1` (`925c13d`)
+- [x] Disposition 2 blocs **`Texte | Image`** alignés verticalement, retour à la ligne `\\` / `Maj+Entrée`, bascule gauche/droite `◀`/`▶` et ajout automatique du séparateur `|` (`2d8a299`, `925c13d`)
+- [x] Bouton cliquable **`# Titre`**, bouton **`✕`** pour retirer une image, barre de symboles spéciaux (`→ ← ↑ ↓...`), alignement gauche/centré/droite et marges réduites (`a3fffcf`, `2d8a299`, `925c13d`)
+
+### Images, Formats & Appareils DCS
+- [x] Ajout du **F-104G Starfighter** (`F-104G`) dans la liste des dossiers DCS suggérés (`02503e5`)
+- [x] Nommage automatique des planchettes importées à partir du nom de fichier image (`fda10f4`)
+- [x] Insertion d'images dans les colonnes texte (`+ Image`, `Ctrl+V`, glisser-déposer) avec redimensionnement (`a96c888`, `a3fffcf`)
+- [x] Import multiple d'images (`Importer image(s)`) créant une planchette dédiée par image (`a96c888`)
+- [x] Export des planchettes Image au format exact `1024 × 1365 px` mis à l'échelle proportionnellement sans déformation (`71e6d5b`)
+
+### Persistance, Interface & Distribution
+- [x] Clarification explicite lorsque le dossier DCS n'est pas fourni (statut `DCS non lié`, bandeau d'alerte au-dessus de la liste + bouton **Lier**, et notifications d'avertissement avec action directe à l'enregistrement/activation/restauration)
+- [x] Tooltips détaillés (FR / EN) sur l'ensemble des boutons, sélecteurs, en-têtes du tableau, badges, cases à cocher, corbeille et rappels de syntaxe
+- [x] Suppression réversible des planchettes : corbeille persistante (`localStorage` + `.json`), bouton **Annuler** sur notification et re-synchronisation auto du PNG vers DCS à la restauration
+- [x] Historique **Annuler / Rétablir** (`Ctrl+Z` / `Ctrl+Y` / `Ctrl+Maj+Z` et boutons `↶` / `↷`) (`032e8f7`)
+- [x] Traduction complète **FR / EN** avec détection automatique de la langue du navigateur et badge de build (`ba1a636`)
+- [x] Licence **MIT** (`ba1a636`)
+- [x] Modale d'aide intégrée (`F1`) et gestion automatique du sous-dossier `Kneeboard` dans le dossier DCS (`ba94171`)
+- [x] Sélecteur **1 ou 2 colonnes**, thème **Papier gris** (`#c0c0c0`) par défaut pour texte et **Noir** par défaut pour image (`5167e46`, `13af67f`, `7ced1d1`, `a316aca`)
+- [x] Sauvegarde automatique dans `localStorage` et `simplekb-data.json` + export/import `.json` portable (`aa40386`)
+- [x] Base SimpleKB : gestionnaire de kneeboards DCS pur HTML/CSS/JS avec File System Access API et export PNG (`5b052da`)
