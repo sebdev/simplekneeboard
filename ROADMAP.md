@@ -8,7 +8,6 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ## À faire — Prioritaire
 
 - [ ] *(Ajoute ici tes prochaines priorités…)*
-- [ ] ne pas afficher le détail du chemin utilisé dans les dossiers affiché : ne laisser que le nom du dossier DCS sélection
 ---
 
 ## Idées / Évolutions futures (Backlog)
@@ -49,6 +48,7 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 - [x] Export des planchettes Image au format exact `1024 × 1365 px` mis à l'échelle proportionnellement sans déformation (`71e6d5b`)
 
 ### Persistance, Interface & Distribution
+- [x] Affichage uniquement du nom du dossier DCS sélectionné (sans le suffixe `/Kneeboard`) dans l'indicateur et les notifications
 - [x] Mémorisation locale du dossier DCS (`IndexedDB` `FileSystemDirectoryHandle`) avec reconnexion automatique ou réactivation en 1 clic après redémarrage
 - [x] Clarification explicite lorsque le dossier DCS n'est pas fourni (statut `DCS non lié`, bandeau d'alerte au-dessus de la liste + bouton **Lier**, et notifications d'avertissement avec action directe à l'enregistrement/activation/restauration)
 - [x] Tooltips détaillés (FR / EN) sur l'ensemble des boutons, sélecteurs, en-têtes du tableau, badges, cases à cocher, corbeille et rappels de syntaxe

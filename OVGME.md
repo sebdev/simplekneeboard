@@ -7,8 +7,8 @@ Dans DCS World, les kneeboards spécifiques à une map (`Mods\terrains\<Map>\Kne
 
 ## Liens utiles
 
-- **Télécharger OvGME v1.7.4** : https://github.com/Have-Purple/ovgme/releases/tag/1.7.4
-- **Miroir sources / binaires** : https://github.com/jweisner/ovgme/releases/tag/v1.7.4
+- **Télécharger OvGME** : https://github.com/Have-Purple/ovgme/releases
+- **Miroir sources / binaires** : https://github.com/jweisner/ovgme/releases
 - **Documentation Hoggit Wiki** : https://wiki.hoggitworld.com/view/OVGME
 
 ---

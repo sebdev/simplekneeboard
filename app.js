@@ -217,10 +217,10 @@
       ovgmeModalSubtitle: "Installer et mettre à jour vos planchettes de terrain dans DCS World",
       ovgmeModalHtml: `
         <div class="ovgme-links-bar">
-          <strong>Télécharger OvGME (v1.7.4) :</strong>
-          <a href="https://github.com/Have-Purple/ovgme/releases/tag/1.7.4" target="_blank" rel="noopener noreferrer">GitHub officiel</a>
+          <strong>Télécharger OvGME :</strong>
+          <a href="https://github.com/Have-Purple/ovgme/releases" target="_blank" rel="noopener noreferrer">GitHub officiel</a>
           <span>•</span>
-          <a href="https://github.com/jweisner/ovgme/releases/tag/v1.7.4" target="_blank" rel="noopener noreferrer">Miroir</a>
+          <a href="https://github.com/jweisner/ovgme/releases" target="_blank" rel="noopener noreferrer">Miroir</a>
           <span>•</span>
           <a href="https://wiki.hoggitworld.com/view/OVGME" target="_blank" rel="noopener noreferrer">Guide Hoggit Wiki</a>
         </div>
@@ -535,10 +535,10 @@
       ovgmeModalSubtitle: "Install and update terrain kneeboards in DCS World",
       ovgmeModalHtml: `
         <div class="ovgme-links-bar">
-          <strong>Download OvGME (v1.7.4):</strong>
-          <a href="https://github.com/Have-Purple/ovgme/releases/tag/1.7.4" target="_blank" rel="noopener noreferrer">Official GitHub</a>
+          <strong>Download OvGME:</strong>
+          <a href="https://github.com/Have-Purple/ovgme/releases" target="_blank" rel="noopener noreferrer">Official GitHub</a>
           <span>•</span>
-          <a href="https://github.com/jweisner/ovgme/releases/tag/v1.7.4" target="_blank" rel="noopener noreferrer">Mirror</a>
+          <a href="https://github.com/jweisner/ovgme/releases" target="_blank" rel="noopener noreferrer">Mirror</a>
           <span>•</span>
           <a href="https://wiki.hoggitworld.com/view/OVGME" target="_blank" rel="noopener noreferrer">Hoggit Wiki Guide</a>
         </div>
@@ -2838,6 +2838,13 @@
     renderEditor();
   }
 
+  function normalizeDcsDisplayLabel(rawLabel, fallbackName = "") {
+    const text = (rawLabel || fallbackName || "").trim();
+    if (!text) return "";
+    if (/^kneeboard$/i.test(text)) return text;
+    return text.replace(/[\\/]+kneeboard$/i, "") || text;
+  }
+
   function updateDcsStatusUi() {
     const isMapsTab = state.listTab === "maps";
     el.btnTabAircraft?.classList.toggle("active", !isMapsTab);
@@ -2846,14 +2853,14 @@
     el.btnTabMaps?.setAttribute("aria-selected", String(isMapsTab));
 
     if (state.dcsDirHandle) {
-      const label = state.dcsDisplayLabel || state.dcsDirHandle.name;
+      const label = normalizeDcsDisplayLabel(state.dcsDisplayLabel, state.dcsDirHandle.name);
       el.dcsStatus.classList.add("connected");
       el.dcsStatus.classList.remove("saved");
       el.dcsFolderName.textContent = label;
       el.dcsStatus.title = t("dcsStatusConnectedTitle", { label });
       el.dcsSyncNotice?.classList.add("hidden");
     } else if (state.savedDcsHandle) {
-      const label = state.dcsDisplayLabel || state.savedDcsHandle.name;
+      const label = normalizeDcsDisplayLabel(state.dcsDisplayLabel, state.savedDcsHandle.name);
       el.dcsStatus.classList.remove("connected");
       el.dcsStatus.classList.add("saved");
       el.dcsFolderName.textContent = t("savedFolderWaiting", { label });
@@ -2888,7 +2895,7 @@
     const record = await loadHandleFromDb(IDB_KEY);
     if (record?.handle) {
       state.savedDcsHandle = record.handle;
-      state.dcsDisplayLabel = record.displayLabel || record.handle.name;
+      state.dcsDisplayLabel = normalizeDcsDisplayLabel(record.displayLabel, record.handle.name);
 
       try {
         const perm = await record.handle.queryPermission({ mode: "readwrite" });
@@ -3445,9 +3452,7 @@
 
       state.dcsDirHandle = kneeboardHandle;
       state.savedDcsHandle = kneeboardHandle;
-      state.dcsDisplayLabel = isAlreadyKneeboard
-        ? kneeboardHandle.name
-        : `${selectedHandle.name}/Kneeboard`;
+      state.dcsDisplayLabel = selectedHandle.name;
       await saveHandleToDb(IDB_KEY, kneeboardHandle, state.dcsDisplayLabel);
       updateDcsStatusUi();
 
