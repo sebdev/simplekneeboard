@@ -8,15 +8,24 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 ## À faire — Prioritaire
 
 - [ ] *(Ajoute ici tes prochaines priorités…)*
-- [ ] possibilité de copier un kneeboard (utile pour les déclinaisons d'un même appareil)
+- [ ] pour le dossier personnalisé : s'assurer que ce n'est pas un dossier qui est déjà un dossier de kneeboard (pour un appareil ou une map)
+- [ ] Cas où l'utilisateur n'accepte pas de partager ses dossiers. Dans ce cas, il ne peut pas créer de dossier personnalisé et il ne peut pas utiliser l'application. Que faire ?
+- [ ] possibilité de copier un kneeboard (utile pour les déclinaisons d'un même appareil : par ex pour le mig19p et le mig19pm)
 ---
 
 ## Idées / Évolutions futures (Backlog)
 
 - [ ] import d'un fichier pdf : création d'une planchette par page avec choix des pages optionnel  et pour défaut toutes les pages
 - [ ] Créer un favicon personnalisé lié à DCS World
-- [ ] Redesign complet du site inspiré du site officiel DCS World
+- [ ] refonte complète du site : inspiré du site du DCS
 - [ ] ajout d un lien ko-fi
+- [ ] Export `.zip` pour `Appareils / Global` (`SimpleKB-Kneeboards.zip` avec `Kneeboard/<Appareil>/*.png`) afin d'utiliser 100 % du site sans partage de dossier ni API File System Access (Firefox/Safari)
+- [ ] Détecteur de débordement de page (`1024 × 1536 px`) avec indicateur visuel quand le texte dépasse la hauteur du PNG généré
+- [ ] Option **Fusionner (ajouter aux fiches existantes)** vs **Remplacer tout** lors de l'import `Charger .json`
+- [ ] Compression automatique des images importées/collées (max `1024 × 1536 px`) et stockage des médias dans `IndexedDB` pour éviter la limite `localStorage`
+- [ ] Gestion de l'ordre des pages dans DCS (boutons monter/descendre ou préfixe `01_`, `02_`) et regroupement / filtre rapide par appareil dans la liste
+- [ ] Allègement de la barre d'outils supérieure (menu groupé pour les exports, actions de fiche mieux réparties)
+- [ ] Raccourci « Mode nuit cockpit » rapide sur les feuilles (bascule / assombrissement pour vol de nuit et NVG)
 ---
 
 ## Bugs ou points à surveiller
