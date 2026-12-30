@@ -7,10 +7,12 @@ Tu peux l'éditer directement à la main (cases `- [ ]` à faire / `- [x]` termi
 
 ## À faire — Prioritaire
 
+- [ ] Connecter à Jira et Confluence
 - [ ] *(Ajoute ici tes prochaines priorités…)*
 - [ ] pour le dossier personnalisé : s'assurer que ce n'est pas un dossier qui est déjà un dossier de kneeboard (pour un appareil ou une map)
 - [ ] Cas où l'utilisateur n'accepte pas de partager ses dossiers. Dans ce cas, il ne peut pas créer de dossier personnalisé et il ne peut pas utiliser l'application. Que faire ?
 - [ ] possibilité de copier un kneeboard (utile pour les déclinaisons d'un même appareil : par ex pour le mig19p et le mig19pm)
+
 ---
 
 ## Idées / Évolutions futures (Backlog)
